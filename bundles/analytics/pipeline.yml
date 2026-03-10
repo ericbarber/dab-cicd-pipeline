@@ -1,0 +1,34 @@
+resources:
+  jobs:
+    sample_pipeline:
+      name: ${bundle.name}-${var.environment}-sample-pipeline
+      tasks:
+        - task_key: run_sample_etl
+          spark_python_task:
+            python_file: ./src/jobs/sample_etl.py
+            parameters:
+              - --output
+              - /workspace/output/sample_etl
+      queue:
+        enabled: true
+
+    adapter_task_matrix:
+      name: ${bundle.name}-${var.environment}-adapter-task-matrix
+      tasks:
+        - task_key: run_notebook_task
+          notebook_task:
+            notebook_path: ./notebooks/sample_notebook.py
+            base_parameters:
+              output: /workspace/output/notebook_task.txt
+              message: notebook_task_completed
+        - task_key: run_python_wheel_task
+          depends_on:
+            - task_key: run_notebook_task
+          python_wheel_task:
+            package_name: sample_pkg
+            entry_point: wheels.sample_entry
+            parameters:
+              - --output
+              - /workspace/output/wheel_task.txt
+              - --message
+              - python_wheel_task_completed

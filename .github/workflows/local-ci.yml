@@ -1,0 +1,83 @@
+name: Local OSS CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CI dependencies
+        run: pip install pyyaml
+
+      - name: Validate docker-compose
+        run: docker compose config
+
+      - name: Validate YAML files
+        run: |
+          python - <<'PY'
+          import pathlib
+          import yaml
+
+          files = [
+              pathlib.Path("databricks.yml"),
+              pathlib.Path("bundles/analytics/pipeline.yml"),
+              pathlib.Path("airflow/dags/sample_spark_minio_dag.py"),
+          ]
+          missing = [str(f) for f in files if not f.exists()]
+          if missing:
+              raise SystemExit(f"Missing expected files: {missing}")
+
+          for path in [pathlib.Path("databricks.yml"), pathlib.Path("bundles/analytics/pipeline.yml")]:
+              yaml.safe_load(path.read_text())
+              print(f"validated: {path}")
+          PY
+
+      - name: Validate DAB contract locally
+        run: python tools/dab_local_adapter.py --target dev-local validate
+
+      - name: Test DAB local adapter dry-run
+        run: python tools/dab_local_adapter.py --target dev-local run --job sample_pipeline --dry-run
+
+      - name: Test DAB task matrix dry-run
+        run: python tools/dab_local_adapter.py --target dev-local run --job adapter_task_matrix --dry-run
+
+  local-integration-smoke:
+    runs-on: ubuntu-latest
+    needs: validate-config
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Start services for smoke test
+        run: docker compose up -d minio mc spark spark-worker
+
+      - name: Run Spark ETL smoke test
+        run: python tools/dab_local_adapter.py --target dev-local run --job sample_pipeline
+
+      - name: Verify smoke output
+        run: docker compose exec -T spark ls -la /workspace/output/sample_etl
+
+      - name: Run notebook and wheel task smoke test
+        run: python tools/dab_local_adapter.py --target dev-local run --job adapter_task_matrix
+
+      - name: Verify notebook and wheel artifacts
+        run: |
+          docker compose exec -T spark ls -la /workspace/output/notebook_task.txt
+          docker compose exec -T spark ls -la /workspace/output/wheel_task.txt
+
+      - name: Tear down services
+        if: always()
+        run: docker compose down -v
