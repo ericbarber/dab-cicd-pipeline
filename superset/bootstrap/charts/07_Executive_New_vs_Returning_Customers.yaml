@@ -1,0 +1,51 @@
+slice_name: 'Executive: New vs Returning Customers'
+description: Customer mix by day
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+  x_axis: metric_date
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: new_customers
+      type: INTEGER
+      id: 12
+    aggregate: SUM
+    label: SUM(new_customers)
+  - expressionType: SIMPLE
+    column:
+      column_name: returning_customers
+      type: INTEGER
+      id: 13
+    aggregate: SUM
+    label: SUM(returning_customers)
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: metric_date
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  row_limit: 10000
+  truncate_metric: true
+  comparison_type: values
+  annotation_layers: []
+  color_scheme: supersetColors
+  seriesType: line
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  rich_tooltip: true
+  y_axis_format: SMART_NUMBER
+  dashboards:
+  - 1
+query_context: '{}'
+cache_timeout: null
+uuid: c377f430-48f6-440c-a9de-e4cbd90905db
+version: 1.0.0
+dataset_uuid: 7ccae32e-7c3f-42b9-b8ec-4fee1bee0852

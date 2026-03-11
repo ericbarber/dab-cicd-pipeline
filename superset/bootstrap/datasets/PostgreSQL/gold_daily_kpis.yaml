@@ -1,0 +1,278 @@
+table_name: gold_daily_kpis
+main_dttm_col: metric_date
+description: Executive KPI model for code-first Superset demo
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 7ccae32e-7c3f-42b9-b8ec-4fee1bee0852
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_orders
+  verbose_name: SUM(orders_count)
+  metric_type: sum
+  expression: SUM(orders_count)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_customers
+  verbose_name: SUM(customers_count)
+  metric_type: sum
+  expression: SUM(customers_count)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_revenue
+  verbose_name: SUM(gross_revenue)
+  metric_type: sum
+  expression: SUM(gross_revenue)
+  description: null
+  d3format: ',.0f'
+  currency: USD
+  extra: null
+  warning_text: null
+- metric_name: avg_conversion
+  verbose_name: AVG(conversion_rate)
+  metric_type: avg
+  expression: AVG(conversion_rate)
+  description: null
+  d3format: ',.2%'
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_refunds
+  verbose_name: SUM(refunds_count)
+  metric_type: sum
+  expression: SUM(refunds_count)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_failed_jobs
+  verbose_name: SUM(failed_jobs)
+  metric_type: sum
+  expression: SUM(failed_jobs)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_sla_breach
+  verbose_name: SUM(sla_breach_minutes)
+  metric_type: sum
+  expression: SUM(sla_breach_minutes)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_new_customers
+  verbose_name: SUM(new_customers)
+  metric_type: sum
+  expression: SUM(new_customers)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: sum_returning_customers
+  verbose_name: SUM(returning_customers)
+  metric_type: sum
+  expression: SUM(returning_customers)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: metric_date
+  verbose_name: Metric Date
+  is_dttm: true
+  is_active: true
+  type: DATE
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: region
+  verbose_name: Region
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: channel
+  verbose_name: Channel
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: orders_count
+  verbose_name: Orders
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: customers_count
+  verbose_name: Customers
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: products_count
+  verbose_name: Products
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: gross_revenue
+  verbose_name: Gross Revenue
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: conversion_rate
+  verbose_name: Conversion Rate
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: refunds_count
+  verbose_name: Refunds
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: failed_jobs
+  verbose_name: Failed Jobs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: sla_breach_minutes
+  verbose_name: SLA Breach Minutes
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: new_customers
+  verbose_name: New Customers
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: returning_customers
+  verbose_name: Returning Customers
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: pipeline_status
+  verbose_name: Pipeline Status
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

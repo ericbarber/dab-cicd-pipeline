@@ -23,6 +23,7 @@ Build and validate the pipeline architecture locally with open-source services t
 - `Spark Master UI`: `8080`
 - `Spark Worker UI`: `8081`
 - `Airflow UI`: `8088`
+- `Superset UI`: `8090`
 
 ## Azure to OSS Mapping
 
@@ -73,6 +74,7 @@ docker compose up -d
 - MinIO Console: `http://localhost:9001`
 - Airflow UI: `http://localhost:8088`
 - Spark Master UI: `http://localhost:8080`
+- Superset UI: `http://localhost:8090`
 
 3. Stop the stack:
 
@@ -137,9 +139,114 @@ Current supported task types:
 
 - DAG id: `sample_spark_minio_pipeline`
 - Task 1: create MinIO bucket `lakehouse` (if missing)
-- Task 2: run a Spark job container and write parquet to `s3a://lakehouse/bronze/sample_etl`
+- Task 2: ensure incremental pipeline tables exist in PostgreSQL
+- Task 3: run watermark-based incremental Spark load into `analytics.fact_entity_events`
+- Task 4: validate no duplicate business keys and latest run success in `analytics.pipeline_runs`
 
 Note: the DAG uses Docker network `dab-cicd-pipeline_default`. If your compose project name differs, update the `network_mode` in the DAG file.
+
+### Incremental Load Controls (DAG run config)
+
+Use Airflow `dag_run.conf` to demo refresh and load resilience:
+
+- `backfill_days`: integer window size ending at `{{ ds }}` (default `1`)
+- `simulate_failure`: `true|false` to force a post-extract failure (default `false`)
+
+Example config payload in Airflow UI:
+
+```json
+{
+  "backfill_days": 7,
+  "simulate_failure": false
+}
+```
+
+Pipeline ops tables:
+- watermark state: `analytics.pipeline_watermarks`
+- run audit: `analytics.pipeline_runs`
+- idempotent target: `analytics.fact_entity_events`
+
+One-command pipeline ops report:
+
+```bash
+just pipeline-demo-report
+```
+
+This prints:
+- watermark progression
+- failed vs successful run counts (last 30 days)
+- duplicate business-key check on `analytics.fact_entity_events`
+
+## Superset BI MVP
+
+Run this once to start Superset plus automatic BI seed data:
+
+```bash
+docker compose up -d postgres bi-seed superset
+```
+
+Or with `just`:
+
+```bash
+just bi-up
+```
+
+Access Superset at `http://localhost:8090` with:
+- username: `admin`
+- password: `admin`
+
+Default dashboard URL after bootstrap: `http://localhost:8090/superset/dashboard/1/`
+
+What is now auto-provisioned on startup:
+- database connection: `PostgreSQL`
+- dataset: `analytics.gold_daily_kpis`
+- charts:
+  - `Executive: Revenue Trend`
+  - `Executive: Orders vs Customers`
+  - `Executive: Conversion Rate`
+  - `Executive: Refunds by Channel`
+  - `Executive: Pipeline Failures by Region`
+  - `Executive: SLA Breach Minutes`
+  - `Executive: New vs Returning Customers`
+  - `Executive: Orders by Region`
+- dashboard: `Executive Pipeline Pulse`
+- native filters: `Region`, `Channel`, `Date Range` (default `Last 90 days`)
+
+To verify the seed data landed:
+
+```bash
+docker compose logs --tail=50 bi-seed
+```
+
+To verify Superset imported dashboard assets and native filters:
+
+```bash
+TOKEN=$(curl -fsS -X POST http://127.0.0.1:8090/api/v1/security/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin","password":"admin","provider":"db","refresh":true}' | jq -r .access_token)
+curl -fsS http://127.0.0.1:8090/api/v1/dashboard/ -H "Authorization: Bearer $TOKEN" \
+  | jq -r '.result[0].dashboard_title, (.result[0].json_metadata | fromjson | .native_filter_configuration | length)'
+```
+
+Or with `just`:
+
+```bash
+just bi-verify
+```
+
+If you changed containers previously, reset and re-bootstrap with:
+
+```bash
+docker compose down -v
+docker compose up -d postgres bi-seed superset
+```
+
+Or with `just`:
+
+```bash
+just bi-reset
+just bi-verify
+```
 
 ## Development Workflow
 
@@ -148,6 +255,52 @@ Note: the DAG uses Docker network `dab-cicd-pipeline_default`. If your compose p
 3. Add tests in `src/tests` and run in CI.
 4. Validate DAB contracts with `python tools/dab_local_adapter.py --target dev-local validate`.
 5. Promote the same pipeline structure to Azure when access becomes available.
+
+## Service Account Connector Demo (AAD Analogue)
+
+Identity and API mapping:
+- `Azure AD / Entra ID` -> `Keycloak`
+- `Service Principal` -> `Keycloak confidential client with service account`
+- `Protected API` -> `mock-api` with token introspection
+
+Preconfigured local identity assets:
+- realm: `local-pipeline`
+- connector client id/secret: `connector-client` / `connector-secret`
+- API introspection client id/secret: `mock-api` / `mock-api-secret`
+
+Run end-to-end demo:
+
+```bash
+just connector-demo
+```
+
+What `connector-demo` does:
+1. starts `postgres`, `bi-seed`, `keycloak`, `mock-api`, and `airflow`
+2. obtains OAuth2 `client_credentials` token from Keycloak
+3. calls protected `mock-api` endpoint with bearer token
+4. upserts API payload into `analytics.connector_events`
+5. writes run audit row to `analytics.pipeline_runs`
+
+Useful local URLs:
+- Keycloak: `http://localhost:8091`
+- Mock API health: `http://localhost:8092/health`
+
+Airflow DAG for this demo:
+- DAG id: `service_account_connector_pipeline`
+- run config example:
+
+```json
+{
+  "since_days": 3
+}
+```
+
+CI smoke coverage:
+- workflow job: `connector-auth-smoke`
+- verifies:
+  - mock API protected endpoint is reachable
+  - connector ingest writes rows to `analytics.connector_events`
+  - latest connector run in `analytics.pipeline_runs` is `success`
 
 ## Defined Data Asset Layers
 

@@ -43,11 +43,69 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./tools:/tools:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pipeline -d pipeline"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  bi-seed:
+    image: postgres:16
+    container_name: bi-seed
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./tools:/tools:ro
+    command: >
+      bash -lc "
+      psql postgresql://pipeline:pipeline@postgres:5432/pipeline -f /tools/seed_bi.sql
+      "
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: keycloak
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8091:8080"
+    volumes:
+      - ./keycloak/realm-local-pipeline.json:/opt/keycloak/data/import/realm-local-pipeline.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  mock-api:
+    image: python:3.11-slim
+    container_name: mock-api
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    environment:
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: local-pipeline
+      INTROSPECT_CLIENT_ID: mock-api
+      INTROSPECT_CLIENT_SECRET: mock-api-secret
+      EXPECTED_CONNECTOR_CLIENT_ID: connector-client
+    ports:
+      - "8092:8000"
+    volumes:
+      - ./mock_api:/app:ro
+    command: >
+      bash -lc "
+      pip install --no-cache-dir -r /app/requirements.txt &&
+      python /app/app.py
+      "
+    healthcheck:
+      test: ["CMD-SHELL", "python - <<'PY'\nimport urllib.request\nurllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)\nprint('ok')\nPY"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   spark:
     image: bitnami/spark:3.5
@@ -101,7 +159,7 @@ services:
       AIRFLOW__CORE__FERNET_KEY: ""
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW_UID: "50000"
-      _PIP_ADDITIONAL_REQUIREMENTS: "apache-airflow-providers-apache-spark apache-airflow-providers-docker boto3"
+      _PIP_ADDITIONAL_REQUIREMENTS: "apache-airflow-providers-apache-spark apache-airflow-providers-docker boto3 requests"
     ports:
       - "8088:8080"
     volumes:
@@ -126,6 +184,44 @@ services:
       airflow scheduler
       "
 
+  superset:
+    image: apache/superset:4.0.2
+    container_name: superset
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_SECRET_KEY: dev-only-change-me
+      SUPERSET_ADMIN_USER: admin
+      SUPERSET_ADMIN_PASSWORD: admin
+      SUPERSET_ADMIN_FIRSTNAME: Superset
+      SUPERSET_ADMIN_LASTNAME: Admin
+      SUPERSET_ADMIN_EMAIL: admin@example.com
+    ports:
+      - "8090:8088"
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./superset/bootstrap:/app/superset_bootstrap:ro
+    command: >
+      /bin/sh -c "
+      superset db upgrade &&
+      superset fab create-admin
+      --username $$SUPERSET_ADMIN_USER
+      --firstname $$SUPERSET_ADMIN_FIRSTNAME
+      --lastname $$SUPERSET_ADMIN_LASTNAME
+      --email $$SUPERSET_ADMIN_EMAIL
+      --password $$SUPERSET_ADMIN_PASSWORD || true &&
+      superset init &&
+      superset import-directory -o -f /app/superset_bootstrap &&
+      superset set-database-uri
+      -d PostgreSQL
+      -u postgresql+psycopg2://pipeline:pipeline@postgres:5432/pipeline &&
+      superset run -h 0.0.0.0 -p 8088
+      "
+
 volumes:
   minio_data:
   postgres_data:
+  superset_home:
