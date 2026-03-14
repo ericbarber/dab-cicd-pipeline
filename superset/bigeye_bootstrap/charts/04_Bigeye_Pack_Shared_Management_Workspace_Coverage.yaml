@@ -1,0 +1,36 @@
+slice_name: 'Mgmt: Workspace Coverage (Latest Month)'
+description: Shows latest-month monitored dataset count, billable dataset count, and billable dataset coverage percentage by workspace to quantify current coverage yield.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace_name
+  - metric_run_month
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(cntd_datasets)
+    label: datasets
+  - expressionType: SQL
+    sqlExpression: SUM(cntd_billable_datasets)
+    label: billable_datasets
+  - expressionType: SQL
+    sqlExpression: AVG(billable_dataset_coverage_pct)
+    label: billable_dataset_coverage_pct
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 3
+query_context: '{}'
+cache_timeout: null
+uuid: 613d2f42-f218-4f84-82a3-a0f328f57a31
+version: 1.0.0
+dataset_uuid: 4efee62e-e8b8-491b-a8f4-9df3891f66fd

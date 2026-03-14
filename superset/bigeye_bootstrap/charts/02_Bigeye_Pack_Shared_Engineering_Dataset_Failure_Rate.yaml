@@ -1,0 +1,36 @@
+slice_name: 'Eng: Dataset Failure Rate (Top)'
+description: Calculates dataset failure rate as failed runs divided by total runs, with a volume threshold to reduce noise; use it to prioritize high-pain datasets for remediation.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace
+  - dataset
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(total_runs)
+    label: total_runs
+  - expressionType: SQL
+    sqlExpression: SUM(failed_runs)
+    label: failed_runs
+  - expressionType: SQL
+    sqlExpression: MAX(failure_rate_pct)
+    label: failure_rate_pct
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 2
+query_context: '{}'
+cache_timeout: null
+uuid: 5fcb57e8-cfa9-48fd-a5b6-c38cef4ea510
+version: 1.0.0
+dataset_uuid: f89ff7e7-f00a-4a67-9f42-7748f73fd3c9

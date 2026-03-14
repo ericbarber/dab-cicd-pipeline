@@ -1,0 +1,32 @@
+slice_name: 'Eng: Open Issues by Status'
+description: Counts non-closed issues by status so teams can see current backlog pressure and where work is waiting, active, or blocked.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - issue_status
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(issues)
+    label: issues
+  - expressionType: SQL
+    sqlExpression: AVG(avg_priority)
+    label: avg_priority
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 2
+query_context: '{}'
+cache_timeout: null
+uuid: 317dd1af-3a4a-4a95-8595-9dd9fced75e1
+version: 1.0.0
+dataset_uuid: 2eba0396-320f-4174-8fd0-89de0585d0f2

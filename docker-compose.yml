@@ -204,6 +204,7 @@ services:
       - superset_home:/app/superset_home
       - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
       - ./superset/bootstrap:/app/superset_bootstrap:ro
+      - ./superset/bigeye_bootstrap:/app/superset_bigeye:ro
     command: >
       /bin/sh -c "
       superset db upgrade &&

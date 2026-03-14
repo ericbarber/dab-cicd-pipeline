@@ -1,0 +1,45 @@
+table_name: bigeye_governance_collection_coverage
+main_dttm_col: null
+description: Governance grouping view showing how many metrics are attached to each collection so teams can assess monitor organization and policy completeness.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: e3825ce1-4839-4038-bd52-d65a950fddf2
+metrics:
+- metric_name: metrics_in_collection_sum
+  verbose_name: SUM(metrics_in_collection)
+  metric_type: sum
+  expression: SUM(metrics_in_collection)
+columns:
+- column_name: workspace_id
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Workspace identifier for the collection coverage slice.
+- column_name: collection_name
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Bigeye collection name used to group related metrics.
+- column_name: metrics_in_collection
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of metrics mapped to the collection.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

@@ -20,6 +20,10 @@ bi-smoke: bi-up bi-verify
 pipeline-demo-report:
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/demo_pipeline_checks.sql
 
+bigeye-postgres-up:
+  docker compose up -d postgres
+  for i in {1..30}; do if docker compose exec -T postgres pg_isready -U pipeline -d pipeline >/dev/null 2>&1; then exit 0; fi; sleep 2; done; echo "postgres did not become ready" >&2; exit 1
+
 connector-up:
   docker compose up -d postgres bi-seed keycloak mock-api airflow
 
@@ -31,3 +35,85 @@ connector-check:
   docker compose exec -T postgres psql -U pipeline -d pipeline -c "select pipeline_name, status, started_at, rows_in_batch from analytics.pipeline_runs where pipeline_name='service_account_connector_pipeline' order by started_at desc limit 5;"
 
 connector-demo: connector-up connector-run connector-check
+
+bigeye-install:
+  if [ -x .venv/bin/python ]; then .venv/bin/python -m pip install -r bigeye/requirements.txt; else python3 -m pip install -r bigeye/requirements.txt; fi
+
+bigeye-ingest: bigeye-install bigeye-postgres-up
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY src/jobs/bigeye_share_ingest.py
+
+bigeye-conn-test: bigeye-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY tools/bigeye_conn_test.py
+
+bigeye-profile: bigeye-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY tools/bigeye_share_profile.py
+
+bigeye-schema-review: bigeye-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY tools/bigeye_schema_review.py
+
+bigeye-report-catalog: bigeye-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY tools/bigeye_report_catalog.py --include-pipeline-runs
+
+bigeye-review-playbook:
+  @echo "Open: bigeye/report_review_playbook.md"
+  @echo "Template: bigeye/report_review_template.md"
+  @echo "KPI CR: bigeye/kpi_change_request_template.md"
+
+bigeye-soul-validate: bigeye-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_soul_validate.py
+
+bigeye-describe:
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_descriptions.sql
+
+bigeye-report-engineering: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_engineering_report.sql
+
+bigeye-report-management: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_management_report.sql
+
+bigeye-report-governance: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_governance_report.sql
+
+bigeye-report-dataops: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_dataops_report.sql
+
+bigeye-report-persona-phase1: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_persona_phase1_report.sql
+
+bigeye-kpi-validate: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_kpi_validation.sql
+
+bigeye-report-pack: bigeye-soul-validate bigeye-report-engineering bigeye-report-management bigeye-report-governance bigeye-report-dataops bigeye-report-persona-phase1
+
+bigeye-superset-publish: bigeye-soul-validate
+  docker compose up -d superset
+  docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye
+
+bigeye-dashboard-refresh:
+  just bigeye-ingest
+  just bigeye-describe
+  just bigeye-kpi-validate
+  just bigeye-report-pack
+  just bigeye-superset-publish
+
+bigeye-persona-refresh: bigeye-dashboard-refresh
+  @echo "Published core and persona Bigeye dashboards to Superset."
+
+bigeye-reporting-refresh-local:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY src/jobs/bigeye_share_ingest.py --reporting-only --pipeline-name bigeye_reporting_refresh
+
+bigeye-dashboard-refresh-local:
+  just bigeye-reporting-refresh-local
+  just bigeye-describe
+  just bigeye-kpi-validate
+  just bigeye-report-pack
+  just bigeye-superset-publish
+
+bigeye-persona-refresh-local: bigeye-dashboard-refresh-local
+  @echo "Rebuilt local Bigeye reporting views and published core and persona dashboards."
+
+bigeye-demo:
+  just bigeye-conn-test
+  just bigeye-ingest
+  just bigeye-report-pack
+  just bigeye-superset-publish

@@ -1,0 +1,40 @@
+slice_name: 'Mgmt: Monitoring Footprint'
+description: Counts distinct datasets and metrics, plus deployed and muted monitors, by workspace, source, and schema so leaders can judge monitoring scope versus control quality.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace
+  - source
+  - schema_name
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(datasets_monitored)
+    label: datasets_monitored
+  - expressionType: SQL
+    sqlExpression: SUM(metrics_monitored)
+    label: metrics_monitored
+  - expressionType: SQL
+    sqlExpression: SUM(metrics_deployed)
+    label: metrics_deployed
+  - expressionType: SQL
+    sqlExpression: SUM(metrics_muted)
+    label: metrics_muted
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 3
+query_context: '{}'
+cache_timeout: null
+uuid: d846c27e-e06a-4ece-abd6-6a0eafbb4874
+version: 1.0.0
+dataset_uuid: 08807b91-8990-4c72-af85-df0b652b0adc

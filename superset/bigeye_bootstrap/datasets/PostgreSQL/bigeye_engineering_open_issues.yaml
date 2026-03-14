@@ -1,0 +1,45 @@
+table_name: bigeye_engineering_open_issues
+main_dttm_col: null
+description: Engineering backlog view showing open issue counts by status so teams can see unresolved quality demand and coordination pressure.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 2eba0396-320f-4174-8fd0-89de0585d0f2
+metrics:
+- metric_name: issues_sum
+  verbose_name: SUM(issues)
+  metric_type: sum
+  expression: SUM(issues)
+columns:
+- column_name: issue_status
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Current workflow status of the open issue.
+- column_name: issues
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of open issues currently in the status bucket.
+- column_name: avg_priority
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Average issue priority in the status bucket, useful for separating volume from severity.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

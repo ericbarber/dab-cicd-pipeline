@@ -1,0 +1,77 @@
+table_name: bigeye_engineering_workspace_reliability_30d
+main_dttm_col: null
+description: Workspace reliability summary for the last 30 days, combining pass rate, failure rate, and p95 scan intensity into one operational control view.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: d4a45f80-16b4-4597-8d4a-57d2d551eb0b
+metrics:
+- metric_name: total_runs_sum
+  verbose_name: SUM(total_runs)
+  metric_type: sum
+  expression: SUM(total_runs)
+- metric_name: failed_runs_sum
+  verbose_name: SUM(failed_runs)
+  metric_type: sum
+  expression: SUM(failed_runs)
+columns:
+- column_name: workspace
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Workspace name or identifier for the reliability summary.
+- column_name: total_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total number of metric runs in the 30-day review window.
+- column_name: failed_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Failed or errored metric runs in the 30-day review window.
+- column_name: passed_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Successful metric runs in the 30-day review window.
+- column_name: pass_rate_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Pass rate percentage, calculated as passed_runs / total_runs.
+- column_name: failure_rate_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Failure rate percentage, calculated as failed_runs / total_runs.
+- column_name: p95_rows_scanned
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+  description: 95th percentile of rows scanned per run, indicating workload intensity and potential cost concentration.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

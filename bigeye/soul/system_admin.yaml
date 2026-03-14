@@ -1,0 +1,114 @@
+version: 1
+document_id: bigeye_soul_system_admin
+persona_id: system_admin
+display_name: System Admin
+status: approved_for_report_generation
+role_intent: Determine whether the Bigeye ingestion and reporting system is fresh, stable, and safe to use operationally.
+review_standard: Answer whether the Bigeye reporting system is current, stable, and safe to rely on right now.
+review_cadence: daily
+source_documents:
+  - bigeye/soul/system_admin.md
+  - bigeye/persona_metric_deep_review.md
+  - bigeye/persona_dashboard_metric_matrix.yaml
+dashboard_assets:
+  persona_dashboard: superset/bigeye_bootstrap/dashboards/07_Bigeye_Pack_Persona_System_Admin.yaml
+  shared_support:
+    - superset/bigeye_bootstrap/dashboards/04_Bigeye_Pack_Shared_DataOps_Freshness_and_Pipeline_Stability.yaml
+    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
+primary_decisions:
+  - intervene_in_orchestration_or_scheduling
+  - escalate_freshness_or_pipeline_incidents
+  - trust_or_hold_dashboard_consumption
+canonical_metrics:
+  - priority: 1
+    metric_id: sa_pipeline_success_rate_30d
+    source_view: analytics.bigeye_sa_pipeline_success_rate_30d
+    visual: line_and_kpi
+  - priority: 2
+    metric_id: dops_hours_since_load
+    source_view: analytics.bigeye_data_freshness
+    visual: exceptions_table
+  - priority: 3
+    metric_id: dops_pipeline_runs_by_status_30d
+    source_view: analytics.bigeye_dataops_pipeline_status_trend_30d
+    visual: stacked_line
+  - priority: 4
+    metric_id: eng_metric_runs_per_minute_24h
+    source_view: analytics.bigeye_engineering_run_volume_minute_24h
+    visual: line
+  - priority: 5
+    metric_id: eng_failed_runs_by_reason_30d
+    source_view: analytics.bigeye_engineering_failure_reason_trend_30d
+    visual: ranked_stacked_bar
+  - priority: 6
+    metric_id: eng_workspace_failure_rate_pct_30d
+    source_view: analytics.bigeye_engineering_workspace_reliability_30d
+    visual: ranked_bar
+  - priority: 7
+    metric_id: dops_pipeline_run_audit
+    source_view: analytics.pipeline_runs
+    visual: audit_table
+analytic_requests:
+  - request_id: sa_01
+    priority: 1
+    request: Show whether the reporting layer is fresh right now.
+    supported_by_metrics:
+      - dops_hours_since_load
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/09_Bigeye_Pack_Shared_DataOps_Freshness_by_Object.yaml
+  - request_id: sa_02
+    priority: 2
+    request: Show whether Bigeye-related pipelines are succeeding consistently.
+    supported_by_metrics:
+      - sa_pipeline_success_rate_30d
+      - dops_pipeline_runs_by_status_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/31_Bigeye_Pack_Persona_System_Admin_Pipeline_Success_Rate_30d.yaml
+      - superset/bigeye_bootstrap/charts/22_Bigeye_Pack_Shared_DataOps_Pipeline_Status_Trend_30d.yaml
+  - request_id: sa_03
+    priority: 3
+    request: Show whether workload volume is stable or bursty.
+    supported_by_metrics:
+      - eng_metric_runs_per_minute_24h
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/24_Bigeye_Pack_Shared_Engineering_Run_Volume_Minute_24h.yaml
+  - request_id: sa_04
+    priority: 4
+    request: Show whether failures are operational or data-quality driven.
+    supported_by_metrics:
+      - eng_failed_runs_by_reason_30d
+      - eng_workspace_failure_rate_pct_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/23_Bigeye_Pack_Shared_Engineering_Failure_Reason_Trend_30d.yaml
+      - superset/bigeye_bootstrap/charts/27_Bigeye_Pack_Shared_Engineering_Workspace_Failure_Rate_30d.yaml
+  - request_id: sa_05
+    priority: 5
+    request: Show where the current exceptions are.
+    supported_by_metrics:
+      - dops_hours_since_load
+      - dops_pipeline_run_audit
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/09_Bigeye_Pack_Shared_DataOps_Freshness_by_Object.yaml
+      - superset/bigeye_bootstrap/charts/11_Bigeye_Pack_Shared_DataOps_Pipeline_Run_Audit.yaml
+  - request_id: sa_06
+    priority: 6
+    request: Show which objects or jobs need intervention first.
+    supported_by_metrics:
+      - dops_hours_since_load
+      - dops_pipeline_run_audit
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/11_Bigeye_Pack_Shared_DataOps_Pipeline_Run_Audit.yaml
+      - superset/bigeye_bootstrap/charts/09_Bigeye_Pack_Shared_DataOps_Freshness_by_Object.yaml
+  - request_id: sa_07
+    priority: 7
+    request: Show enough context to separate stale data from real monitoring defects.
+    supported_by_metrics:
+      - dops_hours_since_load
+      - eng_failed_runs_by_reason_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/09_Bigeye_Pack_Shared_DataOps_Freshness_by_Object.yaml
+      - superset/bigeye_bootstrap/charts/23_Bigeye_Pack_Shared_Engineering_Failure_Reason_Trend_30d.yaml
+report_generation_hints:
+  dashboard_opening_theme: service_stability_and_reporting_trust
+  lead_with: freshness_and_pipeline_health
+  escalation_focus: stale_data_vs_true_incident

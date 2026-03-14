@@ -1,0 +1,45 @@
+slice_name: 'PM: Backlog Flow (30D)'
+description: Tracks daily issues created, issues closed, and net backlog delta where delta equals created minus closed; positive values indicate backlog accumulation and delivery drag.
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+  x_axis: issue_day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(issues_created)
+    label: issues_created
+  - expressionType: SQL
+    sqlExpression: SUM(issues_closed)
+    label: issues_closed
+  - expressionType: SQL
+    sqlExpression: SUM(net_backlog_delta)
+    label: net_backlog_delta
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: issue_day
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  row_limit: 10000
+  truncate_metric: true
+  comparison_type: values
+  annotation_layers: []
+  color_scheme: supersetColors
+  seriesType: line
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  rich_tooltip: true
+  y_axis_format: SMART_NUMBER
+  dashboards: []
+query_context: '{}'
+cache_timeout: null
+uuid: 7b33189f-7ddb-49e8-9db0-2acc4fb83258
+version: 1.0.0
+dataset_uuid: 88ffafa0-34f0-47c7-9086-cb56b28ab018

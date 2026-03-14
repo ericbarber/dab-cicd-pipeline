@@ -1,0 +1,42 @@
+slice_name: 'PM: Issue Ack Breach (7D)'
+description: Shows daily new issues and acknowledgement SLA breach percentage, calculated as issues not acknowledged within 24 hours divided by new issues; rising values indicate weak response discipline.
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+  x_axis: issue_day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(ack_breach_pct)
+    label: ack_breach_pct
+  - expressionType: SQL
+    sqlExpression: SUM(new_issues)
+    label: new_issues
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: issue_day
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  row_limit: 10000
+  truncate_metric: true
+  comparison_type: values
+  annotation_layers: []
+  color_scheme: supersetColors
+  seriesType: line
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  rich_tooltip: true
+  y_axis_format: SMART_NUMBER
+  dashboards: []
+query_context: '{}'
+cache_timeout: null
+uuid: 1bfbac50-625b-4aff-96f3-de85dd94efa7
+version: 1.0.0
+dataset_uuid: 8d513348-2758-4018-9aed-a69a9e7bfe7c

@@ -1,0 +1,70 @@
+table_name: bigeye_data_daily_volume_30d
+main_dttm_col: run_day
+description: DataOps workload view showing daily Bigeye run volume and scan intensity over the last 30 days so teams can judge operating load and processing variation.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 1e01b75f-4012-4119-8f17-fd0dbfcdf419
+metrics:
+- metric_name: metric_runs_sum
+  verbose_name: SUM(metric_runs)
+  metric_type: sum
+  expression: SUM(metric_runs)
+- metric_name: rows_scanned_sum
+  verbose_name: SUM(rows_scanned)
+  metric_type: sum
+  expression: SUM(rows_scanned)
+columns:
+- column_name: run_day
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+  description: Calendar day for the workload bucket.
+- column_name: metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total metric runs executed on the day.
+- column_name: distinct_metrics
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct metrics that executed on the day.
+- column_name: distinct_workspaces
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct workspaces contributing runs on the day.
+- column_name: rows_scanned
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+  description: Total rows scanned by metric runs on the day.
+- column_name: rows_matched
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+  description: Total rows matched or returned by metric runs on the day.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

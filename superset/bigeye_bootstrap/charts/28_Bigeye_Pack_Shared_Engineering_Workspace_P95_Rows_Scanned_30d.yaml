@@ -1,0 +1,31 @@
+slice_name: 'Eng: Workspace P95 Rows Scanned (30D)'
+description: Shows the 95th percentile of rows scanned by workspace over the last 30 days; use it to identify expensive monitoring patterns and tuning opportunities.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace
+  metrics:
+  - expressionType: SQL
+    sqlExpression: MAX(p95_rows_scanned)
+    label: p95_rows_scanned
+  - expressionType: SQL
+    sqlExpression: AVG(pass_rate_pct)
+    label: pass_rate_pct
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards: []
+query_context: '{}'
+cache_timeout: null
+uuid: 052fa9a4-29f4-452b-a2d8-96b767aea502
+version: 1.0.0
+dataset_uuid: d4a45f80-16b4-4597-8d4a-57d2d551eb0b

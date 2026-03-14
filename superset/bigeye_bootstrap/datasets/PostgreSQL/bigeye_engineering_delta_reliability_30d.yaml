@@ -1,0 +1,70 @@
+table_name: bigeye_engineering_delta_reliability_30d
+main_dttm_col: last_run_at
+description: Delta-check reliability view showing how consistently reconciliation-style controls execute and how often they detect failed metrics over the last 30 days.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 8215ed24-bd8f-4540-89a3-4de41bcc5d02
+metrics:
+- metric_name: runs_sum
+  verbose_name: SUM(runs)
+  metric_type: sum
+  expression: SUM(runs)
+- metric_name: failed_metrics_sum
+  verbose_name: SUM(failed_metrics_total)
+  metric_type: sum
+  expression: SUM(failed_metrics_total)
+columns:
+- column_name: delta_name
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Name of the delta check or comparison control.
+- column_name: runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total runs executed for the delta check in the review window.
+- column_name: total_metrics_evaluated
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total metrics evaluated across the delta-check runs.
+- column_name: failed_metrics_total
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total failed metrics detected across the delta-check runs.
+- column_name: failed_metric_rate_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Failed-metric rate percentage, calculated as failed_metrics_total / total_metrics_evaluated.
+- column_name: last_run_at
+  is_dttm: true
+  is_active: true
+  type: TIMESTAMP
+  groupby: true
+  filterable: true
+  description: Timestamp of the most recent delta-check run.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

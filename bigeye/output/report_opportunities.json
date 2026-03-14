@@ -1,0 +1,1931 @@
+{
+  "assets": [
+    {
+      "columns": [
+        "run_day",
+        "metric_runs",
+        "distinct_metrics",
+        "distinct_workspaces",
+        "rows_scanned",
+        "rows_matched"
+      ],
+      "fq": "analytics.bigeye_data_daily_volume_30d",
+      "id_columns": [],
+      "name": "bigeye_data_daily_volume_30d",
+      "row_count": 31,
+      "schema": "analytics",
+      "time_columns": [
+        "run_day"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "object_name",
+        "latest_loaded_at"
+      ],
+      "fq": "analytics.bigeye_data_freshness",
+      "id_columns": [],
+      "name": "bigeye_data_freshness",
+      "row_count": 8,
+      "schema": "analytics",
+      "time_columns": [
+        "latest_loaded_at"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "run_day",
+        "run_status",
+        "runs"
+      ],
+      "fq": "analytics.bigeye_engineering_daily_status",
+      "id_columns": [],
+      "name": "bigeye_engineering_daily_status",
+      "row_count": 94,
+      "schema": "analytics",
+      "time_columns": [
+        "run_day"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace",
+        "dataset",
+        "total_runs",
+        "failed_runs",
+        "failure_rate_pct"
+      ],
+      "fq": "analytics.bigeye_engineering_dataset_failure",
+      "id_columns": [],
+      "name": "bigeye_engineering_dataset_failure",
+      "row_count": 1262,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "delta_name",
+        "runs",
+        "total_metrics_evaluated",
+        "failed_metrics_total",
+        "failed_metric_rate_pct",
+        "last_run_at"
+      ],
+      "fq": "analytics.bigeye_engineering_delta_reliability_30d",
+      "id_columns": [],
+      "name": "bigeye_engineering_delta_reliability_30d",
+      "row_count": 1,
+      "schema": "analytics",
+      "time_columns": [
+        "last_run_at"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "issue_status",
+        "issues",
+        "avg_age_hours",
+        "max_age_hours"
+      ],
+      "fq": "analytics.bigeye_engineering_issue_age",
+      "id_columns": [],
+      "name": "bigeye_engineering_issue_age",
+      "row_count": 5,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace",
+        "dataset",
+        "metric_id",
+        "metric_name",
+        "last_run_at",
+        "staleness_bucket"
+      ],
+      "fq": "analytics.bigeye_engineering_metric_staleness",
+      "id_columns": [
+        "metric_id"
+      ],
+      "name": "bigeye_engineering_metric_staleness",
+      "row_count": 30283,
+      "schema": "analytics",
+      "time_columns": [
+        "last_run_at"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "issue_status",
+        "issues",
+        "avg_priority"
+      ],
+      "fq": "analytics.bigeye_engineering_open_issues",
+      "id_columns": [],
+      "name": "bigeye_engineering_open_issues",
+      "row_count": 5,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "run_day",
+        "total_runs",
+        "failed_runs",
+        "passed_runs",
+        "pass_rate_pct"
+      ],
+      "fq": "analytics.bigeye_engineering_pass_rate_trend_30d",
+      "id_columns": [],
+      "name": "bigeye_engineering_pass_rate_trend_30d",
+      "row_count": 31,
+      "schema": "analytics",
+      "time_columns": [
+        "run_day"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace",
+        "total_runs",
+        "failed_runs",
+        "passed_runs",
+        "pass_rate_pct",
+        "failure_rate_pct",
+        "p95_rows_scanned"
+      ],
+      "fq": "analytics.bigeye_engineering_workspace_reliability_30d",
+      "id_columns": [],
+      "name": "bigeye_engineering_workspace_reliability_30d",
+      "row_count": 1,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "collection_name",
+        "metrics_in_collection"
+      ],
+      "fq": "analytics.bigeye_governance_collection_coverage",
+      "id_columns": [
+        "workspace_id"
+      ],
+      "name": "bigeye_governance_collection_coverage",
+      "row_count": 6,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace",
+        "metric_created_by_id",
+        "metrics_owned",
+        "muted_metrics",
+        "deleted_metrics",
+        "muted_pct"
+      ],
+      "fq": "analytics.bigeye_governance_metric_ownership",
+      "id_columns": [
+        "metric_created_by_id"
+      ],
+      "name": "bigeye_governance_metric_ownership",
+      "row_count": 7,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace",
+        "dataset",
+        "metric_run_month",
+        "metric_runs",
+        "rows_scanned",
+        "rows_matched"
+      ],
+      "fq": "analytics.bigeye_management_billable_dataset_rank",
+      "id_columns": [],
+      "name": "bigeye_management_billable_dataset_rank",
+      "row_count": 1249,
+      "schema": "analytics",
+      "time_columns": [
+        "metric_run_month"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "metric_run_month",
+        "cnt_metric_runs",
+        "cntd_metrics",
+        "cntd_datasets",
+        "cntd_billable_metric_runs",
+        "cntd_billable_datasets"
+      ],
+      "fq": "analytics.bigeye_management_coverage_trend",
+      "id_columns": [],
+      "name": "bigeye_management_coverage_trend",
+      "row_count": 10,
+      "schema": "analytics",
+      "time_columns": [
+        "metric_run_month"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "metric_run_month_date",
+        "cnt_metric_runs",
+        "cntd_billable_metric_runs",
+        "cntd_datasets",
+        "cntd_billable_datasets",
+        "billable_run_coverage_pct",
+        "billable_dataset_coverage_pct"
+      ],
+      "fq": "analytics.bigeye_management_coverage_trend_monthly",
+      "id_columns": [],
+      "name": "bigeye_management_coverage_trend_monthly",
+      "row_count": 10,
+      "schema": "analytics",
+      "time_columns": [
+        "metric_run_month_date"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace",
+        "source",
+        "schema_name",
+        "datasets_monitored",
+        "metrics_monitored",
+        "metrics_deployed",
+        "metrics_muted"
+      ],
+      "fq": "analytics.bigeye_management_monitoring_footprint",
+      "id_columns": [],
+      "name": "bigeye_management_monitoring_footprint",
+      "row_count": 161,
+      "schema": "analytics",
+      "time_columns": [],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "workspace_name",
+        "metric_run_month",
+        "cnt_metric_runs",
+        "cntd_metrics",
+        "cntd_datasets",
+        "cntd_billable_metric_runs",
+        "cntd_billable_datasets",
+        "billable_dataset_coverage_pct",
+        "billable_run_coverage_pct"
+      ],
+      "fq": "analytics.bigeye_management_workspace_coverage",
+      "id_columns": [
+        "workspace_id"
+      ],
+      "name": "bigeye_management_workspace_coverage",
+      "row_count": 1,
+      "schema": "analytics",
+      "time_columns": [
+        "metric_run_month"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "workspace_name",
+        "metric_run_month",
+        "cnt_metric_runs",
+        "cntd_metrics",
+        "cntd_datasets",
+        "cntd_billable_metric_runs",
+        "cntd_billable_datasets",
+        "billable_dataset_coverage_pct",
+        "billable_run_coverage_pct",
+        "monitoring_health_score"
+      ],
+      "fq": "analytics.bigeye_management_workspace_health",
+      "id_columns": [
+        "workspace_id"
+      ],
+      "name": "bigeye_management_workspace_health",
+      "row_count": 1,
+      "schema": "analytics",
+      "time_columns": [
+        "metric_run_month"
+      ],
+      "type": "VIEW"
+    },
+    {
+      "columns": [
+        "run_id",
+        "pipeline_name",
+        "status",
+        "started_at",
+        "finished_at",
+        "window_start",
+        "window_end",
+        "rows_in_batch",
+        "rows_in_target",
+        "error_message"
+      ],
+      "fq": "analytics.pipeline_runs",
+      "id_columns": [
+        "run_id"
+      ],
+      "name": "pipeline_runs",
+      "row_count": 9,
+      "schema": "analytics",
+      "time_columns": [
+        "started_at",
+        "finished_at"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "workspace_name",
+        "metric_run_month",
+        "cnt_metric_runs",
+        "cntd_metrics",
+        "cntd_datasets",
+        "cnt_billable_metric_runs",
+        "cntd_billable_datasets",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.agg_workspace_monthly",
+      "id_columns": [
+        "workspace_id"
+      ],
+      "name": "agg_workspace_monthly",
+      "row_count": 10,
+      "schema": "bigeye",
+      "time_columns": [
+        "metric_run_month",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "collection_id",
+        "collection_name",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.dim_collection",
+      "id_columns": [
+        "workspace_id",
+        "collection_id"
+      ],
+      "name": "dim_collection",
+      "row_count": 6,
+      "schema": "bigeye",
+      "time_columns": [
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "delta_id",
+        "delta_name",
+        "last_run_at",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.dim_delta",
+      "id_columns": [
+        "delta_id"
+      ],
+      "name": "dim_delta",
+      "row_count": 0,
+      "schema": "bigeye",
+      "time_columns": [
+        "last_run_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "metric_id",
+        "issue_id",
+        "issue_created_at",
+        "issue_current_status",
+        "issue_priority_score",
+        "issue_closed_at",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.dim_issue",
+      "id_columns": [
+        "workspace_id",
+        "metric_id",
+        "issue_id"
+      ],
+      "name": "dim_issue",
+      "row_count": 8706,
+      "schema": "bigeye",
+      "time_columns": [
+        "issue_created_at",
+        "issue_closed_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "metric_id",
+        "column_id",
+        "column_name",
+        "table_name",
+        "schema_name",
+        "db_name",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.dim_linked_columns",
+      "id_columns": [
+        "metric_id",
+        "column_id"
+      ],
+      "name": "dim_linked_columns",
+      "row_count": 0,
+      "schema": "bigeye",
+      "time_columns": [
+        "created_at",
+        "updated_at",
+        "deleted_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "workspace_name",
+        "source_id",
+        "source_name",
+        "source_warehousevendor",
+        "schema_id",
+        "schema_name",
+        "dataset_id",
+        "dataset_name",
+        "column_name",
+        "metric_id",
+        "custom_rule_id",
+        "metric_name",
+        "metric_given_name",
+        "metric_description",
+        "metric_template_id",
+        "metric_created_by_id",
+        "metric_created_at",
+        "metric_first_run_at",
+        "metric_updated_by_id",
+        "metric_updated_at",
+        "metric_delted_by_id",
+        "metric_deleted_at",
+        "metric_owner_id",
+        "metric_creation_state",
+        "metric_category",
+        "new_metric_category",
+        "default_data_dimension",
+        "assigned_data_dimension",
+        "metric_type",
+        "metric_aggregationtype",
+        "metric_lookback_type",
+        "metric_interval_type",
+        "metric_interval_value",
+        "metric_schedule",
+        "metric_conditions",
+        "rct_column",
+        "threshold_type",
+        "threshold_bound",
+        "threshold_sensitivity",
+        "metric_is_deployed",
+        "metric_is_deployed_bigconfig",
+        "metric_grain_size",
+        "metric_partitionstolookback",
+        "metric_group_count_total",
+        "metric_group_count_critical",
+        "metric_status",
+        "is_muted",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.dim_metric",
+      "id_columns": [
+        "workspace_id",
+        "source_id",
+        "schema_id",
+        "dataset_id",
+        "metric_id",
+        "custom_rule_id",
+        "metric_template_id",
+        "metric_created_by_id",
+        "metric_updated_by_id",
+        "metric_delted_by_id",
+        "metric_owner_id"
+      ],
+      "name": "dim_metric",
+      "row_count": 30283,
+      "schema": "bigeye",
+      "time_columns": [
+        "metric_created_at",
+        "metric_first_run_at",
+        "metric_updated_at",
+        "metric_deleted_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "template_id",
+        "template_name",
+        "template_expression",
+        "template_result_type",
+        "template_source",
+        "source_id",
+        "source_warehouse_vendor",
+        "workspace_id",
+        "template_created_at",
+        "template_updated_at",
+        "template_deleted_at",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.dim_template",
+      "id_columns": [
+        "template_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "name": "dim_template",
+      "row_count": 13,
+      "schema": "bigeye",
+      "time_columns": [
+        "template_created_at",
+        "template_updated_at",
+        "template_deleted_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "collection_id",
+        "metric_id",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_collection_metric",
+      "id_columns": [
+        "workspace_id",
+        "collection_id",
+        "metric_id"
+      ],
+      "name": "fact_collection_metric",
+      "row_count": 18874,
+      "schema": "bigeye",
+      "time_columns": [
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "column_profile_id",
+        "column_profile_type",
+        "column_profile_extended_type",
+        "mean",
+        "standard_deviation",
+        "num_outliers",
+        "observed_regex",
+        "observed_regex_percent_match",
+        "column_profile_created_at",
+        "column_profile_created_by_id",
+        "table_profile_id",
+        "table_profile_run_at",
+        "table_profile_status",
+        "table_profile_full_row_count",
+        "table_profile_sample_row_count",
+        "table_profile_sample_method",
+        "dataset_field_id",
+        "dataset_field_name",
+        "dataset_field_type",
+        "dataset_field_semantic_type",
+        "dataset_field_full_type",
+        "dataset_field_is_nullable",
+        "dataset_field_is_partition_field",
+        "dataset_id",
+        "dataset_name",
+        "schema_id",
+        "schema_name",
+        "dataset_table_type",
+        "source_id",
+        "source_name",
+        "source_warehouse_vendor",
+        "workspace_id",
+        "workspace_name",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_column_profile",
+      "id_columns": [
+        "column_profile_id",
+        "column_profile_created_by_id",
+        "table_profile_id",
+        "dataset_field_id",
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "name": "fact_column_profile",
+      "row_count": 2180,
+      "schema": "bigeye",
+      "time_columns": [
+        "column_profile_created_at",
+        "table_profile_run_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "delta_metric_run_id",
+        "delta_metric_run_at",
+        "delta_id",
+        "delta_name",
+        "total_metric_count",
+        "failed_metric_count",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_delta_run",
+      "id_columns": [
+        "delta_metric_run_id",
+        "delta_id"
+      ],
+      "name": "fact_delta_run",
+      "row_count": 58128,
+      "schema": "bigeye",
+      "time_columns": [
+        "delta_metric_run_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "metric_id",
+        "rev_id",
+        "revision_timestamp",
+        "revision_type",
+        "revised_by_user_id",
+        "metric_name",
+        "metric_description",
+        "metric_type",
+        "metric_status",
+        "metric_aggregationtype",
+        "metric_creation_state",
+        "metric_lookback_type",
+        "metric_interval_type",
+        "metric_interval_value",
+        "metric_grain_size",
+        "metric_partitionstolookback",
+        "metric_group_count_total",
+        "metric_group_count_critical",
+        "rct_column_names",
+        "custom_rule_id",
+        "created_by_id",
+        "updated_by_id",
+        "deleted_by_id",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+        "dataset_id",
+        "dataset_name",
+        "schema_name",
+        "source_id",
+        "source_name",
+        "workspace_id",
+        "workspace_name",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_metric_revision_history",
+      "id_columns": [
+        "metric_id",
+        "rev_id",
+        "revised_by_user_id",
+        "custom_rule_id",
+        "created_by_id",
+        "updated_by_id",
+        "deleted_by_id",
+        "dataset_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "name": "fact_metric_revision_history",
+      "row_count": 64076,
+      "schema": "bigeye",
+      "time_columns": [
+        "created_at",
+        "updated_at",
+        "deleted_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "workspace_name",
+        "source_id",
+        "source_warehousevendor",
+        "schema_id",
+        "dataset_id",
+        "metric_id",
+        "metric_event_id",
+        "metric_run_id",
+        "issue_id",
+        "metric_run_status",
+        "metric_failed_message",
+        "metric_run_at",
+        "metric_run_failure_reason",
+        "metric_run_grain_start",
+        "metric_run_grain_end",
+        "threshold_is_post_hoc",
+        "metric_status",
+        "metric_actual_value",
+        "metric_actual_value_converted",
+        "threshold_lower_crit",
+        "threshold_upper_crit",
+        "metric_group_count_total",
+        "metric_group_count_critical",
+        "rows_matched",
+        "rows_scanned",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_metric_run",
+      "id_columns": [
+        "workspace_id",
+        "source_id",
+        "schema_id",
+        "dataset_id",
+        "metric_id",
+        "metric_event_id",
+        "metric_run_id",
+        "issue_id"
+      ],
+      "name": "fact_metric_run",
+      "row_count": 3533567,
+      "schema": "bigeye",
+      "time_columns": [
+        "metric_run_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "table_profile_id",
+        "table_profile_run_at",
+        "table_profile_status",
+        "execution_duration_seconds",
+        "full_row_count",
+        "full_column_count",
+        "sample_row_count",
+        "sample_method",
+        "row_limit",
+        "where_clause",
+        "table_profile_created_at",
+        "table_profile_created_by_id",
+        "dataset_id",
+        "dataset_name",
+        "schema_id",
+        "schema_name",
+        "dataset_table_type",
+        "source_id",
+        "source_name",
+        "source_warehouse_vendor",
+        "workspace_id",
+        "workspace_name",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_table_profile",
+      "id_columns": [
+        "table_profile_id",
+        "table_profile_created_by_id",
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "name": "fact_table_profile",
+      "row_count": 95,
+      "schema": "bigeye",
+      "time_columns": [
+        "table_profile_run_at",
+        "table_profile_created_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    },
+    {
+      "columns": [
+        "workspace_id",
+        "workspace_name",
+        "group_id",
+        "group_name",
+        "idp_group",
+        "is_default_group",
+        "role_id",
+        "role_type",
+        "granted_at",
+        "granted_by_id",
+        "_loaded_at_ts"
+      ],
+      "fq": "bigeye.fact_workspace_access",
+      "id_columns": [
+        "workspace_id",
+        "group_id",
+        "role_id",
+        "granted_by_id"
+      ],
+      "name": "fact_workspace_access",
+      "row_count": 1,
+      "schema": "bigeye",
+      "time_columns": [
+        "granted_at",
+        "_loaded_at_ts"
+      ],
+      "type": "BASE TABLE"
+    }
+  ],
+  "connection": {
+    "database": "pipeline",
+    "host": "localhost",
+    "schemas": [
+      "bigeye",
+      "analytics"
+    ]
+  },
+  "generated_at": "2026-03-11T19:50:35.237118+00:00",
+  "opportunities": [
+    {
+      "audience": "DataOps",
+      "available_assets": [
+        "analytics.bigeye_data_freshness",
+        "analytics.bigeye_data_daily_volume_30d",
+        "analytics.pipeline_runs"
+      ],
+      "freshness_score_pct": 100.0,
+      "impact": 5,
+      "missing_assets": [],
+      "owner": "Platform Reliability",
+      "primary_assets": [
+        "analytics.bigeye_data_freshness",
+        "analytics.bigeye_data_daily_volume_30d",
+        "analytics.pipeline_runs"
+      ],
+      "priority_score": 5.0,
+      "question": "Are ingest and monitoring pipelines fresh and scaling predictably?",
+      "readiness_pct": 100.0,
+      "report": "DataOps Freshness and Throughput",
+      "suggested_visuals": [
+        "freshness lollipop",
+        "timeseries line",
+        "status distribution"
+      ]
+    },
+    {
+      "audience": "Leadership",
+      "available_assets": [
+        "analytics.bigeye_management_workspace_health",
+        "analytics.bigeye_management_coverage_trend_monthly"
+      ],
+      "freshness_score_pct": 100.0,
+      "impact": 5,
+      "missing_assets": [],
+      "owner": "Data Platform",
+      "primary_assets": [
+        "analytics.bigeye_management_workspace_health",
+        "analytics.bigeye_management_coverage_trend_monthly"
+      ],
+      "priority_score": 5.0,
+      "question": "How is billable monitoring coverage trending across workspaces?",
+      "readiness_pct": 100.0,
+      "report": "Management Coverage Performance",
+      "suggested_visuals": [
+        "timeseries line",
+        "kpi cards",
+        "heatmap by workspace"
+      ]
+    },
+    {
+      "audience": "Data Engineering",
+      "available_assets": [
+        "analytics.bigeye_engineering_pass_rate_trend_30d",
+        "analytics.bigeye_engineering_dataset_failure"
+      ],
+      "freshness_score_pct": 50.0,
+      "impact": 5,
+      "missing_assets": [],
+      "owner": "Monitoring Operations",
+      "primary_assets": [
+        "analytics.bigeye_engineering_pass_rate_trend_30d",
+        "analytics.bigeye_engineering_dataset_failure"
+      ],
+      "priority_score": 3.75,
+      "question": "Are monitoring runs healthy day over day and where are failures concentrated?",
+      "readiness_pct": 100.0,
+      "report": "Engineering Reliability Trend",
+      "suggested_visuals": [
+        "timeseries line",
+        "ranked bar",
+        "detail table"
+      ]
+    },
+    {
+      "audience": "Data Platform",
+      "available_assets": [
+        "bigeye.fact_column_profile",
+        "bigeye.fact_table_profile",
+        "bigeye.fact_metric_revision_history",
+        "bigeye.fact_workspace_access"
+      ],
+      "freshness_score_pct": 100.0,
+      "impact": 3,
+      "missing_assets": [],
+      "owner": "Monitoring Product",
+      "primary_assets": [
+        "bigeye.fact_column_profile",
+        "bigeye.fact_table_profile",
+        "bigeye.fact_metric_revision_history",
+        "bigeye.fact_workspace_access"
+      ],
+      "priority_score": 3.0,
+      "question": "Where can profile/revision/access data unlock additional value?",
+      "readiness_pct": 100.0,
+      "report": "Profile Coverage Expansion",
+      "suggested_visuals": [
+        "coverage funnel",
+        "change timeline",
+        "adoption treemap"
+      ]
+    },
+    {
+      "audience": "Governance",
+      "available_assets": [
+        "analytics.bigeye_governance_metric_ownership",
+        "analytics.bigeye_governance_collection_coverage"
+      ],
+      "freshness_score_pct": 0.0,
+      "impact": 4,
+      "missing_assets": [],
+      "owner": "Data Governance",
+      "primary_assets": [
+        "analytics.bigeye_governance_metric_ownership",
+        "analytics.bigeye_governance_collection_coverage"
+      ],
+      "priority_score": 2.0,
+      "question": "Who owns monitors and where is mute posture elevated?",
+      "readiness_pct": 100.0,
+      "report": "Governance Ownership and Mute Risk",
+      "suggested_visuals": [
+        "bar by owner",
+        "scatter muted_pct vs metrics_owned",
+        "table drilldown"
+      ]
+    },
+    {
+      "audience": "Data Engineering",
+      "available_assets": [
+        "analytics.bigeye_engineering_open_issues",
+        "analytics.bigeye_engineering_issue_age"
+      ],
+      "freshness_score_pct": 0.0,
+      "impact": 4,
+      "missing_assets": [],
+      "owner": "Incident Management",
+      "primary_assets": [
+        "analytics.bigeye_engineering_open_issues",
+        "analytics.bigeye_engineering_issue_age"
+      ],
+      "priority_score": 2.0,
+      "question": "Is issue backlog aging and where does triage bottleneck exist?",
+      "readiness_pct": 100.0,
+      "report": "Issue Pressure and Aging",
+      "suggested_visuals": [
+        "stacked bar",
+        "aging trend",
+        "owner backlog table"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "custom_rule_id",
+        "dataset_id",
+        "metric_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 5
+    },
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "dataset_id",
+        "metric_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 5
+    },
+    {
+      "left": "bigeye.fact_column_profile",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "table_profile_id",
+        "workspace_id"
+      ],
+      "strength": 5
+    },
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 4
+    },
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 4
+    },
+    {
+      "left": "bigeye.fact_column_profile",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 4
+    },
+    {
+      "left": "bigeye.fact_metric_revision_history",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "dataset_id",
+        "metric_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 4
+    },
+    {
+      "left": "bigeye.fact_metric_run",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "dataset_id",
+        "schema_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 4
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "issue_id",
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 3
+    },
+    {
+      "left": "bigeye.fact_column_profile",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "dataset_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 3
+    },
+    {
+      "left": "bigeye.fact_metric_revision_history",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "dataset_id",
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 3
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "collection_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_template",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_template",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_template",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.dim_template",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "source_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.fact_collection_metric",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "bigeye.fact_collection_metric",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "metric_id",
+        "workspace_id"
+      ],
+      "strength": 2
+    },
+    {
+      "left": "analytics.bigeye_engineering_metric_staleness",
+      "right": "bigeye.dim_issue",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_engineering_metric_staleness",
+      "right": "bigeye.dim_linked_columns",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_engineering_metric_staleness",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_engineering_metric_staleness",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_engineering_metric_staleness",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_engineering_metric_staleness",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "analytics.bigeye_management_workspace_coverage",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "analytics.bigeye_management_workspace_health",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.agg_workspace_monthly",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.dim_collection",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.dim_issue",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_collection_coverage",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_governance_metric_ownership",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "metric_created_by_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "analytics.bigeye_management_workspace_health",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.agg_workspace_monthly",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.dim_collection",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.dim_issue",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_coverage",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.agg_workspace_monthly",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.dim_collection",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.dim_issue",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "analytics.bigeye_management_workspace_health",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.dim_collection",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.dim_issue",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.agg_workspace_monthly",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.dim_issue",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_collection",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_delta",
+      "right": "bigeye.fact_delta_run",
+      "shared_keys": [
+        "delta_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.dim_linked_columns",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.dim_template",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_issue",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_linked_columns",
+      "right": "bigeye.dim_metric",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_linked_columns",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_linked_columns",
+      "right": "bigeye.fact_metric_revision_history",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_linked_columns",
+      "right": "bigeye.fact_metric_run",
+      "shared_keys": [
+        "metric_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_metric",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_template",
+      "right": "bigeye.fact_collection_metric",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.dim_template",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_collection_metric",
+      "right": "bigeye.fact_column_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_collection_metric",
+      "right": "bigeye.fact_table_profile",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_collection_metric",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_column_profile",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_metric_revision_history",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_metric_run",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    },
+    {
+      "left": "bigeye.fact_table_profile",
+      "right": "bigeye.fact_workspace_access",
+      "shared_keys": [
+        "workspace_id"
+      ],
+      "strength": 1
+    }
+  ],
+  "summary": {
+    "asset_count": 33,
+    "assets_with_rows": 33,
+    "high_priority_opportunities": 4,
+    "opportunity_count": 6,
+    "relationship_edges": 104,
+    "total_rows": 3749114
+  }
+}

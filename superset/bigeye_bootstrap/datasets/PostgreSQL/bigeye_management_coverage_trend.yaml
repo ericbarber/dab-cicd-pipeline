@@ -1,0 +1,70 @@
+table_name: bigeye_management_coverage_trend
+main_dttm_col: null
+description: Native monthly coverage view showing monitored run volume, metric count, dataset count, and billable coverage using the source month key from Bigeye.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 26af0c59-9cc5-4a11-99d7-b2410d42082b
+metrics:
+- metric_name: metric_runs_sum
+  verbose_name: SUM(cnt_metric_runs)
+  metric_type: sum
+  expression: SUM(cnt_metric_runs)
+- metric_name: billable_runs_sum
+  verbose_name: SUM(cntd_billable_metric_runs)
+  metric_type: sum
+  expression: SUM(cntd_billable_metric_runs)
+columns:
+- column_name: metric_run_month
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Native Bigeye month bucket used in the source aggregate.
+- column_name: cnt_metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total metric runs recorded in the month.
+- column_name: cntd_metrics
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct metrics represented in the month.
+- column_name: cntd_datasets
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct monitored datasets represented in the month.
+- column_name: cntd_billable_metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct billable metric runs recorded in the month.
+- column_name: cntd_billable_datasets
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct billable monitored datasets represented in the month.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

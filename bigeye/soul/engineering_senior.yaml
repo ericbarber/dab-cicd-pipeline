@@ -1,0 +1,103 @@
+version: 1
+document_id: bigeye_soul_engineering_senior
+persona_id: engineering_senior
+display_name: Engineering Senior
+status: approved_for_report_generation
+role_intent: Determine where monitor reliability is weakest, where technical debt is growing, and whether the monitoring estate is becoming more effective or merely larger and noisier.
+review_standard: Answer whether monitoring quality is improving or whether monitoring volume and noise are increasing faster than control value.
+review_cadence: weekly_engineering_review
+source_documents:
+  - bigeye/soul/engineering_senior.md
+  - bigeye/persona_metric_deep_review.md
+  - bigeye/persona_dashboard_metric_matrix.yaml
+dashboard_assets:
+  persona_dashboard: superset/bigeye_bootstrap/dashboards/08_Bigeye_Pack_Persona_Engineering_Senior.yaml
+  shared_support:
+    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
+primary_decisions:
+  - focus_engineering_remediation
+  - intervene_on_monitor_design_standards
+  - rebalance_monitoring_cost_and_signal_quality
+canonical_metrics:
+  - priority: 1
+    metric_id: es_monitor_change_churn_30d
+    source_view: analytics.bigeye_es_monitor_change_churn_30d
+    visual: ranked_bar
+  - priority: 2
+    metric_id: eng_pass_rate_pct_30d
+    source_view: analytics.bigeye_engineering_pass_rate_trend_30d
+    visual: line
+  - priority: 3
+    metric_id: eng_dataset_failure_rate_pct_30d
+    source_view: analytics.bigeye_engineering_dataset_failure
+    visual: ranked_bar
+  - priority: 4
+    metric_id: eng_workspace_failure_rate_pct_30d
+    source_view: analytics.bigeye_engineering_workspace_reliability_30d
+    visual: ranked_bar
+  - priority: 5
+    metric_id: eng_failed_runs_by_reason_30d
+    source_view: analytics.bigeye_engineering_failure_reason_trend_30d
+    visual: stacked_line
+  - priority: 6
+    metric_id: eng_metric_staleness_bucket_count
+    source_view: analytics.bigeye_engineering_metric_staleness
+    visual: donut
+  - priority: 7
+    metric_id: eng_workspace_p95_rows_scanned_30d
+    source_view: analytics.bigeye_engineering_workspace_reliability_30d
+    visual: ranked_bar
+analytic_requests:
+  - request_id: es_01
+    priority: 1
+    request: Show which datasets are driving reliability problems.
+    supported_by_metrics:
+      - eng_dataset_failure_rate_pct_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/02_Bigeye_Pack_Shared_Engineering_Dataset_Failure_Rate.yaml
+  - request_id: es_02
+    priority: 2
+    request: Show whether monitor signal quality is improving over time.
+    supported_by_metrics:
+      - eng_pass_rate_pct_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/18_Bigeye_Pack_Shared_Engineering_Pass_Rate_Trend_30d.yaml
+  - request_id: es_03
+    priority: 3
+    request: Show where staleness or non-running monitors are creating blind spots.
+    supported_by_metrics:
+      - eng_metric_staleness_bucket_count
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/13_Bigeye_Pack_Shared_Engineering_Metric_Staleness.yaml
+  - request_id: es_04
+    priority: 4
+    request: Show whether failure patterns are concentrated in a few recurring causes.
+    supported_by_metrics:
+      - eng_failed_runs_by_reason_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/23_Bigeye_Pack_Shared_Engineering_Failure_Reason_Trend_30d.yaml
+  - request_id: es_05
+    priority: 5
+    request: Show whether failures are clustering by workspace or domain.
+    supported_by_metrics:
+      - eng_workspace_failure_rate_pct_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/27_Bigeye_Pack_Shared_Engineering_Workspace_Failure_Rate_30d.yaml
+  - request_id: es_06
+    priority: 6
+    request: Show where monitoring workload is becoming expensive.
+    supported_by_metrics:
+      - eng_workspace_p95_rows_scanned_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/28_Bigeye_Pack_Shared_Engineering_Workspace_P95_Rows_Scanned_30d.yaml
+  - request_id: es_07
+    priority: 7
+    request: Show which monitors are changing too often and may need redesign.
+    supported_by_metrics:
+      - es_monitor_change_churn_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/33_Bigeye_Pack_Persona_Engineering_Senior_Monitor_Change_Churn_30d.yaml
+report_generation_hints:
+  dashboard_opening_theme: engineering_reliability_and_design_quality
+  lead_with: hotspot_and_signal_quality
+  escalation_focus: noise_cost_and_design_instability

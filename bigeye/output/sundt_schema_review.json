@@ -1,0 +1,2277 @@
+{
+  "database": "BIGEYE",
+  "generated_at": "2026-03-12T23:46:15.740368+00:00",
+  "object_count": 14,
+  "objects": [
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_MONTH",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNT_METRIC_RUNS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNTD_METRICS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNTD_DATASETS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNTD_DELTAS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNTD_DELTA_DATASETS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNT_BILLABLE_METRIC_RUNS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNTD_BILLABLE_DATASETS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "AGG_WORKSPACE_MONTHLY",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 7,
+        "other": 0,
+        "string_like": 2,
+        "temporal_like": 2
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_DESCRIPTION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_OWNER_USER_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_CREATED_BY_USER_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_UPDATED_BY_USER_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_UPDATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_IS_MUTED",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "DIM_COLLECTION",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 1,
+        "numeric_like": 0,
+        "other": 0,
+        "string_like": 7,
+        "temporal_like": 3
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "DELTA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELTA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CREATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "UPDATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "UPDATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "LAST_RUN_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ROW_COUNT",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_ROW_COUNT",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TOTAL_METRIC_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ALERTING_METRIC_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "FAILED_METRIC_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_SCHEMA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_TABLE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_TABLE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_WAREHOUSE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_SCHEMA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_TABLE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_WAREHOUSE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 24,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_TABLE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 25,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 26,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "DIM_DELTA",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 6,
+        "other": 0,
+        "string_like": 16,
+        "temporal_like": 4
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_CURRENT_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_PRIORITY_SCORE",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_MUTED",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "FIRST_ACTIVITY_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "LAST_ACTIVITY_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_ACKED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_MUTED_BY_ACK",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_MONITORING_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_CLOSED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_CLOSING_LABEL",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_AUTO_CLOSED",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNTD_USERS_INTERACTED",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNT_COLLECTIONS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CNT_ACTIVITY",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_INCIDENT",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "PARENT_ISSUE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_ROOT_CAUSE",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        },
+        {
+          "column_name": "NUM_IMPACTED_OBJECTS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 24,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DESCRIPTION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 25,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 26,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "DIM_ISSUE",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 5,
+        "numeric_like": 5,
+        "other": 0,
+        "string_like": 9,
+        "temporal_like": 7
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DB_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "UPDATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELETED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "DIM_LINKED_COLUMNS",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 0,
+        "other": 0,
+        "string_like": 6,
+        "temporal_like": 4
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSEVENDOR",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CUSTOM_RULE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GIVEN_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_DESCRIPTION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_TEMPLATE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_CREATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_FIRST_RUN_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_UPDATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_UPDATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_DELTED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_DELETED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_OWNER_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 24,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_CREATION_STATE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 25,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_CATEGORY",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 26,
+          "source_comment": ""
+        },
+        {
+          "column_name": "NEW_METRIC_CATEGORY",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 27,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DEFAULT_DATA_DIMENSION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 28,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ASSIGNED_DATA_DIMENSION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 29,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 30,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_AGGREGATIONTYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 31,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_LOOKBACK_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 32,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_INTERVAL_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 33,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_INTERVAL_VALUE",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 34,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_SCHEDULE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 35,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_CONDITIONS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 36,
+          "source_comment": ""
+        },
+        {
+          "column_name": "RCT_COLUMN",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 37,
+          "source_comment": ""
+        },
+        {
+          "column_name": "THRESHOLD_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 38,
+          "source_comment": ""
+        },
+        {
+          "column_name": "THRESHOLD_BOUND",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 39,
+          "source_comment": ""
+        },
+        {
+          "column_name": "THRESHOLD_SENSITIVITY",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 40,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_IS_DEPLOYED",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 41,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_IS_DEPLOYED_BIGCONFIG",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 42,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GRAIN_SIZE",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 43,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_PARTITIONSTOLOOKBACK",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 44,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GROUP_COUNT_TOTAL",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 45,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GROUP_COUNT_CRITICAL",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 46,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 47,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_MUTED",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 48,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 49,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "DIM_METRIC",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 3,
+        "numeric_like": 5,
+        "other": 0,
+        "string_like": 36,
+        "temporal_like": 5
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "TEMPLATE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_EXPRESSION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_RESULT_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_SOURCE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSE_VENDOR",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_UPDATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TEMPLATE_DELETED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "DIM_TEMPLATE",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 0,
+        "other": 0,
+        "string_like": 8,
+        "temporal_like": 4
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLLECTION_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_COLLECTION_METRIC",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 0,
+        "other": 0,
+        "string_like": 3,
+        "temporal_like": 1
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "COLUMN_PROFILE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_PROFILE_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_PROFILE_EXTENDED_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "MEAN",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "STANDARD_DEVIATION",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "NUM_OUTLIERS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "OBSERVED_REGEX",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "OBSERVED_REGEX_PERCENT_MATCH",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_PROFILE_CREATED_AT",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "COLUMN_PROFILE_CREATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_RUN_AT",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_FULL_ROW_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_SAMPLE_ROW_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_SAMPLE_METHOD",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_SEMANTIC_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_FULL_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_IS_NULLABLE",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_FIELD_IS_PARTITION_FIELD",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 24,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 25,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 26,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 27,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_TABLE_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 28,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 29,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 30,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSE_VENDOR",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 31,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 32,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 33,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 34,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_COLUMN_PROFILE",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 8,
+        "other": 0,
+        "string_like": 23,
+        "temporal_like": 3
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "DELTA_METRIC_RUN_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELTA_METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELTA_METRIC_RUN_AT",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELTA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELTA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TOTAL_METRIC_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ALERTING_METRIC_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "FAILED_METRIC_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "GROUP_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TOLERANCE",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "USER_SPECIFIED",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_TABLE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_VALUE",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ROW_COUNT",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_TABLE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_VALUE",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TARGET_ROW_COUNT",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_DELTA_RUN",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 1,
+        "numeric_like": 9,
+        "other": 0,
+        "string_like": 8,
+        "temporal_like": 2
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "REV_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "REVISION_TIMESTAMP",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "REVISION_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "REVISED_BY_USER_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_DESCRIPTION",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_AGGREGATIONTYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_CREATION_STATE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_LOOKBACK_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_INTERVAL_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_INTERVAL_VALUE",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GRAIN_SIZE",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_PARTITIONSTOLOOKBACK",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GROUP_COUNT_TOTAL",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GROUP_COUNT_CRITICAL",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "RCT_COLUMN_NAMES",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CUSTOM_RULE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CREATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "UPDATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELETED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        },
+        {
+          "column_name": "CREATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 24,
+          "source_comment": ""
+        },
+        {
+          "column_name": "UPDATED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 25,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DELETED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 26,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 27,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 28,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 29,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 30,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 31,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 32,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 33,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 34,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_METRIC_REVISION_HISTORY",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 5,
+        "other": 0,
+        "string_like": 24,
+        "temporal_like": 5
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSEVENDOR",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_EVENT_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ISSUE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_FAILED_MESSAGE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_AT",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_FAILURE_REASON",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_GRAIN_START",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_RUN_GRAIN_END",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "THRESHOLD_IS_POST_HOC",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_ACTUAL_VALUE",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_ACTUAL_VALUE_CONVERTED",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "THRESHOLD_LOWER_CRIT",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "THRESHOLD_UPPER_CRIT",
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GROUP_COUNT_TOTAL",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        },
+        {
+          "column_name": "METRIC_GROUP_COUNT_CRITICAL",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 24,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ROWS_MATCHED",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 25,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ROWS_SCANNED",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 26,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 27,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_METRIC_RUN",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 1,
+        "numeric_like": 7,
+        "other": 0,
+        "string_like": 15,
+        "temporal_like": 4
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "TABLE_PROFILE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_RUN_AT",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_STATUS",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "EXECUTION_DURATION_SECONDS",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "FULL_ROW_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "FULL_COLUMN_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SAMPLE_ROW_COUNT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SAMPLE_METHOD",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ROW_LIMIT",
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WHERE_CLAUSE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_CREATED_AT",
+          "data_type": "TIMESTAMP_NTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        },
+        {
+          "column_name": "TABLE_PROFILE_CREATED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 12,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 13,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 14,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 15,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SCHEMA_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 16,
+          "source_comment": ""
+        },
+        {
+          "column_name": "DATASET_TABLE_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 17,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 18,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 19,
+          "source_comment": ""
+        },
+        {
+          "column_name": "SOURCE_WAREHOUSE_VENDOR",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 20,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 21,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 22,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 23,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_TABLE_PROFILE",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 0,
+        "numeric_like": 5,
+        "other": 0,
+        "string_like": 15,
+        "temporal_like": 3
+      }
+    },
+    {
+      "columns": [
+        {
+          "column_name": "WORKSPACE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 1,
+          "source_comment": ""
+        },
+        {
+          "column_name": "WORKSPACE_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 2,
+          "source_comment": ""
+        },
+        {
+          "column_name": "GROUP_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 3,
+          "source_comment": ""
+        },
+        {
+          "column_name": "GROUP_NAME",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 4,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IDP_GROUP",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 5,
+          "source_comment": ""
+        },
+        {
+          "column_name": "IS_DEFAULT_GROUP",
+          "data_type": "BOOLEAN",
+          "is_nullable": "YES",
+          "ordinal_position": 6,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ROLE_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 7,
+          "source_comment": ""
+        },
+        {
+          "column_name": "ROLE_TYPE",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 8,
+          "source_comment": ""
+        },
+        {
+          "column_name": "GRANTED_AT",
+          "data_type": "TIMESTAMP_TZ",
+          "is_nullable": "YES",
+          "ordinal_position": 9,
+          "source_comment": ""
+        },
+        {
+          "column_name": "GRANTED_BY_ID",
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "ordinal_position": 10,
+          "source_comment": ""
+        },
+        {
+          "column_name": "_LOADED_AT_TS",
+          "data_type": "TIMESTAMP_LTZ",
+          "is_nullable": "YES",
+          "ordinal_position": 11,
+          "source_comment": ""
+        }
+      ],
+      "object_name": "FACT_WORKSPACE_ACCESS",
+      "object_type": "VIEW",
+      "type_summary": {
+        "boolean_like": 1,
+        "numeric_like": 0,
+        "other": 0,
+        "string_like": 8,
+        "temporal_like": 2
+      }
+    }
+  ],
+  "schema": "SUNDT",
+  "total_columns": 298
+}

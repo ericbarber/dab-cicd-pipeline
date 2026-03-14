@@ -1,0 +1,39 @@
+table_name: bigeye_governance_rct_column_profile
+main_dttm_col: null
+description: Governance coverage view showing which source-system columns have Bigeye metrics attached through DIM_METRIC.RCT_COLUMN and how concentrated that coverage is.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 2b6ad897-7905-4006-ade5-a2b25bf0ae56
+metrics:
+- metric_name: metric_count_sum
+  verbose_name: SUM(metric_count)
+  metric_type: sum
+  expression: SUM(metric_count)
+  description: Total number of metrics defined for the selected rct_column value, used to show control concentration by source column.
+columns:
+- column_name: rct_column
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Value from DIM_METRIC.RCT_COLUMN (column name in source database).
+- column_name: metric_count
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of distinct metrics defined for this rct_column value.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

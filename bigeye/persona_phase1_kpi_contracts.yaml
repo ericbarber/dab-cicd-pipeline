@@ -1,0 +1,176 @@
+version: 1
+document_id: bigeye_persona_phase1_kpi_contracts
+status: approved_pending_implementation
+owner: data-platform
+approved_utc: 2026-03-13T00:57:39Z
+source_review:
+  - bigeye/persona_metric_deep_review.md
+  - bigeye/persona_metric_backlog.yaml
+kpis:
+  - id: pm_backlog_flow_30d
+    name: PM Backlog Flow (30D)
+    audience: project_manager
+    status: contract_approved_view_not_built
+    source_asset_candidate: analytics.bigeye_pm_backlog_flow_30d
+    grain: day
+    dimensions:
+      - issue_day
+    formula_sql: issues_created, issues_closed, and (issues_created - issues_closed) as net_backlog_delta by day
+    candidate_sources:
+      - bigeye.dim_issue.issue_created_at
+      - bigeye.dim_issue.issue_closed_at
+      - bigeye.dim_issue.issue_current_status
+    expected_range:
+      created: [0, 1000000]
+      closed: [0, 1000000]
+      net_backlog_delta: [-1000000, 1000000]
+    goal:
+      operator: "<="
+      value: 0
+      field: net_backlog_delta_rolling_30d
+    owner: analytics-engineering
+    action_owner: delivery-management
+    rationale: Core planning metric showing whether data quality work is being burned down or accumulating.
+    acceptance_criteria:
+      - Daily rows exist for the last 30 days.
+      - Created and closed counts reconcile to source issue events.
+      - Net backlog delta is explainable from inputs.
+
+  - id: pm_issue_ack_breach_pct_7d
+    name: PM Issue Acknowledgement SLA Breach % (7D)
+    audience: project_manager
+    status: contract_approved_view_not_built
+    source_asset_candidate: analytics.bigeye_pm_issue_ack_breach_7d
+    grain: day
+    dimensions:
+      - issue_day
+    formula_sql: issues_not_acked_within_sla / NULLIF(new_issues, 0) * 100
+    candidate_sources:
+      - bigeye.dim_issue.issue_created_at
+      - bigeye.dim_issue.issue_acked_at
+      - bigeye.dim_issue.issue_current_status
+    expected_range: [0, 100]
+    goal:
+      operator: "<="
+      value: 10
+    owner: analytics-engineering
+    action_owner: delivery-management
+    rationale: Measures whether teams are acknowledging new quality work quickly enough for delivery control.
+    acceptance_criteria:
+      - SLA definition is explicit in the view or config.
+      - Percent remains bounded between 0 and 100.
+      - New issue denominator excludes null or malformed create timestamps.
+
+  - id: sa_pipeline_success_rate_30d
+    name: System Admin Pipeline Success Rate (30D)
+    audience: system_admin
+    status: contract_approved_view_not_built
+    source_asset_candidate: analytics.bigeye_sa_pipeline_success_rate_30d
+    grain: day
+    dimensions:
+      - run_day
+      - pipeline_name
+    formula_sql: successful_runs / NULLIF(total_runs, 0) * 100
+    candidate_sources:
+      - analytics.pipeline_runs.pipeline_name
+      - analytics.pipeline_runs.status
+      - analytics.pipeline_runs.started_at
+    expected_range: [0, 100]
+    goal:
+      operator: ">="
+      value: 99
+    owner: analytics-engineering
+    action_owner: platform-reliability
+    rationale: More interpretable operations KPI than a stacked status chart for pipeline outcomes.
+    acceptance_criteria:
+      - Status mapping to success/failure is documented.
+      - Daily values reconcile to pipeline_runs counts.
+      - Trend can be filtered by pipeline_name.
+
+  - id: it_workspace_risk_index
+    name: IT Workspace Risk Index
+    audience: it_director
+    status: contract_approved_view_not_built
+    source_asset_candidate: analytics.bigeye_it_workspace_risk_index
+    grain: workspace
+    dimensions:
+      - workspace
+    formula_sql: weighted composite of failure rate, stale monitor rate, muted metric rate, and open incident burden
+    candidate_sources:
+      - bigeye.fact_metric_run.metric_run_status
+      - bigeye.fact_metric_run.metric_run_at
+      - bigeye.dim_metric.workspace_name
+      - bigeye.dim_metric.is_muted
+      - bigeye.dim_issue.issue_current_status
+      - bigeye.dim_issue.is_incident
+    expected_range: [0, 100]
+    goal:
+      operator: "<="
+      value: 25
+    owner: analytics-engineering
+    action_owner: data-platform
+    rationale: Executive ranking metric to identify which workspaces need intervention first.
+    acceptance_criteria:
+      - Component weights are documented.
+      - Every component is individually queryable.
+      - Workspaces with no recent runs are handled explicitly, not silently dropped.
+
+  - id: es_monitor_change_churn_30d
+    name: Engineering Senior Monitor Change Churn (30D)
+    audience: engineering_senior
+    status: contract_approved_view_not_built
+    source_asset_candidate: analytics.bigeye_es_monitor_change_churn_30d
+    grain: metric_id
+    dimensions:
+      - metric_id
+      - workspace
+      - dataset
+    formula_sql: COUNT(revision_events) over trailing 30 days per active metric
+    candidate_sources:
+      - bigeye.fact_metric_revision_history.metric_id
+      - bigeye.fact_metric_revision_history.created_at
+      - bigeye.dim_metric.metric_id
+      - bigeye.dim_metric.workspace_name
+      - bigeye.dim_metric.dataset_name
+    expected_range: [0, 100000]
+    goal:
+      operator: "<="
+      value: 3
+    owner: analytics-engineering
+    action_owner: monitoring-operations
+    rationale: Identifies monitor definitions that are unstable, noisy, or repeatedly reworked.
+    acceptance_criteria:
+      - Revision events are deduplicated by metric and revision key.
+      - Deleted metrics can be filtered separately from active metrics.
+      - Output supports both ranked and trend visualizations.
+
+  - id: se_monitor_repeat_failure_count_30d
+    name: System Engineer Repeat Failure Count (30D)
+    audience: system_engineer
+    status: contract_approved_view_not_built
+    source_asset_candidate: analytics.bigeye_se_monitor_repeat_failure_30d
+    grain: metric_id
+    dimensions:
+      - metric_id
+      - workspace
+      - dataset
+      - metric_run_failure_reason
+    formula_sql: COUNT(*) FILTER (WHERE status in failed states) per metric over trailing 30 days
+    candidate_sources:
+      - bigeye.fact_metric_run.metric_id
+      - bigeye.fact_metric_run.metric_run_status
+      - bigeye.fact_metric_run.metric_run_failure_reason
+      - bigeye.fact_metric_run.metric_run_at
+      - bigeye.dim_metric.workspace_name
+      - bigeye.dim_metric.dataset_name
+    expected_range: [0, 1000000]
+    goal:
+      operator: "<="
+      value: 5
+    owner: analytics-engineering
+    action_owner: monitoring-operations
+    rationale: Finds monitors that repeatedly fail and likely need configuration or threshold changes.
+    acceptance_criteria:
+      - Failed-state mapping is consistent with engineering reliability views.
+      - Repeat failure counts can be grouped by reason.
+      - View supports both top offenders and trend of repeaters.

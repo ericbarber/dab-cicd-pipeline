@@ -1,0 +1,104 @@
+version: 1
+document_id: bigeye_soul_project_manager
+persona_id: project_manager
+display_name: Project Manager
+status: approved_for_report_generation
+role_intent: Determine whether data-quality backlog and reliability issues are creating delivery risk or threatening commitments.
+review_standard: Answer whether quality work is under control and whether it threatens current delivery commitments.
+review_cadence: multi_weekly
+source_documents:
+  - bigeye/soul/project_manager.md
+  - bigeye/persona_metric_deep_review.md
+  - bigeye/persona_dashboard_metric_matrix.yaml
+dashboard_assets:
+  persona_dashboard: superset/bigeye_bootstrap/dashboards/06_Bigeye_Pack_Persona_Project_Manager.yaml
+  shared_support:
+    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
+    - superset/bigeye_bootstrap/dashboards/01_Bigeye_Pack_Shared_Management_Coverage_and_Health.yaml
+primary_decisions:
+  - assess_delivery_risk
+  - intervene_on_backlog_pressure
+  - escalate_issue_response_gaps
+canonical_metrics:
+  - priority: 1
+    metric_id: pm_backlog_flow_30d
+    source_view: analytics.bigeye_pm_backlog_flow_30d
+    visual: line_and_backlog_table
+  - priority: 2
+    metric_id: pm_issue_ack_breach_pct_7d
+    source_view: analytics.bigeye_pm_issue_ack_breach_7d
+    visual: line_and_kpi
+  - priority: 3
+    metric_id: eng_open_issues
+    source_view: analytics.bigeye_engineering_open_issues
+    visual: kpi_by_status
+  - priority: 4
+    metric_id: eng_issue_age_hours
+    source_view: analytics.bigeye_engineering_issue_age
+    visual: kpi
+  - priority: 5
+    metric_id: eng_failed_runs_by_reason_30d
+    source_view: analytics.bigeye_engineering_failure_reason_trend_30d
+    visual: stacked_area
+  - priority: 6
+    metric_id: eng_pass_rate_pct_30d
+    source_view: analytics.bigeye_engineering_pass_rate_trend_30d
+    visual: line
+  - priority: 7
+    metric_id: mgmt_monitoring_health_score
+    source_view: analytics.bigeye_management_workspace_health
+    visual: heatmap
+analytic_requests:
+  - request_id: pm_01
+    priority: 1
+    request: Show how much unresolved quality work exists right now.
+    supported_by_metrics:
+      - eng_open_issues
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/03_Bigeye_Pack_Shared_Engineering_Open_Issues.yaml
+  - request_id: pm_02
+    priority: 2
+    request: Show whether the backlog is getting older or younger.
+    supported_by_metrics:
+      - eng_issue_age_hours
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/14_Bigeye_Pack_Shared_Engineering_Issue_Aging.yaml
+  - request_id: pm_03
+    priority: 3
+    request: Show whether issue inflow is outpacing closure.
+    supported_by_metrics:
+      - pm_backlog_flow_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/29_Bigeye_Pack_Persona_Project_Manager_Backlog_Flow_30d.yaml
+  - request_id: pm_04
+    priority: 4
+    request: Show whether teams acknowledge issues within the operating target.
+    supported_by_metrics:
+      - pm_issue_ack_breach_pct_7d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/30_Bigeye_Pack_Persona_Project_Manager_Issue_Ack_Breach_7d.yaml
+  - request_id: pm_05
+    priority: 5
+    request: Show which failure types are driving the most planning disruption.
+    supported_by_metrics:
+      - eng_failed_runs_by_reason_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/23_Bigeye_Pack_Shared_Engineering_Failure_Reason_Trend_30d.yaml
+  - request_id: pm_06
+    priority: 6
+    request: Show whether reliability is improving enough to reduce delivery drag.
+    supported_by_metrics:
+      - eng_pass_rate_pct_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/18_Bigeye_Pack_Shared_Engineering_Pass_Rate_Trend_30d.yaml
+  - request_id: pm_07
+    priority: 7
+    request: Show enough summary context to escalate quality risk to leadership when needed.
+    supported_by_metrics:
+      - mgmt_monitoring_health_score
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/16_Bigeye_Pack_Shared_Management_Workspace_Health.yaml
+report_generation_hints:
+  dashboard_opening_theme: delivery_quality_and_flow
+  lead_with: backlog_pressure_and_response
+  escalation_focus: quality_risk_to_schedule

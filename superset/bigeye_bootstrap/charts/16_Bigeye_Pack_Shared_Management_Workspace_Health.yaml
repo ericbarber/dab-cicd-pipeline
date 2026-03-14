@@ -1,0 +1,39 @@
+slice_name: 'Mgmt: Workspace Health Score'
+description: Shows latest-month workspace monitoring health score, calculated as 45% billable dataset coverage, 45% billable run coverage, and 10% scaled run volume, alongside the component coverage measures.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace_name
+  - metric_run_month
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(monitoring_health_score)
+    label: monitoring_health_score
+  - expressionType: SQL
+    sqlExpression: SUM(cnt_metric_runs)
+    label: cnt_metric_runs
+  - expressionType: SQL
+    sqlExpression: AVG(billable_dataset_coverage_pct)
+    label: billable_dataset_coverage_pct
+  - expressionType: SQL
+    sqlExpression: AVG(billable_run_coverage_pct)
+    label: billable_run_coverage_pct
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 3
+query_context: '{}'
+cache_timeout: null
+uuid: 675d0deb-c518-4c45-92a6-c532040ca751
+version: 1.0.0
+dataset_uuid: d4b5cb23-cbff-4e9a-b8e4-0f1342dae148

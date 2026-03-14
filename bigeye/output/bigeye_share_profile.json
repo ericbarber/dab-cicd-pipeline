@@ -1,0 +1,2221 @@
+{
+  "connection": {
+    "account": "PGB39306",
+    "database": "BIGEYE",
+    "role": "BIGEYE_PUBLIC_ROLE",
+    "schema": "SUNDT",
+    "user": "SUNDT_BIGEYE_READER",
+    "warehouse": "BIGEYE_WH"
+  },
+  "coverage": {
+    "object_count": 14,
+    "objects_with_rows": 14,
+    "top_objects_by_rows": [
+      {
+        "name": "FACT_METRIC_RUN",
+        "row_count": 3533567,
+        "type": "VIEW"
+      },
+      {
+        "name": "FACT_METRIC_REVISION_HISTORY",
+        "row_count": 64076,
+        "type": "VIEW"
+      },
+      {
+        "name": "FACT_DELTA_RUN",
+        "row_count": 58128,
+        "type": "VIEW"
+      },
+      {
+        "name": "DIM_METRIC",
+        "row_count": 30283,
+        "type": "VIEW"
+      },
+      {
+        "name": "FACT_COLLECTION_METRIC",
+        "row_count": 18874,
+        "type": "VIEW"
+      },
+      {
+        "name": "DIM_ISSUE",
+        "row_count": 8706,
+        "type": "VIEW"
+      },
+      {
+        "name": "FACT_COLUMN_PROFILE",
+        "row_count": 2180,
+        "type": "VIEW"
+      },
+      {
+        "name": "FACT_TABLE_PROFILE",
+        "row_count": 95,
+        "type": "VIEW"
+      }
+    ],
+    "total_rows_profiled": 3715939
+  },
+  "join_keys": {
+    "COLLECTION_ID": [
+      "DIM_COLLECTION",
+      "FACT_COLLECTION_METRIC"
+    ],
+    "CREATED_BY_ID": [
+      "DIM_DELTA",
+      "FACT_METRIC_REVISION_HISTORY"
+    ],
+    "CUSTOM_RULE_ID": [
+      "DIM_METRIC",
+      "FACT_METRIC_REVISION_HISTORY"
+    ],
+    "DATASET_ID": [
+      "DIM_METRIC",
+      "FACT_COLUMN_PROFILE",
+      "FACT_METRIC_REVISION_HISTORY",
+      "FACT_METRIC_RUN",
+      "FACT_TABLE_PROFILE"
+    ],
+    "DELTA_ID": [
+      "DIM_DELTA",
+      "FACT_DELTA_RUN"
+    ],
+    "ISSUE_ID": [
+      "DIM_ISSUE",
+      "FACT_METRIC_RUN"
+    ],
+    "METRIC_ID": [
+      "DIM_ISSUE",
+      "DIM_LINKED_COLUMNS",
+      "DIM_METRIC",
+      "FACT_COLLECTION_METRIC",
+      "FACT_METRIC_REVISION_HISTORY",
+      "FACT_METRIC_RUN"
+    ],
+    "SCHEMA_ID": [
+      "DIM_METRIC",
+      "FACT_COLUMN_PROFILE",
+      "FACT_METRIC_RUN",
+      "FACT_TABLE_PROFILE"
+    ],
+    "SOURCE_ID": [
+      "DIM_ISSUE",
+      "DIM_METRIC",
+      "DIM_TEMPLATE",
+      "FACT_COLUMN_PROFILE",
+      "FACT_METRIC_REVISION_HISTORY",
+      "FACT_METRIC_RUN",
+      "FACT_TABLE_PROFILE"
+    ],
+    "SOURCE_TABLE_ID": [
+      "DIM_DELTA",
+      "FACT_DELTA_RUN"
+    ],
+    "TABLE_PROFILE_ID": [
+      "FACT_COLUMN_PROFILE",
+      "FACT_TABLE_PROFILE"
+    ],
+    "TARGET_TABLE_ID": [
+      "DIM_DELTA",
+      "FACT_DELTA_RUN"
+    ],
+    "UPDATED_BY_ID": [
+      "DIM_DELTA",
+      "FACT_METRIC_REVISION_HISTORY"
+    ],
+    "WORKSPACE_ID": [
+      "AGG_WORKSPACE_MONTHLY",
+      "DIM_COLLECTION",
+      "DIM_DELTA",
+      "DIM_ISSUE",
+      "DIM_METRIC",
+      "DIM_TEMPLATE",
+      "FACT_COLLECTION_METRIC",
+      "FACT_COLUMN_PROFILE",
+      "FACT_DELTA_RUN",
+      "FACT_METRIC_REVISION_HISTORY",
+      "FACT_METRIC_RUN",
+      "FACT_TABLE_PROFILE",
+      "FACT_WORKSPACE_ACCESS"
+    ]
+  },
+  "objects": [
+    {
+      "column_count": 11,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_RUN_MONTH",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "CNT_METRIC_RUNS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNTD_METRICS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNTD_DATASETS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNTD_DELTAS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNTD_DELTA_DATASETS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNT_BILLABLE_METRIC_RUNS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNTD_BILLABLE_DATASETS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID"
+      ],
+      "name": "AGG_WORKSPACE_MONTHLY",
+      "row_count": 10,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "METRIC_RUN_MONTH"
+      ],
+      "time_windows": {
+        "METRIC_RUN_MONTH": {
+          "max": "2026-03-01T00:00:00+00:00",
+          "min": "2025-06-01T00:00:00+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:34:39.729000-07:00",
+          "min": "2026-03-05T11:30:50.271000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 11,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_DESCRIPTION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_OWNER_USER_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_CREATED_BY_USER_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "COLLECTION_UPDATED_BY_USER_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_UPDATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "COLLECTION_IS_MUTED",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID",
+        "COLLECTION_ID",
+        "COLLECTION_OWNER_USER_ID",
+        "COLLECTION_CREATED_BY_USER_ID",
+        "COLLECTION_UPDATED_BY_USER_ID"
+      ],
+      "name": "DIM_COLLECTION",
+      "row_count": 6,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "COLLECTION_CREATED_AT",
+        "COLLECTION_UPDATED_AT"
+      ],
+      "time_windows": {
+        "COLLECTION_CREATED_AT": {
+          "max": "2026-01-26T14:54:20.042000+00:00",
+          "min": "2025-06-27T18:22:06.715000+00:00"
+        },
+        "COLLECTION_UPDATED_AT": {
+          "max": "2026-01-26T14:54:20.042000+00:00",
+          "min": "2025-06-27T18:22:06.715000+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:06:30.680000-07:00",
+          "min": "2026-03-11T06:06:30.680000-07:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 26,
+      "columns": [
+        {
+          "name": "DELTA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DELTA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "CREATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "UPDATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "UPDATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "LAST_RUN_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "SOURCE_ROW_COUNT",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "TARGET_ROW_COUNT",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "TOTAL_METRIC_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ALERTING_METRIC_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FAILED_METRIC_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "SOURCE_WAREHOUSE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_SCHEMA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_TABLE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_WAREHOUSE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_TABLE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_WAREHOUSE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_SCHEMA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_TABLE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_WAREHOUSE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_TABLE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "DELTA_ID",
+        "CREATED_BY_ID",
+        "UPDATED_BY_ID",
+        "WORKSPACE_ID",
+        "SOURCE_WAREHOUSE_ID",
+        "SOURCE_SCHEMA_ID",
+        "SOURCE_TABLE_ID",
+        "TARGET_WAREHOUSE_ID",
+        "TARGET_SCHEMA_ID",
+        "TARGET_TABLE_ID"
+      ],
+      "name": "DIM_DELTA",
+      "row_count": 0,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "LAST_RUN_AT",
+        "CREATED_AT"
+      ],
+      "time_windows": {
+        "CREATED_AT": {
+          "max": null,
+          "min": null
+        },
+        "LAST_RUN_AT": {
+          "max": null,
+          "min": null
+        },
+        "_LOADED_AT_TS": {
+          "max": null,
+          "min": null
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 0
+    },
+    {
+      "column_count": 26,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ISSUE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ISSUE_CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "ISSUE_CURRENT_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ISSUE_PRIORITY_SCORE",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "IS_MUTED",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "FIRST_ACTIVITY_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "LAST_ACTIVITY_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "ISSUE_ACKED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "IS_MUTED_BY_ACK",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ISSUE_MONITORING_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "ISSUE_CLOSED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "ISSUE_CLOSING_LABEL",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "IS_AUTO_CLOSED",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "CNTD_USERS_INTERACTED",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNT_COLLECTIONS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CNT_ACTIVITY",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ISSUE_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "IS_INCIDENT",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "PARENT_ISSUE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "IS_ROOT_CAUSE",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "NUM_IMPACTED_OBJECTS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESCRIPTION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID",
+        "SOURCE_ID",
+        "METRIC_ID",
+        "ISSUE_ID",
+        "PARENT_ISSUE_ID"
+      ],
+      "name": "DIM_ISSUE",
+      "row_count": 8706,
+      "status_distribution": {
+        "column": "ISSUE_CURRENT_STATUS",
+        "top_values": [
+          {
+            "count": 4701,
+            "value": "ISSUE_STATUS_CLOSED"
+          },
+          {
+            "count": 3997,
+            "value": "ISSUE_STATUS_MERGED"
+          },
+          {
+            "count": 5,
+            "value": "ISSUE_STATUS_NEW"
+          },
+          {
+            "count": 2,
+            "value": "ISSUE_STATUS_ACKNOWLEDGED"
+          },
+          {
+            "count": 1,
+            "value": "ISSUE_STATUS_MONITORING"
+          }
+        ]
+      },
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "ISSUE_CREATED_AT",
+        "ISSUE_CLOSED_AT"
+      ],
+      "time_windows": {
+        "ISSUE_CLOSED_AT": {
+          "max": "2026-03-11T05:09:29+00:00",
+          "min": "2025-07-01T11:35:09+00:00"
+        },
+        "ISSUE_CREATED_AT": {
+          "max": "2026-03-11T05:09:23.407000+00:00",
+          "min": "2025-06-24T21:59:46.318000+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:19:15.002000-07:00",
+          "min": "2026-03-11T06:19:15.002000-07:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLUMN_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLUMN_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TABLE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DB_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "UPDATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "DELETED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "METRIC_ID",
+        "COLUMN_ID"
+      ],
+      "name": "DIM_LINKED_COLUMNS",
+      "row_count": 0,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "CREATED_AT",
+        "UPDATED_AT"
+      ],
+      "time_windows": {
+        "CREATED_AT": {
+          "max": null,
+          "min": null
+        },
+        "UPDATED_AT": {
+          "max": null,
+          "min": null
+        },
+        "_LOADED_AT_TS": {
+          "max": null,
+          "min": null
+        }
+      },
+      "type": "VIEW"
+    },
+    {
+      "column_count": 49,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_WAREHOUSEVENDOR",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLUMN_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "CUSTOM_RULE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_GIVEN_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_DESCRIPTION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_TEMPLATE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_CREATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "METRIC_FIRST_RUN_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "METRIC_UPDATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_UPDATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "METRIC_DELTED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_DELETED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "METRIC_OWNER_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_CREATION_STATE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_CATEGORY",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "NEW_METRIC_CATEGORY",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DEFAULT_DATA_DIMENSION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ASSIGNED_DATA_DIMENSION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_AGGREGATIONTYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_LOOKBACK_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_INTERVAL_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_INTERVAL_VALUE",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_SCHEDULE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_CONDITIONS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "RCT_COLUMN",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "THRESHOLD_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "THRESHOLD_BOUND",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "THRESHOLD_SENSITIVITY",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_IS_DEPLOYED",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "METRIC_IS_DEPLOYED_BIGCONFIG",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "METRIC_GRAIN_SIZE",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_PARTITIONSTOLOOKBACK",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_GROUP_COUNT_TOTAL",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_GROUP_COUNT_CRITICAL",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "IS_MUTED",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID",
+        "SOURCE_ID",
+        "SCHEMA_ID",
+        "DATASET_ID",
+        "METRIC_ID",
+        "CUSTOM_RULE_ID",
+        "METRIC_TEMPLATE_ID",
+        "METRIC_CREATED_BY_ID",
+        "METRIC_UPDATED_BY_ID",
+        "METRIC_DELTED_BY_ID",
+        "METRIC_OWNER_ID"
+      ],
+      "name": "DIM_METRIC",
+      "row_count": 30283,
+      "status_distribution": {
+        "column": "METRIC_STATUS",
+        "top_values": [
+          {
+            "count": 15508,
+            "value": "NO_OBSERVED_VALUE"
+          },
+          {
+            "count": 11060,
+            "value": "OK"
+          },
+          {
+            "count": 3048,
+            "value": "UNKNOWN"
+          },
+          {
+            "count": 301,
+            "value": "CRITICAL_GROUPS"
+          },
+          {
+            "count": 171,
+            "value": "GROUPS_MIXED_STATUS"
+          },
+          {
+            "count": 152,
+            "value": "NO_RUNS"
+          },
+          {
+            "count": 36,
+            "value": "CRITICAL_UPPERBOUND"
+          },
+          {
+            "count": 7,
+            "value": "CRITICAL_LOWERBOUND"
+          }
+        ]
+      },
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "METRIC_CREATED_AT",
+        "METRIC_FIRST_RUN_AT"
+      ],
+      "time_windows": {
+        "METRIC_CREATED_AT": {
+          "max": "2026-03-06T20:47:15+00:00",
+          "min": "2025-06-24T21:16:00+00:00"
+        },
+        "METRIC_FIRST_RUN_AT": {
+          "max": "2026-03-06T20:47:21+00:00",
+          "min": "2025-06-24T21:19:26+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:11:56.975000-07:00",
+          "min": "2026-03-05T10:20:31.666000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 12,
+      "columns": [
+        {
+          "name": "TEMPLATE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TEMPLATE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TEMPLATE_EXPRESSION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TEMPLATE_RESULT_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TEMPLATE_SOURCE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_WAREHOUSE_VENDOR",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TEMPLATE_CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "TEMPLATE_UPDATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "TEMPLATE_DELETED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "TEMPLATE_ID",
+        "SOURCE_ID",
+        "WORKSPACE_ID"
+      ],
+      "name": "DIM_TEMPLATE",
+      "row_count": 13,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "TEMPLATE_CREATED_AT",
+        "TEMPLATE_UPDATED_AT"
+      ],
+      "time_windows": {
+        "TEMPLATE_CREATED_AT": {
+          "max": "2026-03-06T20:42:11+00:00",
+          "min": "2025-08-20T16:57:30+00:00"
+        },
+        "TEMPLATE_UPDATED_AT": {
+          "max": "2026-03-07T15:55:05+00:00",
+          "min": "2025-09-05T20:00:04+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:08:40.801000-07:00",
+          "min": "2026-03-11T06:08:40.801000-07:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLLECTION_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID",
+        "COLLECTION_ID",
+        "METRIC_ID"
+      ],
+      "name": "FACT_COLLECTION_METRIC",
+      "row_count": 18874,
+      "time_columns": [
+        "_LOADED_AT_TS"
+      ],
+      "time_windows": {
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:20:24.656000-07:00",
+          "min": "2026-03-11T06:20:24.656000-07:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 34,
+      "columns": [
+        {
+          "name": "COLUMN_PROFILE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLUMN_PROFILE_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "COLUMN_PROFILE_EXTENDED_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "MEAN",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "STANDARD_DEVIATION",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "NUM_OUTLIERS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OBSERVED_REGEX",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "OBSERVED_REGEX_PERCENT_MATCH",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "COLUMN_PROFILE_CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "COLUMN_PROFILE_CREATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TABLE_PROFILE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TABLE_PROFILE_RUN_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "TABLE_PROFILE_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TABLE_PROFILE_FULL_ROW_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TABLE_PROFILE_SAMPLE_ROW_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TABLE_PROFILE_SAMPLE_METHOD",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_FIELD_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_FIELD_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_FIELD_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_FIELD_SEMANTIC_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_FIELD_FULL_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_FIELD_IS_NULLABLE",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DATASET_FIELD_IS_PARTITION_FIELD",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DATASET_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_TABLE_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_WAREHOUSE_VENDOR",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "COLUMN_PROFILE_ID",
+        "COLUMN_PROFILE_CREATED_BY_ID",
+        "TABLE_PROFILE_ID",
+        "DATASET_FIELD_ID",
+        "DATASET_ID",
+        "SCHEMA_ID",
+        "SOURCE_ID",
+        "WORKSPACE_ID"
+      ],
+      "name": "FACT_COLUMN_PROFILE",
+      "row_count": 2180,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "COLUMN_PROFILE_CREATED_AT",
+        "TABLE_PROFILE_RUN_AT"
+      ],
+      "time_windows": {
+        "COLUMN_PROFILE_CREATED_AT": {
+          "max": "2026-02-05T14:30:49+00:00",
+          "min": "2025-12-09T21:50:14+00:00"
+        },
+        "TABLE_PROFILE_RUN_AT": {
+          "max": "2026-02-05T14:30:43+00:00",
+          "min": "2025-12-09T21:50:09+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-05T10:36:01.564000-08:00",
+          "min": "2026-03-05T10:36:01.564000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 20,
+      "columns": [
+        {
+          "name": "DELTA_METRIC_RUN_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DELTA_METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DELTA_METRIC_RUN_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DELTA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DELTA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TOTAL_METRIC_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ALERTING_METRIC_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FAILED_METRIC_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "GROUP_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TOLERANCE",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "USER_SPECIFIED",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "SOURCE_TABLE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_VALUE",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "SOURCE_ROW_COUNT",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "TARGET_TABLE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TARGET_VALUE",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "TARGET_ROW_COUNT",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "DELTA_METRIC_RUN_ID",
+        "DELTA_METRIC_ID",
+        "WORKSPACE_ID",
+        "DELTA_ID",
+        "SOURCE_TABLE_ID",
+        "TARGET_TABLE_ID"
+      ],
+      "name": "FACT_DELTA_RUN",
+      "row_count": 58128,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "DELTA_METRIC_RUN_AT"
+      ],
+      "time_windows": {
+        "DELTA_METRIC_RUN_AT": {
+          "max": "2026-03-05T08:56:47+00:00",
+          "min": "2025-12-11T21:37:56+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-05T15:13:43.448000-08:00",
+          "min": "2026-03-05T10:17:46.738000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 34,
+      "columns": [
+        {
+          "name": "METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "REV_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "REVISION_TIMESTAMP",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "REVISION_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "REVISED_BY_USER_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_DESCRIPTION",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_AGGREGATIONTYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_CREATION_STATE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_LOOKBACK_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_INTERVAL_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_INTERVAL_VALUE",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_GRAIN_SIZE",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_PARTITIONSTOLOOKBACK",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_GROUP_COUNT_TOTAL",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_GROUP_COUNT_CRITICAL",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "RCT_COLUMN_NAMES",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "CUSTOM_RULE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "CREATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "UPDATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DELETED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "UPDATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "DELETED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "DATASET_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "METRIC_ID",
+        "REV_ID",
+        "REVISED_BY_USER_ID",
+        "CUSTOM_RULE_ID",
+        "CREATED_BY_ID",
+        "UPDATED_BY_ID",
+        "DELETED_BY_ID",
+        "DATASET_ID",
+        "SOURCE_ID",
+        "WORKSPACE_ID"
+      ],
+      "name": "FACT_METRIC_REVISION_HISTORY",
+      "row_count": 64076,
+      "status_distribution": {
+        "column": "METRIC_STATUS",
+        "top_values": [
+          {
+            "count": 64076,
+            "value": null
+          }
+        ]
+      },
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "CREATED_AT",
+        "UPDATED_AT"
+      ],
+      "time_windows": {
+        "CREATED_AT": {
+          "max": "2026-03-06T20:47:15+00:00",
+          "min": "2025-06-24T21:16:00+00:00"
+        },
+        "UPDATED_AT": {
+          "max": null,
+          "min": null
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:20:31.671000-07:00",
+          "min": "2026-03-05T10:25:15.315000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 27,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_WAREHOUSEVENDOR",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_EVENT_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_RUN_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ISSUE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_RUN_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_FAILED_MESSAGE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_RUN_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "METRIC_RUN_FAILURE_REASON",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_RUN_GRAIN_START",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "METRIC_RUN_GRAIN_END",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "THRESHOLD_IS_POST_HOC",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "METRIC_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "METRIC_ACTUAL_VALUE",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "METRIC_ACTUAL_VALUE_CONVERTED",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "THRESHOLD_LOWER_CRIT",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "THRESHOLD_UPPER_CRIT",
+          "nullable": "YES",
+          "type": "FLOAT"
+        },
+        {
+          "name": "METRIC_GROUP_COUNT_TOTAL",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "METRIC_GROUP_COUNT_CRITICAL",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ROWS_MATCHED",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ROWS_SCANNED",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID",
+        "SOURCE_ID",
+        "SCHEMA_ID",
+        "DATASET_ID",
+        "METRIC_ID",
+        "METRIC_EVENT_ID",
+        "METRIC_RUN_ID",
+        "ISSUE_ID"
+      ],
+      "name": "FACT_METRIC_RUN",
+      "row_count": 3533567,
+      "status_distribution": {
+        "column": "METRIC_RUN_STATUS",
+        "top_values": [
+          {
+            "count": 1812811,
+            "value": "UNKNOWN"
+          },
+          {
+            "count": 1293977,
+            "value": "OK"
+          },
+          {
+            "count": 278652,
+            "value": "MUTABLE_OK"
+          },
+          {
+            "count": 125589,
+            "value": "MUTABLE_LOWERBOUND_CRITICAL"
+          },
+          {
+            "count": 14561,
+            "value": "UPPERBOUND_CRITICAL"
+          },
+          {
+            "count": 6442,
+            "value": "LOWERBOUND_CRITICAL"
+          },
+          {
+            "count": 1535,
+            "value": "MUTABLE_UPPERBOUND_CRITICAL"
+          }
+        ]
+      },
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "METRIC_RUN_AT",
+        "METRIC_RUN_GRAIN_START"
+      ],
+      "time_windows": {
+        "METRIC_RUN_AT": {
+          "max": "2026-03-11T11:59:04+00:00",
+          "min": "2025-06-24T21:19:26+00:00"
+        },
+        "METRIC_RUN_GRAIN_START": {
+          "max": null,
+          "min": null
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:20:42.650000-07:00",
+          "min": "2026-03-05T10:25:26.736000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 23,
+      "columns": [
+        {
+          "name": "TABLE_PROFILE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TABLE_PROFILE_RUN_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "TABLE_PROFILE_STATUS",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "EXECUTION_DURATION_SECONDS",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FULL_ROW_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FULL_COLUMN_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "SAMPLE_ROW_COUNT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "SAMPLE_METHOD",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ROW_LIMIT",
+          "nullable": "YES",
+          "type": "NUMBER"
+        },
+        {
+          "name": "WHERE_CLAUSE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "TABLE_PROFILE_CREATED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "TABLE_PROFILE_CREATED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SCHEMA_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "DATASET_TABLE_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "SOURCE_WAREHOUSE_VENDOR",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "TABLE_PROFILE_ID",
+        "TABLE_PROFILE_CREATED_BY_ID",
+        "DATASET_ID",
+        "SCHEMA_ID",
+        "SOURCE_ID",
+        "WORKSPACE_ID"
+      ],
+      "name": "FACT_TABLE_PROFILE",
+      "row_count": 95,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "TABLE_PROFILE_RUN_AT",
+        "TABLE_PROFILE_CREATED_AT"
+      ],
+      "time_windows": {
+        "TABLE_PROFILE_CREATED_AT": {
+          "max": "2026-02-05T14:30:48+00:00",
+          "min": "2025-12-09T21:50:14+00:00"
+        },
+        "TABLE_PROFILE_RUN_AT": {
+          "max": "2026-02-05T14:30:43+00:00",
+          "min": "2025-12-09T21:50:09+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-05T10:39:37.498000-08:00",
+          "min": "2026-03-05T10:39:37.498000-08:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    },
+    {
+      "column_count": 11,
+      "columns": [
+        {
+          "name": "WORKSPACE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "WORKSPACE_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "GROUP_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "GROUP_NAME",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "IDP_GROUP",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "IS_DEFAULT_GROUP",
+          "nullable": "YES",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ROLE_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "ROLE_TYPE",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "GRANTED_AT",
+          "nullable": "YES",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "GRANTED_BY_ID",
+          "nullable": "YES",
+          "type": "TEXT"
+        },
+        {
+          "name": "_LOADED_AT_TS",
+          "nullable": "YES",
+          "type": "TIMESTAMP_LTZ"
+        }
+      ],
+      "id_columns": [
+        "WORKSPACE_ID",
+        "GROUP_ID",
+        "ROLE_ID",
+        "GRANTED_BY_ID"
+      ],
+      "name": "FACT_WORKSPACE_ACCESS",
+      "row_count": 1,
+      "time_columns": [
+        "_LOADED_AT_TS",
+        "GRANTED_AT"
+      ],
+      "time_windows": {
+        "GRANTED_AT": {
+          "max": "2025-08-18T20:41:44.097000+00:00",
+          "min": "2025-08-18T20:41:44.097000+00:00"
+        },
+        "_LOADED_AT_TS": {
+          "max": "2026-03-11T06:11:23.764000-07:00",
+          "min": "2026-03-11T06:11:23.764000-07:00"
+        }
+      },
+      "type": "VIEW",
+      "workspace_count": 1
+    }
+  ],
+  "profiled_at": "2026-03-11T17:38:39.725430+00:00",
+  "recommendations": [
+    "Build reliability scorecards by workspace/dataset using FACT_METRIC_RUN joined to DIM_METRIC.",
+    "Add incident burden views: open issue aging, priority-weighted backlog, and failed-run correlation.",
+    "Publish executive coverage KPIs from AGG_WORKSPACE_MONTHLY with billable coverage trend.",
+    "Add data quality profiling pack for row-count drift, null-rate outliers, and schema-level health.",
+    "Add governance/access reporting with user activity and workspace access footprint over time.",
+    "Add change-management reporting for metric template adoption and revision churn."
+  ]
+}

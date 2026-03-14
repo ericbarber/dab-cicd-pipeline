@@ -1,0 +1,39 @@
+table_name: bigeye_data_freshness
+main_dttm_col: latest_loaded_at
+description: Data freshness control view showing when each ingested Bigeye object was last refreshed into the analytics layer.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: c56d27a6-a13b-4b7e-9bea-b8a89a09aa7f
+metrics:
+- metric_name: freshest_load
+  verbose_name: MAX(latest_loaded_at)
+  metric_type: max
+  expression: MAX(latest_loaded_at)
+  description: Most recent load timestamp observed for the selected object set; use it to confirm the reporting layer is current.
+columns:
+- column_name: object_name
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Source object or reporting view name being monitored for refresh currency.
+- column_name: latest_loaded_at
+  is_dttm: true
+  is_active: true
+  type: TIMESTAMP
+  groupby: true
+  filterable: true
+  description: Latest known ingestion or refresh timestamp for the object in the reporting layer.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

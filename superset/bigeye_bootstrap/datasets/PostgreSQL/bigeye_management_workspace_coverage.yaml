@@ -1,0 +1,98 @@
+table_name: bigeye_management_workspace_coverage
+main_dttm_col: null
+description: Latest-month management coverage view showing how much of the monitored footprint is billable, active, and contributing to delivery-quality control.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 4efee62e-e8b8-491b-a8f4-9df3891f66fd
+metrics:
+- metric_name: datasets_sum
+  verbose_name: SUM(cntd_datasets)
+  metric_type: sum
+  expression: SUM(cntd_datasets)
+- metric_name: billable_datasets_sum
+  verbose_name: SUM(cntd_billable_datasets)
+  metric_type: sum
+  expression: SUM(cntd_billable_datasets)
+columns:
+- column_name: workspace_id
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Bigeye workspace identifier for the reported coverage snapshot.
+- column_name: workspace_name
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Human-readable workspace name used in management reporting.
+- column_name: metric_run_month
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Native Bigeye month bucket for the coverage snapshot.
+- column_name: cnt_metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total metric runs observed in the selected month.
+- column_name: cntd_metrics
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct metrics actively represented in the selected month.
+- column_name: cntd_datasets
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct datasets covered by Bigeye monitoring in the selected month.
+- column_name: cntd_billable_metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct billable metric runs in the selected month.
+- column_name: cntd_billable_datasets
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct billable datasets covered by monitoring in the selected month.
+- column_name: billable_dataset_coverage_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Billable dataset coverage percentage, calculated as cntd_billable_datasets / cntd_datasets.
+- column_name: billable_run_coverage_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Billable run coverage percentage, calculated as cntd_billable_metric_runs / cnt_metric_runs.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

@@ -1,0 +1,29 @@
+slice_name: 'Gov: RCT Column Utilization Profile'
+description: Counts distinct metrics by `rct_column` to show where source-column monitoring is concentrated and where important fields may have weak control coverage.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - rct_column
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(metric_count)
+    label: metric_count
+  adhoc_filters: []
+  row_limit: 50
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: true
+  color_pn: true
+  dashboards:
+  - 4
+query_context: '{}'
+cache_timeout: null
+uuid: 0f338dd0-fdf3-4fc0-bf49-c74a3a402e72
+version: 1.0.0
+dataset_uuid: 2b6ad897-7905-4006-ade5-a2b25bf0ae56

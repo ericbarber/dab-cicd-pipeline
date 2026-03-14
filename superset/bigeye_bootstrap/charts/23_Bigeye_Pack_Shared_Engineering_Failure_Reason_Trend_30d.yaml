@@ -1,0 +1,29 @@
+slice_name: 'Eng: Failure Reason Trend (30D)'
+description: Sums failed or errored runs by normalized failure reason over the last 30 days so users can see the dominant types of defects entering the system.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - metric_run_failure_reason
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(failed_runs)
+    label: failed_runs
+  adhoc_filters: []
+  row_limit: 25
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: true
+  color_pn: true
+  dashboards:
+  - 2
+query_context: '{}'
+cache_timeout: null
+uuid: f6f3425c-c9bc-464b-bb21-178adc8876eb
+version: 1.0.0
+dataset_uuid: 3460c607-046b-4543-8504-7e295e0b0905

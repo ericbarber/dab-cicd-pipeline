@@ -1,0 +1,63 @@
+table_name: bigeye_pm_issue_ack_breach_7d
+main_dttm_col: issue_day
+description: Delivery-response view for project management, showing whether new Bigeye issues are acknowledged within the 24-hour operating target.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 8d513348-2758-4018-9aed-a69a9e7bfe7c
+metrics:
+- metric_name: new_issues_sum
+  verbose_name: SUM(new_issues)
+  metric_type: sum
+  expression: SUM(new_issues)
+- metric_name: ack_breach_pct_avg
+  verbose_name: AVG(ack_breach_pct)
+  metric_type: avg
+  expression: AVG(ack_breach_pct)
+columns:
+- column_name: issue_day
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+  description: Calendar day in the 7-day acknowledgement review window.
+- column_name: new_issues
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Number of new issues opened on the day.
+- column_name: issues_acked_within_sla
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Number of issues acknowledged within the 24-hour SLA.
+- column_name: issues_not_acked_within_sla
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Number of issues that breached the 24-hour acknowledgement SLA.
+- column_name: ack_breach_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Percentage of new issues not acknowledged within 24 hours, calculated as issues_not_acked_within_sla / new_issues.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

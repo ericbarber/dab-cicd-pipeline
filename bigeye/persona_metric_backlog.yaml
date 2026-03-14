@@ -1,0 +1,200 @@
+version: 1
+document_id: bigeye_persona_metric_backlog
+owner: data-platform
+review_status: approved_for_phase_1_design
+approved_utc: 2026-03-13T00:57:39Z
+last_updated_utc: 2026-03-13T00:57:39Z
+personas:
+  - persona_id: it_director
+    design_problem: Current dashboard is too coverage-heavy and does not measure trust, governance drift, or workspace risk well enough.
+    keep_metrics:
+      - mgmt_billable_dataset_coverage_pct
+      - mgmt_health_trend_monthly
+      - dops_hours_since_load
+    demote_metrics:
+      - mgmt_monitoring_health_score
+      - gov_muted_pct
+    new_metrics:
+      - metric_id: it_trusted_coverage_score
+        priority: 1
+        rationale: Executive summary KPI for trusted monitoring readiness.
+        candidate_sources:
+          - bigeye.dim_metric
+          - bigeye.fact_metric_run
+          - bigeye.agg_workspace_monthly
+      - metric_id: it_workspace_risk_index
+        priority: 1
+        rationale: Ranks workspaces by operational and governance risk.
+        candidate_sources:
+          - bigeye.fact_metric_run
+          - bigeye.dim_issue
+          - bigeye.dim_metric
+      - metric_id: it_governance_drift_rate_30d
+        priority: 2
+        rationale: Measures whether governance posture is improving or decaying.
+        candidate_sources:
+          - bigeye.fact_metric_revision_history
+          - bigeye.dim_metric
+
+  - persona_id: project_manager
+    design_problem: Current dashboard shows issue presence but not backlog flow, SLA adherence, or impact severity.
+    keep_metrics:
+      - eng_open_issues
+      - eng_failed_runs_by_reason_30d
+    demote_metrics:
+      - eng_pass_rate_pct_30d
+      - mgmt_monitoring_health_score
+    new_metrics:
+      - metric_id: pm_backlog_flow_30d
+        priority: 1
+        rationale: Created vs closed issue flow for planning and staffing.
+        candidate_sources:
+          - bigeye.dim_issue
+      - metric_id: pm_issue_ack_breach_pct_7d
+        priority: 1
+        rationale: Measures responsiveness to new data quality work.
+        candidate_sources:
+          - bigeye.dim_issue
+      - metric_id: pm_issue_close_breach_pct_30d
+        priority: 1
+        rationale: Measures unresolved issue pressure against expectation.
+        candidate_sources:
+          - bigeye.dim_issue
+      - metric_id: pm_incident_impact_backlog
+        priority: 2
+        rationale: Prioritizes by incident and impacted objects, not just count.
+        candidate_sources:
+          - bigeye.dim_issue
+
+  - persona_id: system_admin
+    design_problem: Current dashboard mixes platform admin needs with remediation-management metrics.
+    keep_metrics:
+      - dops_hours_since_load
+      - dops_pipeline_runs_by_status_30d
+      - eng_metric_runs_per_minute_24h
+    demote_metrics:
+      - eng_open_issues
+      - eng_issue_age_hours
+    new_metrics:
+      - metric_id: sa_pipeline_success_rate_30d
+        priority: 1
+        rationale: More interpretable operating KPI than raw status counts.
+        candidate_sources:
+          - analytics.pipeline_runs
+      - metric_id: sa_pipeline_failure_burst_count_7d
+        priority: 2
+        rationale: Detects clustered instability.
+        candidate_sources:
+          - analytics.pipeline_runs
+      - metric_id: sa_operational_exception_queue
+        priority: 1
+        rationale: Single admin queue for freshness, failures, and hot spots.
+        candidate_sources:
+          - analytics.pipeline_runs
+          - bigeye.fact_metric_run
+          - bigeye.dim_metric
+
+  - persona_id: engineering_senior
+    design_problem: Current dashboard is stronger than the others, but still lacks monitor-design quality and change-churn analytics.
+    keep_metrics:
+      - eng_dataset_failure_rate_pct_30d
+      - eng_workspace_p95_rows_scanned_30d
+      - eng_delta_failed_metric_rate_pct_30d
+    demote_metrics:
+      - eng_pass_rate_pct_30d
+      - eng_failed_runs_by_reason_30d
+    new_metrics:
+      - metric_id: es_monitor_change_churn_30d
+        priority: 1
+        rationale: Measures monitor instability and engineering debt.
+        candidate_sources:
+          - bigeye.fact_metric_revision_history
+          - bigeye.dim_metric
+      - metric_id: es_standardized_monitor_pct
+        priority: 2
+        rationale: Measures standardization using templates and repeatable patterns.
+        candidate_sources:
+          - bigeye.dim_metric
+          - bigeye.dim_template
+      - metric_id: es_stale_monitor_pct
+        priority: 1
+        rationale: Better KPI than raw staleness counts.
+        candidate_sources:
+          - bigeye.dim_metric
+          - bigeye.fact_metric_run
+      - metric_id: es_failure_by_metric_category_30d
+        priority: 1
+        rationale: Makes failure patterns actionable by monitor design type.
+        candidate_sources:
+          - bigeye.fact_metric_run
+          - bigeye.dim_metric
+
+  - persona_id: system_engineer
+    design_problem: Current dashboard is too runtime-generic and not focused enough on configuration quality and coverage mechanics.
+    keep_metrics:
+      - gov_rct_column_metric_count
+    demote_metrics:
+      - eng_daily_runs
+      - eng_metric_runs_per_minute_24h
+      - dops_hours_since_load
+    new_metrics:
+      - metric_id: se_linked_column_coverage_pct
+        priority: 1
+        rationale: Measures how explicitly metrics are tied to modeled columns.
+        candidate_sources:
+          - bigeye.dim_linked_columns
+          - bigeye.dim_metric
+      - metric_id: se_monitor_repeat_failure_count_30d
+        priority: 1
+        rationale: Finds configuration-repeaters that need retuning.
+        candidate_sources:
+          - bigeye.fact_metric_run
+      - metric_id: se_template_usage_by_metric_type
+        priority: 2
+        rationale: Helps standardize monitor design and reduce snowflake configs.
+        candidate_sources:
+          - bigeye.dim_metric
+          - bigeye.dim_template
+      - metric_id: se_threshold_configuration_mix
+        priority: 2
+        rationale: Shows how thresholds are configured across the monitor estate.
+        candidate_sources:
+          - bigeye.dim_metric
+      - metric_id: se_profiled_unmonitored_field_count
+        priority: 2
+        rationale: Finds profile coverage gaps that should become monitoring opportunities.
+        candidate_sources:
+          - bigeye.fact_column_profile
+          - bigeye.dim_metric
+          - bigeye.dim_linked_columns
+cross_persona_themes:
+  over_reused_metrics:
+    - eng_pass_rate_pct_30d
+    - eng_failed_runs_by_reason_30d
+    - dops_hours_since_load
+    - mgmt_monitoring_health_score
+  high_value_underused_sources:
+    - bigeye.fact_metric_revision_history
+    - bigeye.fact_column_profile
+    - bigeye.fact_table_profile
+    - bigeye.dim_template
+    - bigeye.dim_linked_columns
+build_priority:
+  phase_1:
+    - pm_backlog_flow_30d
+    - pm_issue_ack_breach_pct_7d
+    - sa_pipeline_success_rate_30d
+    - it_workspace_risk_index
+    - es_monitor_change_churn_30d
+    - se_monitor_repeat_failure_count_30d
+  phase_2:
+    - es_standardized_monitor_pct
+    - se_template_usage_by_metric_type
+    - se_threshold_configuration_mix
+    - se_linked_column_coverage_pct
+    - it_governance_drift_rate_30d
+  phase_3:
+    - se_profiled_unmonitored_field_count
+    - it_trusted_coverage_score
+    - sa_operational_exception_queue
+    - pm_incident_impact_backlog

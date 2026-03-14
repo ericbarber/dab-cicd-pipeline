@@ -1,0 +1,109 @@
+version: 1
+document_id: bigeye_soul_system_engineer
+persona_id: system_engineer
+display_name: System Engineer
+status: approved_for_report_generation
+role_intent: Determine which monitors are failing repeatedly, which runtime patterns look unhealthy, and whether monitor-to-column coverage is aligned to the data model.
+review_standard: Answer which monitors need action now and whether the data being used to debug them can be trusted.
+review_cadence: daily_or_per_release
+source_documents:
+  - bigeye/soul/system_engineer.md
+  - bigeye/persona_metric_deep_review.md
+  - bigeye/persona_dashboard_metric_matrix.yaml
+dashboard_assets:
+  persona_dashboard: superset/bigeye_bootstrap/dashboards/09_Bigeye_Pack_Persona_System_Engineer.yaml
+  shared_support:
+    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
+    - superset/bigeye_bootstrap/dashboards/03_Bigeye_Pack_Shared_Governance_and_Control_Coverage.yaml
+    - superset/bigeye_bootstrap/dashboards/04_Bigeye_Pack_Shared_DataOps_Freshness_and_Pipeline_Stability.yaml
+primary_decisions:
+  - debug_or_redesign_monitors
+  - classify_defects_as_runtime_modeling_or_freshness
+  - verify_source_column_coverage_alignment
+canonical_metrics:
+  - priority: 1
+    metric_id: se_monitor_repeat_failure_count_30d
+    source_view: analytics.bigeye_se_monitor_repeat_failure_30d
+    visual: ranked_bar
+  - priority: 2
+    metric_id: eng_daily_runs
+    source_view: analytics.bigeye_engineering_daily_status
+    visual: stacked_bar
+  - priority: 3
+    metric_id: eng_metric_runs_per_minute_24h
+    source_view: analytics.bigeye_engineering_run_volume_minute_24h
+    visual: line
+  - priority: 4
+    metric_id: eng_failed_runs_by_reason_30d
+    source_view: analytics.bigeye_engineering_failure_reason_trend_30d
+    visual: stacked_line
+  - priority: 5
+    metric_id: eng_dataset_failure_rate_pct_30d
+    source_view: analytics.bigeye_engineering_dataset_failure
+    visual: ranked_bar
+  - priority: 6
+    metric_id: eng_metric_staleness_bucket_count
+    source_view: analytics.bigeye_engineering_metric_staleness
+    visual: donut
+  - priority: 7
+    metric_id: gov_rct_column_metric_count
+    source_view: analytics.bigeye_governance_rct_column_profile
+    visual: ranked_bar
+  - priority: 8
+    metric_id: dops_hours_since_load
+    source_view: analytics.bigeye_data_freshness
+    visual: exceptions_table
+analytic_requests:
+  - request_id: se_01
+    priority: 1
+    request: Show the current mix of monitor execution outcomes.
+    supported_by_metrics:
+      - eng_daily_runs
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/01_Bigeye_Pack_Shared_Engineering_Daily_Run_Status.yaml
+  - request_id: se_02
+    priority: 2
+    request: Show whether runtime cadence has gaps or bursts.
+    supported_by_metrics:
+      - eng_metric_runs_per_minute_24h
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/24_Bigeye_Pack_Shared_Engineering_Run_Volume_Minute_24h.yaml
+  - request_id: se_03
+    priority: 3
+    request: Show which failure reasons are repeating.
+    supported_by_metrics:
+      - se_monitor_repeat_failure_count_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/34_Bigeye_Pack_Persona_System_Engineer_Monitor_Repeat_Failure_30d.yaml
+  - request_id: se_04
+    priority: 4
+    request: Show which datasets are producing the most repeated failure behavior.
+    supported_by_metrics:
+      - se_monitor_repeat_failure_count_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/34_Bigeye_Pack_Persona_System_Engineer_Monitor_Repeat_Failure_30d.yaml
+  - request_id: se_05
+    priority: 5
+    request: Show which monitors are stale or inactive.
+    supported_by_metrics:
+      - eng_metric_staleness_bucket_count
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/13_Bigeye_Pack_Shared_Engineering_Metric_Staleness.yaml
+  - request_id: se_06
+    priority: 6
+    request: Show which source columns actually carry monitoring coverage.
+    supported_by_metrics:
+      - gov_rct_column_metric_count
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/25_Bigeye_Pack_Shared_Governance_RCT_Column_Profile.yaml
+  - request_id: se_07
+    priority: 7
+    request: Show whether the reporting layer is fresh before a supposed runtime issue is debugged.
+    supported_by_metrics:
+      - dops_hours_since_load
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/09_Bigeye_Pack_Shared_DataOps_Freshness_by_Object.yaml
+report_generation_hints:
+  dashboard_opening_theme: implementation_quality_and_runtime_truth
+  lead_with: active_failures_and_runtime_behavior
+  escalation_focus: repeat_failure_and_freshness_validation

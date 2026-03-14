@@ -1,0 +1,29 @@
+slice_name: 'Eng: Metric Staleness Backlog'
+description: Counts metrics by staleness bucket based on time since last run; high stale counts indicate monitors that exist but are not delivering active control value.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - staleness_bucket
+  metrics:
+  - expressionType: SQL
+    sqlExpression: COUNT(*)
+    label: metrics
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 2
+query_context: '{}'
+cache_timeout: null
+uuid: d652a94a-e10c-4ed1-ba10-118cc634ac1c
+version: 1.0.0
+dataset_uuid: 9d282aec-1111-4615-aa3b-28d5c48aa518

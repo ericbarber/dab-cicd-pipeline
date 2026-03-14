@@ -1,0 +1,88 @@
+table_name: bigeye_management_workspace_health
+main_dttm_col: null
+description: Latest-month workspace health view showing the composite monitoring score and the coverage components that drive management confidence.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: d4b5cb23-cbff-4e9a-b8e4-0f1342dae148
+metrics:
+- metric_name: health_score_avg
+  verbose_name: AVG(monitoring_health_score)
+  metric_type: avg
+  expression: AVG(monitoring_health_score)
+  description: Average monitoring health score by workspace, calculated as 45% billable dataset coverage, 45% billable run coverage, and 10% scaled run volume.
+columns:
+- column_name: workspace_id
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Workspace identifier from Bigeye source data.
+- column_name: workspace_name
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Human-readable workspace name.
+- column_name: metric_run_month
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Source month key as provided by shared aggregate data.
+- column_name: cnt_metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Number of metric runs in the reporting month.
+- column_name: cntd_datasets
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct monitored datasets in the reporting month.
+- column_name: cntd_billable_datasets
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Distinct billable monitored datasets in the reporting month.
+- column_name: billable_dataset_coverage_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Percentage of monitored datasets that are billable, calculated as cntd_billable_datasets / cntd_datasets.
+- column_name: billable_run_coverage_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Percentage of metric runs considered billable, calculated from billable runs divided by total runs.
+- column_name: monitoring_health_score
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Weighted health score combining 45% dataset coverage, 45% run coverage, and 10% scaled volume factor.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

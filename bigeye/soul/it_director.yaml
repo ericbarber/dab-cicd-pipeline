@@ -1,0 +1,114 @@
+version: 1
+document_id: bigeye_soul_it_director
+persona_id: it_director
+display_name: IT Director
+status: approved_for_report_generation
+role_intent: Determine whether Bigeye is producing trusted enterprise control coverage and whether leadership should invest, intervene, or hold course.
+review_standard: Answer whether Bigeye is improving trusted monitoring coverage without increasing hidden operational risk.
+review_cadence: weekly_summary_monthly_trend
+source_documents:
+  - bigeye/soul/it_director.md
+  - bigeye/persona_metric_deep_review.md
+  - bigeye/persona_dashboard_metric_matrix.yaml
+dashboard_assets:
+  persona_dashboard: superset/bigeye_bootstrap/dashboards/05_Bigeye_Pack_Persona_IT_Director.yaml
+  shared_support:
+    - superset/bigeye_bootstrap/dashboards/01_Bigeye_Pack_Shared_Management_Coverage_and_Health.yaml
+    - superset/bigeye_bootstrap/dashboards/03_Bigeye_Pack_Shared_Governance_and_Control_Coverage.yaml
+    - superset/bigeye_bootstrap/dashboards/04_Bigeye_Pack_Shared_DataOps_Freshness_and_Pipeline_Stability.yaml
+primary_decisions:
+  - expand_or_constrain_monitoring_investment
+  - escalate_governance_or_reliability_risk
+  - trust_or_hold_reporting_outputs
+canonical_metrics:
+  - priority: 1
+    metric_id: mgmt_monitoring_health_score
+    source_view: analytics.bigeye_management_workspace_health
+    visual: kpi_ranked_bar
+  - priority: 2
+    metric_id: mgmt_billable_dataset_coverage_pct
+    source_view: analytics.bigeye_management_workspace_coverage
+    visual: kpi
+  - priority: 3
+    metric_id: mgmt_billable_run_coverage_pct
+    source_view: analytics.bigeye_management_workspace_coverage
+    visual: kpi
+  - priority: 4
+    metric_id: mgmt_health_trend_monthly
+    source_view: analytics.bigeye_management_health_trend_monthly
+    visual: line
+  - priority: 5
+    metric_id: eng_workspace_failure_rate_pct_30d
+    source_view: analytics.bigeye_engineering_workspace_reliability_30d
+    visual: ranked_bar
+  - priority: 6
+    metric_id: dops_hours_since_load
+    source_view: analytics.bigeye_data_freshness
+    visual: exceptions_table
+  - priority: 7
+    metric_id: gov_muted_pct
+    source_view: analytics.bigeye_governance_metric_ownership
+    visual: ranked_bar
+analytic_requests:
+  - request_id: it_01
+    priority: 1
+    request: Show whether the monitoring program is increasing trusted coverage on important datasets.
+    supported_by_metrics:
+      - mgmt_billable_dataset_coverage_pct
+      - mgmt_billable_run_coverage_pct
+      - mgmt_monitoring_health_score
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/04_Bigeye_Pack_Shared_Management_Workspace_Coverage.yaml
+      - superset/bigeye_bootstrap/charts/26_Bigeye_Pack_Shared_Management_Billable_Run_Coverage_Latest_Month.yaml
+      - superset/bigeye_bootstrap/charts/17_Bigeye_Pack_Shared_Management_Monitoring_Footprint.yaml
+  - request_id: it_02
+    priority: 2
+    request: Show whether the Bigeye program is healthy enough to rely on operationally.
+    supported_by_metrics:
+      - mgmt_monitoring_health_score
+      - mgmt_health_trend_monthly
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/21_Bigeye_Pack_Shared_Management_Health_Trend_Monthly.yaml
+      - superset/bigeye_bootstrap/charts/17_Bigeye_Pack_Shared_Management_Monitoring_Footprint.yaml
+  - request_id: it_03
+    priority: 3
+    request: Show where enterprise monitoring risk is concentrated.
+    supported_by_metrics:
+      - eng_workspace_failure_rate_pct_30d
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/27_Bigeye_Pack_Shared_Engineering_Workspace_Failure_Rate_30d.yaml
+  - request_id: it_04
+    priority: 4
+    request: Show whether muted controls or governance drift are hiding risk from leadership.
+    supported_by_metrics:
+      - gov_muted_pct
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/07_Bigeye_Pack_Shared_Governance_Ownership_and_Mute_Posture.yaml
+  - request_id: it_05
+    priority: 5
+    request: Show whether the reporting layer is current before the dashboards are trusted.
+    supported_by_metrics:
+      - dops_hours_since_load
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/09_Bigeye_Pack_Shared_DataOps_Freshness_by_Object.yaml
+  - request_id: it_06
+    priority: 6
+    request: Show whether coverage growth reflects real control value, not just more configured monitors.
+    supported_by_metrics:
+      - mgmt_billable_dataset_coverage_pct
+      - mgmt_billable_run_coverage_pct
+      - mgmt_monitoring_health_score
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/17_Bigeye_Pack_Shared_Management_Monitoring_Footprint.yaml
+      - superset/bigeye_bootstrap/charts/26_Bigeye_Pack_Shared_Management_Billable_Run_Coverage_Latest_Month.yaml
+  - request_id: it_07
+    priority: 7
+    request: Show whether the program is improving month over month.
+    supported_by_metrics:
+      - mgmt_health_trend_monthly
+    chart_assets:
+      - superset/bigeye_bootstrap/charts/21_Bigeye_Pack_Shared_Management_Health_Trend_Monthly.yaml
+report_generation_hints:
+  dashboard_opening_theme: executive_operational_excellence
+  lead_with: trusted_coverage_and_program_health
+  escalation_focus: hidden_risk_and_reporting_trust

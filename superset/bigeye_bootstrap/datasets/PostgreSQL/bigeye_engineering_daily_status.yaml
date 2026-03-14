@@ -1,0 +1,45 @@
+table_name: bigeye_engineering_daily_status
+main_dttm_col: run_day
+description: Daily run-status control chart for engineering reliability, showing how monitor execution outcomes shift across the last 14 days.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: c57dd7e0-cf2c-473f-aacf-f8f9e9f70a35
+metrics:
+- metric_name: runs_sum
+  verbose_name: SUM(runs)
+  metric_type: sum
+  expression: SUM(runs)
+columns:
+- column_name: run_day
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+  description: Calendar day of the monitor execution outcomes.
+- column_name: run_status
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Bigeye run status recorded for the execution bucket.
+- column_name: runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of metric runs in the selected day and status bucket.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

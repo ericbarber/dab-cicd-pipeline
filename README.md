@@ -302,6 +302,210 @@ CI smoke coverage:
   - connector ingest writes rows to `analytics.connector_events`
   - latest connector run in `analytics.pipeline_runs` is `success`
 
+## Bigeye Share Ingestion and Reporting
+
+Use this to ingest your Snowflake-shared Bigeye data model into local Postgres and generate report packs for engineering and management.
+
+1. Create and populate env vars (never commit secrets):
+
+```bash
+cp bigeye/.env.example bigeye/.env
+# edit bigeye/.env with your Snowflake + Bigeye credentials
+set -a; source bigeye/.env; set +a
+```
+
+For Snowflake connectivity, you can now use either:
+- `SNOWFLAKE_HOST` (preferred, accepts full URL like `https://<account>.snowflakecomputing.com`)
+- or `SNOWFLAKE_ACCOUNT` (fallback if host is not set)
+
+2. Ensure local Postgres is running:
+
+```bash
+docker compose up -d postgres
+```
+
+3. Install Bigeye connector dependencies (one-time per environment):
+
+```bash
+just bigeye-install
+```
+
+4. Test Snowflake connectivity and object visibility:
+
+```bash
+just bigeye-conn-test
+```
+
+5. Profile all accessible Bigeye share objects (recommended before report design):
+
+```bash
+just bigeye-profile
+```
+
+Profiler outputs:
+- `bigeye/output/bigeye_share_profile.json`
+- `bigeye/output/bigeye_share_profile.md`
+
+The profile includes:
+- full object inventory (tables/views) with column counts and row counts
+- time coverage windows per object
+- status distributions (for status-bearing objects)
+- join-key map across objects for reliable semantic modeling
+- report-pack recommendations based on discovered assets
+
+5b. Generate report opportunity catalog and relationship map:
+
+```bash
+just bigeye-report-catalog
+```
+
+Catalog outputs:
+- `bigeye/output/report_opportunities.json`
+- `bigeye/output/report_opportunities.md`
+
+Catalog contents:
+- asset inventory with row counts, key columns, and time columns
+- relationship map derived from shared key fields
+- ranked report opportunity matrix with readiness/freshness scoring
+- prioritized next-build queue
+
+5c. Generate complete Snowflake schema review and column catalog template:
+
+```bash
+just bigeye-schema-review
+```
+
+Schema-review outputs (for `BIGEYE.SUNDT` by default):
+- `bigeye/output/sundt_schema_review.json`
+- `bigeye/output/sundt_schema_review.md`
+- `bigeye/output/sundt_column_catalog_template.csv`
+
+Use the CSV as the catalog-ready file for human-readable titles/descriptions and data stewardship fields.
+
+6. Ingest Bigeye share objects:
+
+```bash
+just bigeye-ingest
+```
+
+6b. Apply table/view descriptions in Postgres metadata:
+
+```bash
+just bigeye-describe
+```
+
+7. Run report packs:
+
+```bash
+just bigeye-report-engineering
+just bigeye-report-management
+just bigeye-report-governance
+just bigeye-report-dataops
+```
+
+Or run both:
+
+```bash
+just bigeye-report-pack
+```
+
+KPI quality gates:
+
+```bash
+just bigeye-kpi-validate
+```
+
+KPI dictionary template:
+- `bigeye/kpi_dictionary.yaml`
+- `bigeye/report_user_guide.md` (metric interpretation and usage guide)
+- `bigeye/report_review_playbook.md` (methodical report review workflow)
+- `bigeye/report_review_template.md` (stakeholder review notes)
+- `bigeye/kpi_change_request_template.md` (KPI add/change/deprecate request)
+- `bigeye/soul/index.yaml` (source-of-truth persona request contracts)
+- `bigeye/soul/report_generation_rules.yaml` (source-of-truth report generation rules)
+- `bigeye/soul/report_generation_checklist.md` (review checklist for generated reports)
+
+Playbook helper:
+
+```bash
+just bigeye-review-playbook
+```
+
+Soul contract validator:
+
+```bash
+just bigeye-soul-validate
+```
+
+The Bigeye report and publish flows now run soul-contract validation automatically before SQL report generation and before Superset import, so request-to-report drift is caught before reporting assets are rebuilt or published.
+
+8. Publish Bigeye dashboards to Superset:
+
+```bash
+just bigeye-superset-publish
+```
+
+Operator refresh workflows:
+
+```bash
+# Full Snowflake ingest, reporting rebuild, validation, and publish
+just bigeye-dashboard-refresh
+
+# Local reporting rebuild from already ingested data, validation, and publish
+just bigeye-dashboard-refresh-local
+```
+
+The refresh workflows include:
+- soul-contract validation
+- SQL report pack rebuild
+- Superset publish
+
+Published dashboard titles:
+- `Bigeye Pack 01 | Shared | Management Coverage and Health`
+- `Bigeye Pack 02 | Shared | Engineering Quality and Reliability`
+- `Bigeye Pack 03 | Shared | Governance and Control Coverage`
+- `Bigeye Pack 04 | Shared | DataOps Freshness and Pipeline Stability`
+- `Bigeye Pack 05 | Persona | IT Director`
+- `Bigeye Pack 06 | Persona | Project Manager`
+- `Bigeye Pack 07 | Persona | System Admin`
+- `Bigeye Pack 08 | Persona | Engineering Senior`
+- `Bigeye Pack 09 | Persona | System Engineer`
+
+Bigeye report generation source of truth:
+- stakeholder request contracts: `bigeye/soul/index.yaml`
+- persona request details: `bigeye/soul/*.yaml`
+- generation rules: `bigeye/soul/report_generation_rules.yaml`
+- metric contracts and lineage: `bigeye/report_metric_catalog.yaml`
+
+Engineering report focus:
+- metric run reliability trend (14 days)
+- top datasets by failure rate (30 days)
+- open issue pressure by status
+- delta check failure hotspots
+- workspace reliability (pass/fail rates, p95 scan volume)
+- metric staleness backlog
+- open issue aging profile
+
+Management report focus:
+- monitoring coverage by workspace (latest month)
+- coverage progress trend (12 months)
+- billable dataset ranking (latest month)
+- workspace monitoring health score
+- monitoring footprint by workspace/source/schema
+
+Governance report focus:
+- metric ownership and mute posture by owner/workspace
+- collection-to-metric coverage
+
+Data Ops report focus:
+- data freshness by Bigeye object
+- 30-day monitoring volume and workload
+- Bigeye pipeline audit trend
+
+Security notes:
+- `bigeye/.env` is gitignored; keep credentials only there.
+- Rotate credentials immediately if they were ever shared in plaintext channels.
+
 ## Defined Data Asset Layers
 
 - `Source`: inbound feeds, APIs, files, CDC streams

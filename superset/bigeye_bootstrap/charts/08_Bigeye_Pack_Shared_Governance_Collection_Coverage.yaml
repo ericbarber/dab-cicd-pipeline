@@ -1,0 +1,30 @@
+slice_name: 'Gov: Collection Coverage'
+description: Shows the number of metrics mapped to each collection by workspace so governance teams can assess how well monitors are organized into accountable control groupings.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace_id
+  - collection_name
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(metrics_in_collection)
+    label: metrics_in_collection
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 4
+query_context: '{}'
+cache_timeout: null
+uuid: 7f927ef0-2361-4a28-bc1b-ca85dac679bb
+version: 1.0.0
+dataset_uuid: e3825ce1-4839-4038-bd52-d65a950fddf2

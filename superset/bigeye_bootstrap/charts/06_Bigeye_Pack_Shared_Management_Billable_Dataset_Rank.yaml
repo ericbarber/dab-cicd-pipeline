@@ -1,0 +1,37 @@
+slice_name: 'Mgmt: Billable Dataset Rank'
+description: Ranks latest-month billable datasets by metric runs, rows scanned, and rows matched so leadership can see where monitoring effort and workload are concentrated.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace
+  - dataset
+  - metric_run_month
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(metric_runs)
+    label: metric_runs
+  - expressionType: SQL
+    sqlExpression: SUM(rows_scanned)
+    label: rows_scanned
+  - expressionType: SQL
+    sqlExpression: SUM(rows_matched)
+    label: rows_matched
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 3
+query_context: '{}'
+cache_timeout: null
+uuid: 61fa34ce-89bc-43d9-b3ee-dd723bfe16e0
+version: 1.0.0
+dataset_uuid: 9e929f59-7f6f-488d-b025-21934a8c3535

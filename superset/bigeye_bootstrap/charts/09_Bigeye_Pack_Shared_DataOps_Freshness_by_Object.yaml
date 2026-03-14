@@ -1,0 +1,29 @@
+slice_name: 'DataOps: Freshness by Object'
+description: Shows the most recent load timestamp per Bigeye object using MAX(latest_loaded_at); use it as a trust gate before interpreting downstream reporting signals.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - object_name
+  metrics:
+  - expressionType: SQL
+    sqlExpression: MAX(latest_loaded_at)
+    label: latest_loaded_at
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 5
+query_context: '{}'
+cache_timeout: null
+uuid: 44a943dd-ac3d-4f1a-8413-2360385ca2a7
+version: 1.0.0
+dataset_uuid: c56d27a6-a13b-4b7e-9bea-b8a89a09aa7f

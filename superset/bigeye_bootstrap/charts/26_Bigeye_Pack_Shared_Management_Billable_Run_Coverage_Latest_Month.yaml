@@ -1,0 +1,35 @@
+slice_name: 'Mgmt: Billable Run Coverage (Latest Month)'
+description: Calculates billable run coverage as billable metric runs divided by total metric runs for the latest month; use it to confirm that monitoring is actively producing evidence, not just configured.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - workspace_name
+  - metric_run_month
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(billable_run_coverage_pct)
+    label: billable_run_coverage_pct
+  - expressionType: SQL
+    sqlExpression: SUM(cnt_metric_runs)
+    label: cnt_metric_runs
+  - expressionType: SQL
+    sqlExpression: SUM(cntd_billable_metric_runs)
+    label: cntd_billable_metric_runs
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards: []
+query_context: '{}'
+cache_timeout: null
+uuid: 7bba9dbf-c75b-436d-95f8-f19c129e40ee
+version: 1.0.0
+dataset_uuid: 4efee62e-e8b8-491b-a8f4-9df3891f66fd

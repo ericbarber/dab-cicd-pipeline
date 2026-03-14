@@ -1,0 +1,70 @@
+table_name: bigeye_engineering_pass_rate_trend_30d
+main_dttm_col: run_day
+description: Daily reliability trend showing how consistently Bigeye controls are passing, failing, and sustaining expected delivery quality over the last 30 days.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 44f624ed-b571-4479-a48b-6ca6a668d52e
+metrics:
+- metric_name: total_runs_sum
+  verbose_name: SUM(total_runs)
+  metric_type: sum
+  expression: SUM(total_runs)
+  description: Total monitor executions aggregated for each selected time bucket.
+- metric_name: failed_runs_sum
+  verbose_name: SUM(failed_runs)
+  metric_type: sum
+  expression: SUM(failed_runs)
+  description: Total failed or errored monitor runs in the selected period.
+- metric_name: pass_rate_avg
+  verbose_name: AVG(pass_rate_pct)
+  metric_type: avg
+  expression: AVG(pass_rate_pct)
+  description: Average pass-rate percentage, calculated as passed_runs / total_runs for the selected period.
+columns:
+- column_name: run_day
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+  description: Calendar day of the metric runs.
+- column_name: total_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of all metric runs recorded on that day.
+- column_name: failed_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of failed or errored metric runs on that day.
+- column_name: passed_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of successful metric runs on that day.
+- column_name: pass_rate_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Pass percentage for the day, calculated from passed and total runs.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

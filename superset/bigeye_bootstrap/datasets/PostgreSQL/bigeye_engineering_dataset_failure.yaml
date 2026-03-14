@@ -1,0 +1,63 @@
+table_name: bigeye_engineering_dataset_failure
+main_dttm_col: null
+description: Dataset-level reliability view showing where monitor failures concentrate so engineering can focus remediation on the highest-risk datasets.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: f89ff7e7-f00a-4a67-9f42-7748f73fd3c9
+metrics:
+- metric_name: total_runs_sum
+  verbose_name: SUM(total_runs)
+  metric_type: sum
+  expression: SUM(total_runs)
+- metric_name: failed_runs_sum
+  verbose_name: SUM(failed_runs)
+  metric_type: sum
+  expression: SUM(failed_runs)
+columns:
+- column_name: workspace
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Workspace name or identifier for the dataset failure profile.
+- column_name: dataset
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Dataset with sufficient run volume to be included in the failure ranking.
+- column_name: total_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total metric runs recorded for the dataset in the review window.
+- column_name: failed_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Failed or errored metric runs recorded for the dataset in the review window.
+- column_name: failure_rate_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+  description: Failure rate percentage, calculated as failed_runs / total_runs.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

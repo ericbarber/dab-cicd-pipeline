@@ -1,0 +1,43 @@
+slice_name: 'Eng: Pass Rate Trend (30D)'
+description: Plots daily pass rate calculated as passed runs divided by total runs over the last 30 days; use the trend to judge reliability stability rather than isolated daily spikes.
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+  x_axis: run_day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(pass_rate_pct)
+    label: pass_rate_pct
+  - expressionType: SQL
+    sqlExpression: SUM(total_runs)
+    label: total_runs
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: run_day
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  row_limit: 10000
+  truncate_metric: true
+  comparison_type: values
+  annotation_layers: []
+  color_scheme: supersetColors
+  seriesType: line
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  rich_tooltip: true
+  y_axis_format: SMART_NUMBER
+  dashboards:
+  - 2
+query_context: '{}'
+cache_timeout: null
+uuid: 4c00e612-b9e8-4b82-8eed-ca4ee8756c73
+version: 1.0.0
+dataset_uuid: 44f624ed-b571-4479-a48b-6ca6a668d52e

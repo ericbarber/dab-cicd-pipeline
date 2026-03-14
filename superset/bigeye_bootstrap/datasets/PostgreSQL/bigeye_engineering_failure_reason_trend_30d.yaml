@@ -1,0 +1,46 @@
+table_name: bigeye_engineering_failure_reason_trend_30d
+main_dttm_col: run_day
+description: Failure-mode trend showing which Bigeye control failures contribute the most variation and quality loss across the last 30 days.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 3460c607-046b-4543-8504-7e295e0b0905
+metrics:
+- metric_name: failed_runs_sum
+  verbose_name: SUM(failed_runs)
+  metric_type: sum
+  expression: SUM(failed_runs)
+  description: Total failed runs attributed to the selected failure-reason grouping.
+columns:
+- column_name: run_day
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+  description: Calendar day of failed monitor runs.
+- column_name: metric_run_failure_reason
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Normalized failure reason (top reasons plus other bucket).
+- column_name: failed_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Count of failed runs for the day and failure reason.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

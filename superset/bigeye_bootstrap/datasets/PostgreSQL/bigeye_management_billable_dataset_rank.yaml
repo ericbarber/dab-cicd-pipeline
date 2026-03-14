@@ -1,0 +1,66 @@
+table_name: bigeye_management_billable_dataset_rank
+main_dttm_col: null
+description: Latest-month management ranking of billable datasets by run volume and workload so leaders can see where monitoring effort is concentrated.
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: analytics
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 9e929f59-7f6f-488d-b025-21934a8c3535
+metrics:
+- metric_name: metric_runs_sum
+  verbose_name: SUM(metric_runs)
+  metric_type: sum
+  expression: SUM(metric_runs)
+columns:
+- column_name: workspace
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Workspace name or identifier for the ranked dataset.
+- column_name: dataset
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Billable dataset included in the latest-month ranking.
+- column_name: metric_run_month
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+  description: Reporting month for the latest-month workload ranking.
+- column_name: metric_runs
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+  description: Total metric runs recorded for the dataset in the month.
+- column_name: rows_scanned
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+  description: Total rows scanned for the dataset in the month.
+- column_name: rows_matched
+  is_dttm: false
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+  description: Total rows matched or returned for the dataset in the month.
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

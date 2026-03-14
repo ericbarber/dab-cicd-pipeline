@@ -1,0 +1,253 @@
+dashboard_title: 'Bigeye Pack 01 | Shared | Management Coverage and Health'
+description: Management dashboard for monitoring coverage, health, operational scale, and billable control yield.
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: true
+uuid: 89c6c770-b3f6-4e89-9251-89f99e872b14
+position:
+  MARKDOWN-MGMT-INTRO:
+    children: []
+    id: MARKDOWN-MGMT-INTRO
+    meta:
+      code: |
+        # Bigeye Pack 01 | Shared | Management Coverage and Health
+        This dashboard shows whether the monitoring program is expanding with discipline, producing usable control coverage, and sustaining operational health over time. Use it to judge coverage maturity, scale, and whether monitoring investment is translating into reliable delivery value.
+
+        **Value delivered**
+        - Better visibility into how much of the monitored estate is billable and active
+        - Clearer distinction between monitoring scale and monitoring quality
+        - Stronger management confidence in coverage growth, health trend, and control yield
+
+        **Calculation reference**
+        - `bigeye/persona_dashboard_calculation_guide.md`
+      height: 18
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-INTRO]
+    type: MARKDOWN
+  MARKDOWN-MGMT-ROW1:
+    children: []
+    id: MARKDOWN-MGMT-ROW1
+    meta:
+      code: |
+        ## Current Coverage and Billable Yield
+        Start with the latest-month view. These charts show the present-state footprint, whether monitoring effort is landing on billable datasets, and where operational attention is concentrated.
+      height: 12
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-TEXT-1]
+    type: MARKDOWN
+  MARKDOWN-MGMT-ROW2:
+    children: []
+    id: MARKDOWN-MGMT-ROW2
+    meta:
+      code: |
+        ## Health and Monitoring Footprint
+        Health score should be read with footprint. Expanding footprint without stable health suggests unmanaged variation, while healthy footprint expansion indicates stronger process capability.
+      height: 12
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-TEXT-2]
+    type: MARKDOWN
+  MARKDOWN-MGMT-ROW3:
+    children: []
+    id: MARKDOWN-MGMT-ROW3
+    meta:
+      code: |
+        ## Coverage Trend and Program Direction
+        Use the visual trend to assess whether billable coverage is improving over time. Trend direction matters more than isolated monthly values because management needs to see whether the control system is compounding or degrading.
+      height: 12
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-TEXT-3]
+    type: MARKDOWN
+  MARKDOWN-MGMT-ROW4:
+    children: []
+    id: MARKDOWN-MGMT-ROW4
+    meta:
+      code: |
+        ## Health Versus Scale
+        Read health score and run volume separately. Higher volume can mean broader adoption, but it does not automatically mean better control quality. These charts separate operational scale from monitoring effectiveness.
+      height: 12
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-TEXT-4]
+    type: MARKDOWN
+  CHART-MGMT-1:
+    children: []
+    id: CHART-MGMT-1
+    meta:
+      chartId: 204
+      height: 50
+      sliceName: 'Mgmt: Workspace Coverage (Latest Month)'
+      uuid: 613d2f42-f218-4f84-82a3-a0f328f57a31
+      width: 4
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT]
+    type: CHART
+  CHART-MGMT-2:
+    children: []
+    id: CHART-MGMT-2
+    meta:
+      chartId: 205
+      height: 50
+      sliceName: 'Mgmt: Coverage Trend (12M)'
+      uuid: 81356039-4484-45c6-ba2d-86afa6b56f4c
+      width: 4
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT]
+    type: CHART
+  CHART-MGMT-3:
+    children: []
+    id: CHART-MGMT-3
+    meta:
+      chartId: 206
+      height: 50
+      sliceName: 'Mgmt: Billable Dataset Rank'
+      uuid: 61fa34ce-89bc-43d9-b3ee-dd723bfe16e0
+      width: 4
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT]
+    type: CHART
+  CHART-MGMT-4:
+    children: []
+    id: CHART-MGMT-4
+    meta:
+      chartId: 216
+      height: 50
+      sliceName: 'Mgmt: Workspace Health Score'
+      uuid: 675d0deb-c518-4c45-92a6-c532040ca751
+      width: 6
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-2]
+    type: CHART
+  CHART-MGMT-5:
+    children: []
+    id: CHART-MGMT-5
+    meta:
+      chartId: 217
+      height: 50
+      sliceName: 'Mgmt: Monitoring Footprint'
+      uuid: d846c27e-e06a-4ece-abd6-6a0eafbb4874
+      width: 6
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-2]
+    type: CHART
+  CHART-MGMT-6:
+    children: []
+    id: CHART-MGMT-6
+    meta:
+      chartId: 219
+      height: 50
+      sliceName: 'Mgmt: Coverage Trend Visual'
+      uuid: fb17f1fa-ab31-4b5d-8eff-daf1e8d703a2
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-3]
+    type: CHART
+  CHART-MGMT-7:
+    children: []
+    id: CHART-MGMT-7
+    meta:
+      chartId: 221
+      height: 50
+      sliceName: 'Mgmt: Health Trend (Monthly)'
+      uuid: 27cd7cc2-c143-4971-95da-34af50ad8dde
+      width: 6
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-4]
+    type: CHART
+  CHART-MGMT-8:
+    children: []
+    id: CHART-MGMT-8
+    meta:
+      chartId: 235
+      height: 50
+      sliceName: 'Mgmt: Run Volume Trend (Monthly)'
+      uuid: 8b212f54-bfd1-4f13-95dd-cbe4cc6dd447
+      width: 6
+    parents: [ROOT_ID, GRID_ID, ROW-MGMT-4]
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children: [ROW-MGMT-INTRO, ROW-MGMT-TEXT-1, ROW-MGMT, ROW-MGMT-TEXT-2, ROW-MGMT-2, ROW-MGMT-TEXT-3, ROW-MGMT-3, ROW-MGMT-TEXT-4, ROW-MGMT-4]
+    id: GRID_ID
+    parents: [ROOT_ID]
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: 'Bigeye Pack 01 | Shared | Management Coverage and Health'
+    type: HEADER
+  ROOT_ID:
+    children: [GRID_ID]
+    id: ROOT_ID
+    type: ROOT
+  ROW-MGMT-INTRO:
+    children: [MARKDOWN-MGMT-INTRO]
+    id: ROW-MGMT-INTRO
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-TEXT-1:
+    children: [MARKDOWN-MGMT-ROW1]
+    id: ROW-MGMT-TEXT-1
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT:
+    children: [CHART-MGMT-1, CHART-MGMT-2, CHART-MGMT-3]
+    id: ROW-MGMT
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-TEXT-2:
+    children: [MARKDOWN-MGMT-ROW2]
+    id: ROW-MGMT-TEXT-2
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-2:
+    children: [CHART-MGMT-4, CHART-MGMT-5]
+    id: ROW-MGMT-2
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-TEXT-3:
+    children: [MARKDOWN-MGMT-ROW3]
+    id: ROW-MGMT-TEXT-3
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-3:
+    children: [CHART-MGMT-6]
+    id: ROW-MGMT-3
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-TEXT-4:
+    children: [MARKDOWN-MGMT-ROW4]
+    id: ROW-MGMT-TEXT-4
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-MGMT-4:
+    children: [CHART-MGMT-7, CHART-MGMT-8]
+    id: ROW-MGMT-4
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+metadata:
+  color_scheme: ''
+  refresh_frequency: 0
+  cross_filters_enabled: false
+  default_filters: '{}'
+version: 1.0.0

@@ -1,0 +1,35 @@
+slice_name: 'Eng: Open Issue Aging'
+description: Shows issue count plus average and maximum age in hours by open status; higher age indicates unresolved quality debt and response delay.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - issue_status
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(issues)
+    label: issues
+  - expressionType: SQL
+    sqlExpression: AVG(avg_age_hours)
+    label: avg_age_hours
+  - expressionType: SQL
+    sqlExpression: MAX(max_age_hours)
+    label: max_age_hours
+  adhoc_filters: []
+  row_limit: 5000
+  order_desc: true
+  server_page_length: 25
+  include_search: true
+  show_cell_bars: false
+  color_pn: true
+  dashboards:
+  - 2
+query_context: '{}'
+cache_timeout: null
+uuid: 249562a0-a336-41e3-b5d8-3b609e0d0f23
+version: 1.0.0
+dataset_uuid: bbc6434b-9746-423e-90bd-236b64ebdd1e

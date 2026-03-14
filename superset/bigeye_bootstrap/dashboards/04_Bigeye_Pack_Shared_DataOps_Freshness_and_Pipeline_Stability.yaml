@@ -1,0 +1,155 @@
+dashboard_title: 'Bigeye Pack 04 | Shared | DataOps Freshness and Pipeline Stability'
+description: DataOps operational excellence view for freshness, throughput, pipeline stability, and reporting trust.
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: true
+uuid: 4952d0ea-ce0c-482f-9014-c2ecf4c20460
+position:
+  MARKDOWN-DOPS-INTRO:
+    children: []
+    id: MARKDOWN-DOPS-INTRO
+    meta:
+      code: |
+        # Bigeye Pack 04 | Shared | DataOps Freshness and Pipeline Stability
+        This dashboard shows whether the Bigeye reporting pipeline is current, stable, and processing work at a sustainable operating level. Use it to confirm that downstream dashboards are trustworthy before interpreting coverage or quality trends.
+
+        **Value delivered**
+        - Faster confirmation that the reporting layer is current and usable
+        - Earlier detection of throughput loss, failed loads, and unstable operating patterns
+        - Better separation of data freshness issues from true monitoring-quality issues
+
+        **Calculation reference**
+        - `bigeye/persona_dashboard_calculation_guide.md`
+      height: 18
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS-INTRO]
+    type: MARKDOWN
+  MARKDOWN-DOPS-ROW1:
+    children: []
+    id: MARKDOWN-DOPS-ROW1
+    meta:
+      code: |
+        ## Freshness, Throughput, and Auditability
+        Read freshness, workload, and pipeline audit together. A dashboard can look healthy while the data is stale, or it can be current but operationally unstable. This section separates those conditions.
+      height: 12
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS-TEXT-1]
+    type: MARKDOWN
+  MARKDOWN-DOPS-ROW2:
+    children: []
+    id: MARKDOWN-DOPS-ROW2
+    meta:
+      code: |
+        ## Pipeline Stability Trend
+        Use the status trend to determine whether recent failures are isolated noise or a repeating service problem. Persistent failure states indicate process variation that must be reduced before stakeholders can rely on the reporting stream.
+      height: 12
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS-TEXT-2]
+    type: MARKDOWN
+  CHART-DOPS-1:
+    children: []
+    id: CHART-DOPS-1
+    meta:
+      chartId: 209
+      height: 50
+      sliceName: 'DataOps: Freshness by Object'
+      uuid: 44a943dd-ac3d-4f1a-8413-2360385ca2a7
+      width: 4
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS]
+    type: CHART
+  CHART-DOPS-2:
+    children: []
+    id: CHART-DOPS-2
+    meta:
+      chartId: 210
+      height: 50
+      sliceName: 'DataOps: Daily Volume (30D)'
+      uuid: b12beea4-43e0-4335-8eed-b3dd9dac4939
+      width: 4
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS]
+    type: CHART
+  CHART-DOPS-3:
+    children: []
+    id: CHART-DOPS-3
+    meta:
+      chartId: 211
+      height: 50
+      sliceName: 'DataOps: Pipeline Run Audit'
+      uuid: c50f6bb1-5b3c-44b4-b633-e46fc17c4499
+      width: 4
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS]
+    type: CHART
+  CHART-DOPS-4:
+    children: []
+    id: CHART-DOPS-4
+    meta:
+      chartId: 222
+      height: 50
+      sliceName: 'DataOps: Pipeline Status Trend (30D)'
+      uuid: f2c7d13b-cdae-4f17-822b-5e05765617e8
+      width: 12
+    parents: [ROOT_ID, GRID_ID, ROW-DOPS-2]
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children: [ROW-DOPS-INTRO, ROW-DOPS-TEXT-1, ROW-DOPS, ROW-DOPS-TEXT-2, ROW-DOPS-2]
+    id: GRID_ID
+    parents: [ROOT_ID]
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: 'Bigeye Pack 04 | Shared | DataOps Freshness and Pipeline Stability'
+    type: HEADER
+  ROOT_ID:
+    children: [GRID_ID]
+    id: ROOT_ID
+    type: ROOT
+  ROW-DOPS-INTRO:
+    children: [MARKDOWN-DOPS-INTRO]
+    id: ROW-DOPS-INTRO
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-DOPS-TEXT-1:
+    children: [MARKDOWN-DOPS-ROW1]
+    id: ROW-DOPS-TEXT-1
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-DOPS:
+    children: [CHART-DOPS-1, CHART-DOPS-2, CHART-DOPS-3]
+    id: ROW-DOPS
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-DOPS-TEXT-2:
+    children: [MARKDOWN-DOPS-ROW2]
+    id: ROW-DOPS-TEXT-2
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+  ROW-DOPS-2:
+    children: [CHART-DOPS-4]
+    id: ROW-DOPS-2
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents: [ROOT_ID, GRID_ID]
+    type: ROW
+metadata:
+  color_scheme: ''
+  refresh_frequency: 0
+  cross_filters_enabled: false
+  default_filters: '{}'
+version: 1.0.0

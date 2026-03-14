@@ -1,0 +1,171 @@
+version: 1
+owner: data-platform
+last_updated_utc: 2026-03-13T00:57:39Z
+kpis:
+  - id: eng_pass_rate_30d
+    name: Engineering Pass Rate (30D)
+    audience: engineering
+    source_asset: analytics.bigeye_engineering_pass_rate_trend_30d
+    grain: day
+    dimensions: [run_day]
+    formula_sql: AVG(pass_rate_pct)
+    goal:
+      operator: ">="
+      value: 98
+    expected_range: [0, 100]
+    action_owner: monitoring-operations
+    notes: Tracks proportion of successful monitor runs.
+
+  - id: eng_failed_runs_30d
+    name: Engineering Failed Runs (30D)
+    audience: engineering
+    source_asset: analytics.bigeye_engineering_pass_rate_trend_30d
+    grain: day
+    dimensions: [run_day]
+    formula_sql: SUM(failed_runs)
+    goal:
+      operator: "<="
+      value: 100
+    expected_range: [0, 10000000]
+    action_owner: monitoring-operations
+    notes: Absolute failure pressure for triage planning.
+
+  - id: mgmt_billable_run_coverage
+    name: Billable Run Coverage %
+    audience: management
+    source_asset: analytics.bigeye_management_coverage_trend_monthly
+    grain: month
+    dimensions: [metric_run_month_date]
+    formula_sql: AVG(billable_run_coverage_pct)
+    goal:
+      operator: ">="
+      value: 85
+    expected_range: [0, 100]
+    action_owner: data-platform
+    notes: Ratio of billable runs to total runs.
+
+  - id: mgmt_billable_dataset_coverage
+    name: Billable Dataset Coverage %
+    audience: management
+    source_asset: analytics.bigeye_management_coverage_trend_monthly
+    grain: month
+    dimensions: [metric_run_month_date]
+    formula_sql: AVG(billable_dataset_coverage_pct)
+    goal:
+      operator: ">="
+      value: 80
+    expected_range: [0, 100]
+    action_owner: data-platform
+    notes: Ratio of billable datasets to monitored datasets.
+
+  - id: gov_muted_pct
+    name: Muted Metric %
+    audience: governance
+    source_asset: analytics.bigeye_governance_metric_ownership
+    grain: owner
+    dimensions: [workspace, metric_created_by_id]
+    formula_sql: AVG(muted_pct)
+    goal:
+      operator: "<="
+      value: 15
+    expected_range: [0, 100]
+    action_owner: data-governance
+    notes: High values may signal alert fatigue or process gaps.
+
+  - id: dops_freshness_hours
+    name: Data Freshness (Hours Since Load)
+    audience: dataops
+    source_asset: analytics.bigeye_data_freshness
+    grain: object
+    dimensions: [object_name]
+    formula_sql: EXTRACT(EPOCH FROM (NOW() - latest_loaded_at)) / 3600.0
+    goal:
+      operator: "<="
+      value: 24
+    expected_range: [0, 720]
+    action_owner: platform-reliability
+    notes: Freshness breach indicates ingest latency or source outage.
+
+  - id: pm_backlog_flow_30d
+    name: PM Backlog Flow (30D)
+    audience: project_manager
+    source_asset: analytics.bigeye_pm_backlog_flow_30d
+    grain: day
+    dimensions: [issue_day]
+    formula_sql: SUM(net_backlog_delta)
+    goal:
+      operator: "<="
+      value: 0
+    expected_range: [-1000000, 1000000]
+    action_owner: delivery-management
+    notes: Tracks whether backlog inflow exceeds backlog outflow over the last 30 days.
+
+  - id: pm_issue_ack_breach_pct_7d
+    name: PM Issue Acknowledgement SLA Breach % (7D)
+    audience: project_manager
+    source_asset: analytics.bigeye_pm_issue_ack_breach_7d
+    grain: day
+    dimensions: [issue_day]
+    formula_sql: AVG(ack_breach_pct)
+    goal:
+      operator: "<="
+      value: 10
+    expected_range: [0, 100]
+    action_owner: delivery-management
+    notes: Percentage of new issues not acknowledged within the 24-hour SLA.
+
+  - id: sa_pipeline_success_rate_30d
+    name: System Admin Pipeline Success Rate (30D)
+    audience: system_admin
+    source_asset: analytics.bigeye_sa_pipeline_success_rate_30d
+    grain: day
+    dimensions: [run_day, pipeline_name]
+    formula_sql: AVG(pipeline_success_rate_pct)
+    goal:
+      operator: ">="
+      value: 99
+    expected_range: [0, 100]
+    action_owner: platform-reliability
+    notes: Success rate for Bigeye-related pipelines by day and pipeline.
+
+  - id: it_workspace_risk_index
+    name: IT Workspace Risk Index
+    audience: it_director
+    source_asset: analytics.bigeye_it_workspace_risk_index
+    grain: workspace
+    dimensions: [workspace]
+    formula_sql: AVG(workspace_risk_index)
+    goal:
+      operator: "<="
+      value: 25
+    expected_range: [0, 100]
+    action_owner: data-platform
+    notes: Composite workspace risk score using failures, stale metrics, muted posture, and incident burden.
+
+  - id: es_monitor_change_churn_30d
+    name: Engineering Senior Monitor Change Churn (30D)
+    audience: engineering_senior
+    source_asset: analytics.bigeye_es_monitor_change_churn_30d
+    grain: metric
+    dimensions: [metric_id, workspace, dataset]
+    formula_sql: SUM(revision_events_30d)
+    goal:
+      operator: "<="
+      value: 3
+    expected_range: [0, 100000]
+    action_owner: monitoring-operations
+    notes: Measures configuration volatility per active metric over the last 30 days.
+
+  - id: se_monitor_repeat_failure_count_30d
+    name: System Engineer Repeat Failure Count (30D)
+    audience: system_engineer
+    source_asset: analytics.bigeye_se_monitor_repeat_failure_30d
+    grain: metric_reason
+    dimensions: [metric_id, workspace, dataset, metric_run_failure_reason]
+    formula_sql: SUM(failed_runs_30d)
+    goal:
+      operator: "<="
+      value: 5
+    expected_range: [0, 1000000]
+    action_owner: monitoring-operations
+    notes: Flags monitors that repeatedly fail and likely need retuning or redesign.

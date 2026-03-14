@@ -1,0 +1,140 @@
+version: 1
+document_id: bigeye_soul_report_generation_rules
+owner: data-platform
+purpose: Define how Bigeye stakeholder request contracts are converted into dashboards, charts, and narrative reporting assets.
+source_of_truth_precedence:
+  - bigeye/soul/index.yaml
+  - bigeye/soul/<persona>.yaml
+  - bigeye/persona_phase1_kpi_contracts.yaml
+  - bigeye/report_metric_catalog.yaml
+  - superset/bigeye_bootstrap/datasets/PostgreSQL/
+  - superset/bigeye_bootstrap/charts/
+  - superset/bigeye_bootstrap/dashboards/
+generation_principles:
+  - start_from_stakeholder_request_not_existing_chart
+  - prefer_metrics_with_clear_owner_denominator_and_refresh_expectation
+  - lead_with_decision_support_not_data_exhaust
+  - separate_freshness_trust_from_quality_signal
+  - keep_shared_dashboards_foundational_and_persona_dashboards_decision_specific
+  - preserve_pack_order_and_pack_naming
+pack_order:
+  - pack_id: 01
+    class: shared
+    theme: management_coverage_and_health
+  - pack_id: 02
+    class: shared
+    theme: engineering_quality_and_reliability
+  - pack_id: 03
+    class: shared
+    theme: governance_and_control_coverage
+  - pack_id: 04
+    class: shared
+    theme: dataops_freshness_and_pipeline_stability
+  - pack_id: 05
+    class: persona
+    theme: it_director
+  - pack_id: 06
+    class: persona
+    theme: project_manager
+  - pack_id: 07
+    class: persona
+    theme: system_admin
+  - pack_id: 08
+    class: persona
+    theme: engineering_senior
+  - pack_id: 09
+    class: persona
+    theme: system_engineer
+dashboard_generation_rules:
+  intro_markdown:
+    required: true
+    format:
+      - h1_title
+      - purpose_statement
+      - value_delivered_bullets
+      - calculation_reference
+  section_markdown:
+    required: true
+    format:
+      - h2_section_title
+      - interpretation_guidance
+      - decision_context
+  row_order:
+    - lead_signal
+    - trend_or_direction
+    - hotspot_or_breakdown
+    - exceptions_or_governance
+  max_primary_charts_per_persona_dashboard: 7
+  shared_dashboard_role:
+    - establish_common_operating_picture
+    - provide_cross_persona_reference_views
+  persona_dashboard_role:
+    - answer_role_specific_decisions
+    - reuse_shared_assets_only_when_they_directly_support_the_persona_request
+chart_generation_rules:
+  selection_priority:
+    - use_chart_assets_explicitly_mapped_in_persona_soul_contract
+    - if_missing_build_from_canonical_metric_and_source_view
+    - if_multiple_candidates_prefer_less_ambiguous_visual
+  preferred_visuals_by_intent:
+    status_mix: table_or_stacked_bar
+    trend: line_or_stacked_line
+    ranked_hotspot: ranked_bar_or_table_with_cell_bars
+    backlog_or_exceptions: table
+    governance_coverage: ranked_bar_or_table_with_cell_bars
+    executive_summary: kpi_or_compact_table
+  safety_rules:
+    - prefer_existing_stable_viz_types_over_new_unproven_ones
+    - split_mixed_unit_metrics_into_separate_charts
+    - do_not_use_dual_axis_without_explicit_review
+metadata_generation_rules:
+  dashboard_title_pattern: "Bigeye Pack {pack_id} | {class_title} | {theme_title}"
+  dashboard_file_pattern: "{pack_id}_Bigeye_Pack_{class_title}_{theme_slug}.yaml"
+  chart_file_pattern: "{chart_id}_Bigeye_Pack_{class_title}_{domain}_{chart_slug}.yaml"
+  description_requirements:
+    dataset:
+      - operational_excellence_language
+      - calculation_or_interpretation_context
+    chart:
+      - what_is_calculated
+      - how_to_read_it
+      - why_it_matters
+    dashboard:
+      - role_or_shared_purpose
+      - decision_support_value
+      - section_guidance
+request_to_report_mapping:
+  each_analytic_request_must_include:
+    - request_id
+    - request_text
+    - supported_metrics
+    - chart_assets
+  each_dashboard_should_be_traceable_to:
+    - one_persona_soul_yaml
+    - one_or_more_canonical_metrics
+    - one_or_more_chart_assets
+trust_gate_rules:
+  required_freshness_metric: dops_hours_since_load
+  use_cases:
+    - executive_reporting
+    - platform_operations
+    - runtime_debugging
+  rule: If freshness is not trusted, dashboards must frame downstream findings as provisional.
+change_management_rules:
+  when_to_update_soul_yaml:
+    - stakeholder_request_changes
+    - persona_priority_changes
+    - dashboard_role_changes
+    - chart_mapping_changes
+  when_to_update_metric_catalog:
+    - metric_formula_changes
+    - source_view_changes
+    - chart_asset_renames
+  when_to_update_dashboard_assets:
+    - approved_request_requires_new_visual_or_layout
+    - shared_to_persona_reuse_becomes_misaligned
+deliverables_expected_from_generation:
+  - dashboard_yaml_asset
+  - chart_yaml_assets_or_references
+  - updated_metric_catalog_references
+  - updated_soul_request_contract_if_scope_changed
