@@ -52,11 +52,6 @@ bigeye-schema-review: bigeye-install
 bigeye-report-catalog: bigeye-install
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY tools/bigeye_report_catalog.py --include-pipeline-runs
 
-bigeye-review-playbook:
-  @echo "Open: bigeye/report_review_playbook.md"
-  @echo "Template: bigeye/report_review_template.md"
-  @echo "KPI CR: bigeye/kpi_change_request_template.md"
-
 bigeye-soul-validate: bigeye-install
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_soul_validate.py
 
@@ -120,13 +115,13 @@ bigeye-persona-validate:
 bigeye-persona-sql-check:
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_v2_sql_contract_check.py
 
-bigeye-persona-report-pack: bigeye-postgres-up
+bigeye-persona-report-pack: bigeye-soul-validate bigeye-postgres-up
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_v2_report_pack.sql
 
 bigeye-persona-prune: bigeye-postgres-up
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/remove_retired_bigeye_assets.sql
 
-bigeye-persona-superset-publish:
+bigeye-persona-superset-publish: bigeye-soul-validate
   docker compose up -d superset
   just bigeye-persona-prune
   docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_v2
@@ -143,3 +138,14 @@ bigeye-persona-review:
   @echo "Primary persona dashboards only: 5"
   @echo "Superset import package: superset/bigeye_bootstrap_v2_import/"
   @echo "Run: just bigeye-persona-validate"
+
+bigeye-demo-aws-review:
+  @echo "Superset demo image: superset/demo/Dockerfile"
+  @echo "Runner image: bigeye/demo_runner/Dockerfile"
+  @echo "Terraform: infra/terraform/aws/bigeye-demo/"
+
+demo-suite-aws-review:
+  @echo "Suite Terraform: infra/terraform/aws/demo-suite/"
+  @echo "Dashboard module: infra/terraform/aws/bigeye-demo/"
+  @echo "Persona module: infra/terraform/aws/persona-tool/"
+  @echo "Runbook: infra/terraform/aws/demo-suite/RUNBOOK.md"

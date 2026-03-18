@@ -1,7 +1,7 @@
 # Bigeye Persona Soul
 
 ## Purpose
-This directory captures the analytic intent behind the persona dashboards. Each file records what a stakeholder was effectively asking for, why that request matters, and which dashboard assets were built to answer it.
+This directory captures the original analytic intent behind the persona dashboards. It remains the authored request baseline for persona editing, while the supported dashboard package now lives under `bigeye/persona_v2/` and `superset/bigeye_bootstrap_v2_import/`.
 
 ## Files
 - `it_director.md`
@@ -23,14 +23,13 @@ This directory captures the analytic intent behind the persona dashboards. Each 
 ## How To Use This Directory
 1. Start with the persona file.
 2. Read the analytic requests in first-person business language.
-3. Review the mapped dashboard and chart assets.
-4. Use the request list to evaluate whether the current dashboard still answers the original need.
-5. Use the YAML contracts when generating or revising dashboards, charts, or narrative report summaries.
+3. Use the request list to evaluate whether the current v2 dashboard still answers the original need.
+4. Use the YAML contracts when generating or revising persona requirements.
+5. Use `bigeye/persona_v2/` for the supported dashboard contract and publish surface.
 
 ## Relationship To Other Artifacts
-- Metric definitions: `bigeye/report_metric_catalog.md`
-- Metric contracts: `bigeye/persona_phase1_kpi_contracts.yaml`
+- Supported persona package: `bigeye/persona_v2/index.yaml`
+- Supported metric contracts: `bigeye/kpi_contracts_v2.yaml`
 - Persona review: `bigeye/persona_metric_deep_review.md`
-- Dashboard mapping: `bigeye/persona_dashboard_metric_matrix.yaml`
 - YAML request contracts: `bigeye/soul/index.yaml`
-- Generation rules: `bigeye/soul/report_generation_rules.yaml`
+- Supported publish bundle: `superset/bigeye_bootstrap_v2_import/`

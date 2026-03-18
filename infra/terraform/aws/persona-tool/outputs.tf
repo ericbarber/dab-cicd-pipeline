@@ -22,3 +22,8 @@ output "alb_dns_name" {
   description = "Public ALB hostname for the persona tool."
   value       = aws_lb.persona.dns_name
 }
+
+output "alb_zone_id" {
+  description = "Route53 zone ID for the persona tool ALB."
+  value       = aws_lb.persona.zone_id
+}

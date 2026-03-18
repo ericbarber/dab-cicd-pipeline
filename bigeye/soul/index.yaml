@@ -5,7 +5,7 @@ purpose: Machine-readable stakeholder request contracts for Bigeye persona repor
 generator_rules: bigeye/soul/report_generation_rules.yaml
 source_documents:
   - bigeye/persona_metric_deep_review.md
-  - bigeye/persona_dashboard_metric_matrix.yaml
+  - bigeye/persona_v2/index.yaml
   - bigeye/soul/it_director.md
   - bigeye/soul/project_manager.md
   - bigeye/soul/system_admin.md
@@ -16,20 +16,20 @@ personas:
   - pack_order: 5
     persona_id: it_director
     file: bigeye/soul/it_director.yaml
-    dashboard_asset: superset/bigeye_bootstrap/dashboards/05_Bigeye_Pack_Persona_IT_Director.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_IT_Director.yaml
   - pack_order: 6
     persona_id: project_manager
     file: bigeye/soul/project_manager.yaml
-    dashboard_asset: superset/bigeye_bootstrap/dashboards/06_Bigeye_Pack_Persona_Project_Manager.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_Project_Manager.yaml
   - pack_order: 7
     persona_id: system_admin
     file: bigeye/soul/system_admin.yaml
-    dashboard_asset: superset/bigeye_bootstrap/dashboards/07_Bigeye_Pack_Persona_System_Admin.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Admin.yaml
   - pack_order: 8
     persona_id: engineering_senior
     file: bigeye/soul/engineering_senior.yaml
-    dashboard_asset: superset/bigeye_bootstrap/dashboards/08_Bigeye_Pack_Persona_Engineering_Senior.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_Engineering_Senior.yaml
   - pack_order: 9
     persona_id: system_engineer
     file: bigeye/soul/system_engineer.yaml
-    dashboard_asset: superset/bigeye_bootstrap/dashboards/09_Bigeye_Pack_Persona_System_Engineer.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Engineer.yaml

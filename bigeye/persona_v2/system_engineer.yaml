@@ -4,9 +4,7 @@ persona_id: system_engineer
 display_name: System Engineer
 status: draft_for_redesign
 package_goal: Configuration-quality analysis for monitor linkage, thresholding, and implementation consistency.
-legacy_assets:
-  dashboard: superset/bigeye_bootstrap/dashboards/09_Bigeye_Pack_Persona_System_Engineer.yaml
-primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Engineer.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Engineer.yaml
 scorecard_view: analytics.bigeye_v2_system_engineer_scorecard
 narrative_view: analytics.bigeye_v2_system_engineer_narrative
 review_cadence: weekly_configuration_review

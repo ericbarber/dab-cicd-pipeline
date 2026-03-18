@@ -4,9 +4,7 @@ persona_id: system_admin
 display_name: System Admin
 status: draft_for_redesign
 package_goal: Daily operational control for pipeline health, freshness, and admin exception handling.
-legacy_assets:
-  dashboard: superset/bigeye_bootstrap/dashboards/07_Bigeye_Pack_Persona_System_Admin.yaml
-primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Admin.yaml
 scorecard_view: analytics.bigeye_v2_system_admin_scorecard
 narrative_view: analytics.bigeye_v2_system_admin_narrative
 review_cadence: daily_operations_review

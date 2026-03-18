@@ -4,16 +4,16 @@
 Use this checklist before approving a new or revised Bigeye dashboard, chart set, or persona report. The goal is to confirm that the report answers the stakeholder request recorded in `bigeye/soul/*.yaml`, not just that the assets render.
 
 ## Inputs
-- [ ] `bigeye/soul/index.yaml` is current.
-- [ ] The relevant persona file in `bigeye/soul/*.yaml` is current.
+- [ ] `bigeye/persona_v2/index.yaml` is current.
+- [ ] The relevant persona file in `bigeye/persona_v2/*.yaml` is current.
 - [ ] `bigeye/soul/report_generation_rules.yaml` has been reviewed for applicable constraints.
-- [ ] `bigeye/report_metric_catalog.yaml` reflects the metrics used by the report.
+- [ ] `bigeye/kpi_contracts_v2.yaml` reflects the metrics used by the report.
 
 ## Request Fidelity
 - [ ] Each analytic request in the persona contract maps to at least one chart.
 - [ ] The lead chart answers the highest-priority request.
 - [ ] No major stakeholder request is left unsupported.
-- [ ] Shared charts are only reused when they directly support the persona request.
+- [ ] Every published chart supports a persona decision directly.
 
 ## Metric Quality
 - [ ] Every metric used has a clear denominator, grain, and interpretation.
@@ -46,5 +46,5 @@ Use this checklist before approving a new or revised Bigeye dashboard, chart set
 
 ## Signoff
 - [ ] `just bigeye-soul-validate`
-- [ ] `just bigeye-superset-publish`
+- [ ] `just bigeye-persona-superset-publish`
 - [ ] Stakeholder review complete

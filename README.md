@@ -380,21 +380,14 @@ KPI quality gates:
 just bigeye-kpi-validate
 ```
 
-KPI dictionary template:
+Current Bigeye working set:
 - `bigeye/kpi_dictionary.yaml`
-- `bigeye/report_user_guide.md` (metric interpretation and usage guide)
-- `bigeye/report_review_playbook.md` (methodical report review workflow)
 - `bigeye/report_review_template.md` (stakeholder review notes)
 - `bigeye/kpi_change_request_template.md` (KPI add/change/deprecate request)
-- `bigeye/soul/index.yaml` (source-of-truth persona request contracts)
+- `bigeye/persona_v2/index.yaml` (supported persona package contract)
+- `bigeye/persona_v2/*.yaml` (supported persona request contracts)
 - `bigeye/soul/report_generation_rules.yaml` (source-of-truth report generation rules)
 - `bigeye/soul/report_generation_checklist.md` (review checklist for generated reports)
-
-Playbook helper:
-
-```bash
-just bigeye-review-playbook
-```
 
 Soul contract validator:
 
@@ -430,17 +423,31 @@ Published dashboard titles:
 - `Bigeye V2 | Engineering Senior | Monitor Quality and Technical Debt`
 - `Bigeye V2 | System Engineer | Configuration Quality and Opportunity Gaps`
 
+Hosted demo package:
+- Superset image: `superset/demo/Dockerfile`
+- Bigeye runner image: `bigeye/demo_runner/Dockerfile`
+- AWS Terraform: `infra/terraform/aws/bigeye-demo/`
+- Combined AWS suite: `infra/terraform/aws/demo-suite/`
+- Exact runbook: `infra/terraform/aws/demo-suite/RUNBOOK.md`
+
+Review the hosted demo assets:
+
+```bash
+just bigeye-demo-aws-review
+just demo-suite-aws-review
+```
+
 Bigeye report generation source of truth:
-- stakeholder request contracts: `bigeye/soul/index.yaml`
-- persona request details: `bigeye/soul/*.yaml`
-- generation rules: `bigeye/soul/report_generation_rules.yaml`
-- metric contracts and lineage: `bigeye/report_metric_catalog.yaml`
+- supported persona package: `bigeye/persona_v2/index.yaml`
+- persona request details: `bigeye/persona_v2/*.yaml`
+- KPI contracts: `bigeye/kpi_contracts_v2.yaml`
+- published Superset bundle: `superset/bigeye_bootstrap_v2_import/`
 
 ## Bigeye Persona Package
 
 The repo now contains a separate redesign workspace so the current dashboards can remain available while the report package is rebuilt professionally.
 
-V2 redesign assets:
+Supported persona package assets:
 - persona contracts: `bigeye/persona_v2/`
 - KPI contracts: `bigeye/kpi_contracts_v2.yaml`
 - Superset scaffold: `superset/bigeye_bootstrap_v2/`

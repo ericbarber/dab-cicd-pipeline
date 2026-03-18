@@ -9,11 +9,9 @@ review_cadence: weekly_engineering_review
 source_documents:
   - bigeye/soul/engineering_senior.md
   - bigeye/persona_metric_deep_review.md
-  - bigeye/persona_dashboard_metric_matrix.yaml
+  - bigeye/persona_v2/engineering_senior.yaml
 dashboard_assets:
-  persona_dashboard: superset/bigeye_bootstrap/dashboards/08_Bigeye_Pack_Persona_Engineering_Senior.yaml
-  shared_support:
-    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
+  persona_dashboard: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_Engineering_Senior.yaml
 primary_decisions:
   - focus_engineering_remediation
   - intervene_on_monitor_design_standards

@@ -1,0 +1,32 @@
+aws_region         = "us-east-1"
+name_prefix        = "dab-demo-suite"
+vpc_id             = "vpc-xxxxxxxx"
+public_subnet_ids  = ["subnet-public-a", "subnet-public-b"]
+private_subnet_ids = ["subnet-private-a", "subnet-private-b"]
+
+db_password_secret_arn             = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-demo-db-password"
+superset_admin_password_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-demo-superset-admin-password"
+superset_secret_key_secret_arn     = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-demo-superset-secret-key"
+persona_api_token_secret_arn       = "arn:aws:secretsmanager:us-east-1:123456789012:secret:persona-api-token"
+
+# Build and push all three images, then set the full image URIs here.
+dashboard_image_uri        = "123456789012.dkr.ecr.us-east-1.amazonaws.com/dab-demo-suite-dashboard-superset:latest"
+dashboard_runner_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/dab-demo-suite-dashboard-runner:latest"
+persona_tool_image_uri     = "123456789012.dkr.ecr.us-east-1.amazonaws.com/dab-demo-suite-persona:latest"
+
+snowflake_host                = "https://example-account.snowflakecomputing.com"
+snowflake_warehouse           = "BIGEYE_WH"
+snowflake_user_secret_arn     = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-snowflake-user"
+snowflake_password_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-snowflake-password"
+bigeye_snowflake_database     = "BIGEYE"
+bigeye_snowflake_schema       = "SUNDT"
+
+# Optional friendly DNS records.
+hosted_zone_id        = "Z1234567890ABC"
+dashboard_record_name = "bigeye-demo.example.com"
+persona_record_name   = "personas.example.com"
+
+tags = {
+  Environment = "demo"
+  Owner       = "data-platform"
+}

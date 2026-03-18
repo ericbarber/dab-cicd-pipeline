@@ -4,9 +4,7 @@ persona_id: project_manager
 display_name: Project Manager
 status: draft_for_redesign
 package_goal: Delivery management for data-quality work intake, response, and closure.
-legacy_assets:
-  dashboard: superset/bigeye_bootstrap/dashboards/06_Bigeye_Pack_Persona_Project_Manager.yaml
-primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Project_Manager.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_Project_Manager.yaml
 scorecard_view: analytics.bigeye_v2_project_manager_scorecard
 narrative_view: analytics.bigeye_v2_project_manager_narrative
 review_cadence: twice_weekly_delivery_review

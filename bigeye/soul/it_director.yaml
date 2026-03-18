@@ -9,13 +9,9 @@ review_cadence: weekly_summary_monthly_trend
 source_documents:
   - bigeye/soul/it_director.md
   - bigeye/persona_metric_deep_review.md
-  - bigeye/persona_dashboard_metric_matrix.yaml
+  - bigeye/persona_v2/it_director.yaml
 dashboard_assets:
-  persona_dashboard: superset/bigeye_bootstrap/dashboards/05_Bigeye_Pack_Persona_IT_Director.yaml
-  shared_support:
-    - superset/bigeye_bootstrap/dashboards/01_Bigeye_Pack_Shared_Management_Coverage_and_Health.yaml
-    - superset/bigeye_bootstrap/dashboards/03_Bigeye_Pack_Shared_Governance_and_Control_Coverage.yaml
-    - superset/bigeye_bootstrap/dashboards/04_Bigeye_Pack_Shared_DataOps_Freshness_and_Pipeline_Stability.yaml
+  persona_dashboard: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_IT_Director.yaml
 primary_decisions:
   - expand_or_constrain_monitoring_investment
   - escalate_governance_or_reliability_risk

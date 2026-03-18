@@ -1,0 +1,26 @@
+aws_region         = "us-east-1"
+name_prefix        = "dab-bigeye-demo"
+vpc_id             = "vpc-xxxxxxxx"
+public_subnet_ids  = ["subnet-public-a", "subnet-public-b"]
+private_subnet_ids = ["subnet-private-a", "subnet-private-b"]
+
+db_password_secret_arn             = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-demo-db-password"
+superset_admin_password_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-demo-superset-admin-password"
+superset_secret_key_secret_arn     = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-demo-superset-secret-key"
+
+# Build and push the images from superset/demo/Dockerfile and bigeye/demo_runner/Dockerfile,
+# then set the full image URIs here.
+superset_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/dab-bigeye-demo-superset:latest"
+runner_image_uri   = "123456789012.dkr.ecr.us-east-1.amazonaws.com/dab-bigeye-demo-runner:latest"
+
+snowflake_host              = "https://example-account.snowflakecomputing.com"
+snowflake_warehouse         = "BIGEYE_WH"
+snowflake_user_secret_arn   = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-snowflake-user"
+snowflake_password_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:bigeye-snowflake-password"
+bigeye_snowflake_database   = "BIGEYE"
+bigeye_snowflake_schema     = "SUNDT"
+
+tags = {
+  Environment = "demo"
+  Owner       = "data-platform"
+}

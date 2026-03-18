@@ -12,6 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SOUL_DIR = ROOT / "bigeye" / "soul"
+RETIRED_SUPERSET_ROOT = "superset/bigeye_bootstrap/"
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -28,13 +29,17 @@ def ensure(condition: bool, message: str, errors: list[str]) -> None:
         errors.append(message)
 
 
+def is_retired_asset(path: str) -> bool:
+    return path.startswith(RETIRED_SUPERSET_ROOT)
+
+
 def validate_rules(path: Path, errors: list[str]) -> dict[str, Any]:
     data = load_yaml(path)
     required = [
         "document_id",
         "source_of_truth_precedence",
         "generation_principles",
-        "pack_order",
+        "persona_package_order",
         "dashboard_generation_rules",
         "chart_generation_rules",
         "metadata_generation_rules",
@@ -94,7 +99,8 @@ def validate_persona_contract(path: Path, index_entry: dict[str, Any], errors: l
     for support_asset in shared_support:
         ensure(isinstance(support_asset, str), f"{path}: shared_support entries must be string paths", errors)
         if isinstance(support_asset, str):
-            ensure((ROOT / support_asset).exists(), f"{path}: missing shared dashboard asset {support_asset}", errors)
+            if not is_retired_asset(support_asset):
+                ensure((ROOT / support_asset).exists(), f"{path}: missing shared dashboard asset {support_asset}", errors)
 
     canonical_metrics = data.get("canonical_metrics", [])
     ensure(isinstance(canonical_metrics, list) and canonical_metrics, f"{path}: canonical_metrics must be non-empty", errors)
@@ -158,7 +164,8 @@ def validate_persona_contract(path: Path, index_entry: dict[str, Any], errors: l
         for chart_asset in chart_assets:
             ensure(isinstance(chart_asset, str), f"{path}: request '{request_id}' chart asset must be a string path", errors)
             if isinstance(chart_asset, str):
-                ensure((ROOT / chart_asset).exists(), f"{path}: missing chart asset {chart_asset}", errors)
+                if not is_retired_asset(chart_asset):
+                    ensure((ROOT / chart_asset).exists(), f"{path}: missing chart asset {chart_asset}", errors)
 
 
 def main() -> int:

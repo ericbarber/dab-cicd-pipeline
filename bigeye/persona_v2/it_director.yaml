@@ -4,9 +4,7 @@ persona_id: it_director
 display_name: IT Director
 status: draft_for_redesign
 package_goal: Executive trust and investment review for enterprise monitoring.
-legacy_assets:
-  dashboard: superset/bigeye_bootstrap/dashboards/05_Bigeye_Pack_Persona_IT_Director.yaml
-primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_IT_Director.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_IT_Director.yaml
 scorecard_view: analytics.bigeye_v2_it_director_scorecard
 narrative_view: analytics.bigeye_v2_it_director_narrative
 review_cadence: weekly_summary_monthly_investment_review

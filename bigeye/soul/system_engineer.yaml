@@ -9,13 +9,9 @@ review_cadence: daily_or_per_release
 source_documents:
   - bigeye/soul/system_engineer.md
   - bigeye/persona_metric_deep_review.md
-  - bigeye/persona_dashboard_metric_matrix.yaml
+  - bigeye/persona_v2/system_engineer.yaml
 dashboard_assets:
-  persona_dashboard: superset/bigeye_bootstrap/dashboards/09_Bigeye_Pack_Persona_System_Engineer.yaml
-  shared_support:
-    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
-    - superset/bigeye_bootstrap/dashboards/03_Bigeye_Pack_Shared_Governance_and_Control_Coverage.yaml
-    - superset/bigeye_bootstrap/dashboards/04_Bigeye_Pack_Shared_DataOps_Freshness_and_Pipeline_Stability.yaml
+  persona_dashboard: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Engineer.yaml
 primary_decisions:
   - debug_or_redesign_monitors
   - classify_defects_as_runtime_modeling_or_freshness

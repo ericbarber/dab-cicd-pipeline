@@ -6,28 +6,27 @@ last_updated_utc: 2026-03-18T00:00:00Z
 purpose: Persona-first redesign for a professional Bigeye analytics package.
 replaces:
   legacy_persona_contract_index: bigeye/soul/index.yaml
-  legacy_dashboard_matrix: bigeye/persona_dashboard_metric_matrix.yaml
   legacy_metric_backlog: bigeye/persona_metric_backlog.yaml
 semantic_layer_target: bigeye/kpi_contracts_v2.yaml
-superset_package_target: superset/bigeye_bootstrap_v2/
+superset_package_target: superset/bigeye_bootstrap_v2_import/
 persona_packages:
   - persona_id: it_director
     file: bigeye/persona_v2/it_director.yaml
-    dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_IT_Director.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_IT_Director.yaml
   - persona_id: project_manager
     file: bigeye/persona_v2/project_manager.yaml
-    dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Project_Manager.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_Project_Manager.yaml
   - persona_id: system_admin
     file: bigeye/persona_v2/system_admin.yaml
-    dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Admin.yaml
   - persona_id: engineering_senior
     file: bigeye/persona_v2/engineering_senior.yaml
-    dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Engineering_Senior.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_Engineering_Senior.yaml
   - persona_id: system_engineer
     file: bigeye/persona_v2/system_engineer.yaml
-    dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Engineer.yaml
+    dashboard_asset: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Engineer.yaml
 release_principles:
-  - keep_legacy_assets_operational_until_v2_is_reviewed
+  - publish_only_supported_v2_assets
   - publish_v2_assets_only_after_kpi_contracts_and_views_exist
   - design_primary_dashboards_as_decision_products_not_chart_collections
   - keep_one_primary_dashboard_per_persona

@@ -9,12 +9,9 @@ review_cadence: daily
 source_documents:
   - bigeye/soul/system_admin.md
   - bigeye/persona_metric_deep_review.md
-  - bigeye/persona_dashboard_metric_matrix.yaml
+  - bigeye/persona_v2/system_admin.yaml
 dashboard_assets:
-  persona_dashboard: superset/bigeye_bootstrap/dashboards/07_Bigeye_Pack_Persona_System_Admin.yaml
-  shared_support:
-    - superset/bigeye_bootstrap/dashboards/04_Bigeye_Pack_Shared_DataOps_Freshness_and_Pipeline_Stability.yaml
-    - superset/bigeye_bootstrap/dashboards/02_Bigeye_Pack_Shared_Engineering_Quality_and_Reliability.yaml
+  persona_dashboard: superset/bigeye_bootstrap_v2_import/dashboards/Bigeye_V2_System_Admin.yaml
 primary_decisions:
   - intervene_in_orchestration_or_scheduling
   - escalate_freshness_or_pipeline_incidents
