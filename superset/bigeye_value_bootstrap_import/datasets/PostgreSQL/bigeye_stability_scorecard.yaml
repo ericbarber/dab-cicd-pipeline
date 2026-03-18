@@ -1,0 +1,80 @@
+table_name: bigeye_stability_scorecard
+main_dttm_col: null
+description: Stability scorecard for metric run success, pipeline recovery, issue backlog, and monitor debt.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 44444444-4444-4444-8444-444444440005
+metrics:
+- metric_name: avg_run_success_rate_pct_30d_avg
+  metric_type: avg
+  expression: AVG(avg_run_success_rate_pct_30d)
+columns:
+- column_name: avg_run_success_rate_pct_30d
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: avg_pipeline_success_rate_pct_30d
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: total_non_successful_runs_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: avg_pipeline_runtime_minutes
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: latest_ack_breach_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: latest_open_issue_backlog
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: latest_repeat_failure_metrics_7d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: stale_monitor_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: repeat_failure_pool
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: standardized_monitor_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: total_unmonitored_fields
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: debt_pressure_index
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: debt_status
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

@@ -1,0 +1,60 @@
+table_name: bigeye_v2_it_director_scorecard
+main_dttm_col: null
+description: Executive scorecard for the IT Director redesign showing trusted coverage, risk, and governance drift status.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111111
+metrics:
+- metric_name: trusted_coverage_score_avg
+  verbose_name: AVG(trusted_coverage_score)
+  metric_type: avg
+  expression: AVG(trusted_coverage_score)
+- metric_name: enterprise_risk_index_avg
+  verbose_name: AVG(enterprise_risk_index)
+  metric_type: avg
+  expression: AVG(enterprise_risk_index)
+- metric_name: governance_drift_rate_pct_avg
+  verbose_name: AVG(governance_drift_rate_pct)
+  metric_type: avg
+  expression: AVG(governance_drift_rate_pct)
+columns:
+- column_name: trusted_coverage_score
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: trusted_coverage_status
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: enterprise_risk_index
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: risk_status
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: governance_drift_rate_pct
+  is_dttm: false
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: drift_status
+  is_dttm: false
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

@@ -1,0 +1,50 @@
+version: 1
+document_id: bigeye_persona_v2_it_director
+persona_id: it_director
+display_name: IT Director
+status: draft_for_redesign
+package_goal: Executive trust and investment review for enterprise monitoring.
+legacy_assets:
+  dashboard: superset/bigeye_bootstrap/dashboards/05_Bigeye_Pack_Persona_IT_Director.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_IT_Director.yaml
+appendix_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_IT_Director_Appendix.yaml
+scorecard_view: analytics.bigeye_v2_it_director_scorecard
+narrative_view: analytics.bigeye_v2_it_director_narrative
+review_cadence: weekly_summary_monthly_investment_review
+primary_decisions:
+  - where executive trust in monitoring is weakest
+  - whether billable data coverage is truly reliable
+  - where governance drift threatens decision quality
+key_questions:
+  - Which risk drivers most threaten trust in monitored business-critical assets?
+  - Is monitoring coverage producing trusted signals on business-critical assets?
+  - Is governance posture improving or decaying?
+dashboard_story:
+  - section_id: leadership_summary
+    purpose: Immediate status of trusted coverage, risk, and reporting trust.
+    chart_families: [kpi_scorecard, threshold_status_table]
+    metrics: [it_trusted_coverage_score, it_enterprise_risk_index]
+  - section_id: portfolio_trend
+    purpose: Trend of trust, coverage, and governance over time.
+    chart_families: [target_band_trend, dual_axis_trend]
+    metrics: [it_trusted_coverage_score, it_governance_drift_rate_30d]
+  - section_id: enterprise_risk_breakdown
+    purpose: Ranked risk concentration by asset, issue pressure, and governance posture.
+    chart_families: [ranked_risk_bar, heatmap]
+    metrics: [it_enterprise_risk_index]
+  - section_id: governance_and_trust_exceptions
+    purpose: Exception queue for stale, muted, or unmanaged monitoring posture.
+    chart_families: [exception_table]
+    metrics: [it_governance_drift_rate_30d]
+action_framework:
+  green: Maintain investment pace and target isolated outliers.
+  amber: Review weakest asset domains and assign remediation ownership.
+  red: Escalate trust posture as an executive risk item.
+excluded_legacy_metrics:
+  - mgmt_monitoring_health_score
+  - gov_muted_pct
+  - mgmt_billable_dataset_coverage_pct_as_standalone_kpi
+metric_contracts:
+  - it_trusted_coverage_score
+  - it_enterprise_risk_index
+  - it_governance_drift_rate_30d

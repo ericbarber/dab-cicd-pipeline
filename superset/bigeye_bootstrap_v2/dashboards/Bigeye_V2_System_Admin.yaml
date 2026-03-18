@@ -1,0 +1,14 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: system_admin
+title: Bigeye V2 | System Admin | Pipeline Health and Exception Control
+status: blueprint_only
+required_views:
+  - analytics.bigeye_v2_sa_pipeline_success_rate_30d
+  - analytics.bigeye_v2_sa_pipeline_failure_burst_count_7d
+  - analytics.bigeye_v2_sa_operational_exception_queue
+sections:
+  - operational_gate
+  - failure_and_burst_trend
+  - freshness_and_exception_queue
+  - runtime_pressure

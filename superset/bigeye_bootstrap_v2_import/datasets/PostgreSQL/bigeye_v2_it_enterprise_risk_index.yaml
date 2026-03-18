@@ -1,0 +1,89 @@
+table_name: bigeye_v2_it_enterprise_risk_index
+main_dttm_col: null
+description: Enterprise risk summary for failures, stale monitors, muted posture, and incident pressure.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111114
+metrics:
+- metric_name: enterprise_risk_index_avg
+  verbose_name: AVG(enterprise_risk_index)
+  metric_type: avg
+  expression: AVG(enterprise_risk_index)
+- metric_name: open_incident_count_sum
+  verbose_name: SUM(open_incident_count)
+  metric_type: sum
+  expression: SUM(open_incident_count)
+- metric_name: failure_rate_pct_avg
+  verbose_name: AVG(failure_rate_pct)
+  metric_type: avg
+  expression: AVG(failure_rate_pct)
+columns:
+- column_name: total_runs_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: failed_runs_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: failure_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: metrics_total
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: stale_metrics
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: stale_metric_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: muted_metrics
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: muted_metric_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: open_incident_count
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: impacted_objects_total
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: root_cause_incident_count
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: enterprise_risk_index
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: risk_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

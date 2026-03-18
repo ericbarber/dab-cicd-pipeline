@@ -1,0 +1,40 @@
+table_name: bigeye_v2_es_failure_by_metric_category_30d
+main_dttm_col: null
+description: Failure-rate view by metric category for engineering redesign analysis.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111134
+metrics:
+- metric_name: failure_rate_pct_avg
+  metric_type: avg
+  expression: AVG(failure_rate_pct)
+columns:
+- column_name: metric_category
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: total_runs
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: failed_runs
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: failure_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: failure_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

@@ -3,19 +3,17 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 default:
   @just --list
 
-bi-up:
-  docker compose up -d postgres bi-seed superset
+superset-down:
+  docker compose down
 
-bi-down:
+superset-up:
+  docker compose up -d postgres analytics-init superset
+
+superset-reset:
   docker compose down -v
 
-bi-reset: bi-down bi-up
-
-bi-verify:
-  python3 tools/verify_superset_bootstrap.py
-
-bi-smoke: bi-up bi-verify
-  @echo "Dashboard URL: http://localhost:8090/superset/dashboard/1/"
+legacy-demo-clean: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/remove_legacy_demo_assets.sql
 
 pipeline-demo-report:
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/demo_pipeline_checks.sql
@@ -25,7 +23,7 @@ bigeye-postgres-up:
   for i in {1..30}; do if docker compose exec -T postgres pg_isready -U pipeline -d pipeline >/dev/null 2>&1; then exit 0; fi; sleep 2; done; echo "postgres did not become ready" >&2; exit 1
 
 connector-up:
-  docker compose up -d postgres bi-seed keycloak mock-api airflow
+  docker compose up -d postgres analytics-init keycloak mock-api airflow
 
 connector-run:
   docker compose exec -T airflow python /workspace/src/jobs/api_connector_ingest.py --since-days 3
@@ -156,3 +154,44 @@ persona-api-local: persona-install
 
 persona-seed-store: persona-install
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_seed_store.py
+
+bigeye-v2-validate:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_v2_validate.py
+
+bigeye-v2-sql-check:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_v2_sql_contract_check.py
+
+bigeye-v2-report-phase1: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_v2_phase1_report.sql
+
+bigeye-v2-report-pack: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_v2_report_pack.sql
+
+bigeye-v2-superset-publish:
+  docker compose up -d superset
+  docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_v2
+
+bigeye-value-stability-sql-check: bigeye-postgres-up
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_value_stability_sql_check.py
+
+bigeye-value-stability-report: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_value_stability_report.sql
+
+bigeye-value-stability-superset-publish:
+  docker compose up -d superset
+  docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_value
+
+bigeye-value-stability-refresh-local:
+  just bigeye-reporting-refresh-local
+  just bigeye-value-stability-sql-check
+  just bigeye-value-stability-report
+  just bigeye-value-stability-superset-publish
+
+bigeye-v2-review:
+  @echo "V2 persona contracts: bigeye/persona_v2/"
+  @echo "V2 KPI contracts: bigeye/kpi_contracts_v2.yaml"
+  @echo "V2 Superset scaffold: superset/bigeye_bootstrap_v2/"
+  @echo "V2 Superset import package: superset/bigeye_bootstrap_v2_import/"
+  @echo "V2 primary dashboards: all five personas"
+  @echo "V2 appendix dashboards: it_director, project_manager, engineering_senior"
+  @echo "Run: just bigeye-v2-validate"

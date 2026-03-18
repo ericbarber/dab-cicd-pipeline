@@ -1,0 +1,33 @@
+slice_name: 'Bigeye Value | Realization Trend'
+description: Monthly trend for realized value, coverage, and run quality.
+viz_type: echarts_timeseries_line
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+  x_axis: value_month
+  time_grain_sqla: P1M
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(value_realization_index)
+    label: value_realization_index
+  - expressionType: SQL
+    sqlExpression: AVG(billable_dataset_coverage_pct)
+    label: billable_dataset_coverage_pct
+  - expressionType: SQL
+    sqlExpression: AVG(run_success_rate_pct)
+    label: run_success_rate_pct
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: value_month
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  row_limit: 10000
+  show_legend: true
+  rich_tooltip: true
+  color_scheme: supersetColors
+query_context: '{}'
+uuid: 55555555-5555-4555-8555-555555550002
+version: 1.0.0
+dataset_uuid: 44444444-4444-4444-8444-444444440002

@@ -1,0 +1,50 @@
+version: 1
+document_id: bigeye_persona_v2_engineering_senior
+persona_id: engineering_senior
+display_name: Engineering Senior
+status: draft_for_redesign
+package_goal: Engineering quality review for monitor design health, churn, and technical debt reduction.
+legacy_assets:
+  dashboard: superset/bigeye_bootstrap/dashboards/08_Bigeye_Pack_Persona_Engineering_Senior.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Engineering_Senior.yaml
+appendix_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Engineering_Senior_Appendix.yaml
+scorecard_view: analytics.bigeye_v2_engineering_senior_scorecard
+narrative_view: analytics.bigeye_v2_engineering_senior_narrative
+review_cadence: weekly_engineering_quality_review
+primary_decisions:
+  - where monitor design quality is degrading
+  - which technical debt themes most hurt reliability
+  - where standardization can reduce future failure cost
+key_questions:
+  - Is monitor churn a symptom of unstable design?
+  - Which metric categories fail disproportionately?
+  - Where are stale or nonstandard monitors accumulating?
+dashboard_story:
+  - section_id: engineering_summary
+    purpose: Reliability, churn, and standardization posture.
+    chart_families: [kpi_scorecard, benchmark_table]
+    metrics: [es_monitor_change_churn_30d, es_standardized_monitor_pct, es_stale_monitor_pct]
+  - section_id: failure_pattern_analysis
+    purpose: Show monitor categories and asset patterns driving engineering pain.
+    chart_families: [ranked_failure_bar, category_mix_trend]
+    metrics: [es_failure_by_metric_category_30d]
+  - section_id: churn_and_debt
+    purpose: Identify unstable monitor sets and technical debt clusters.
+    chart_families: [churn_trend, ranked_hotspot_table]
+    metrics: [es_monitor_change_churn_30d, es_stale_monitor_pct]
+  - section_id: standardization_program
+    purpose: Show where template adoption and cleanup should start.
+    chart_families: [coverage_bar, action_queue_table]
+    metrics: [es_standardized_monitor_pct]
+action_framework:
+  green: Continue template adoption and targeted cleanup.
+  amber: Prioritize unstable categories and recurring failure patterns.
+  red: Launch engineering initiative to reduce monitor debt.
+excluded_legacy_metrics:
+  - eng_pass_rate_pct_30d
+  - eng_failed_runs_by_reason_30d
+metric_contracts:
+  - es_monitor_change_churn_30d
+  - es_standardized_monitor_pct
+  - es_stale_monitor_pct
+  - es_failure_by_metric_category_30d

@@ -1,0 +1,45 @@
+table_name: bigeye_v2_sa_operational_exception_queue
+main_dttm_col: null
+description: Unified operational exception queue for freshness, burst instability, and repeat-failure hotspots.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111144
+metrics:
+- metric_name: severity_score_max
+  metric_type: max
+  expression: MAX(severity_score)
+columns:
+- column_name: exception_type
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: exception_key
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: subject_name
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: severity_score
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: evidence
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

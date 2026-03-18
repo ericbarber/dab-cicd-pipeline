@@ -1,0 +1,6 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: system_admin
+title: Bigeye V2 | System Admin Appendix | Pipeline and Freshness Detail
+status: blueprint_only
+purpose: Detailed pipeline, object freshness, and exception drill-throughs.

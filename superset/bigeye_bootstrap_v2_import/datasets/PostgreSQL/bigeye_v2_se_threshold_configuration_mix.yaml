@@ -1,0 +1,45 @@
+table_name: bigeye_v2_se_threshold_configuration_mix
+main_dttm_col: null
+description: Threshold configuration mix by metric type.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111155
+metrics:
+- metric_name: metric_count_sum
+  metric_type: sum
+  expression: SUM(metric_count)
+columns:
+- column_name: metric_type
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: threshold_type
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: threshold_bound
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: threshold_sensitivity
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: metric_count
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: threshold_pattern_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

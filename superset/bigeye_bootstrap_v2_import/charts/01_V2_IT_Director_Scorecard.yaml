@@ -1,0 +1,32 @@
+slice_name: 'V2 IT Director | Scorecard'
+description: Executive scorecard for trusted coverage, risk, and governance drift.
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - trusted_coverage_status
+  - risk_status
+  - drift_status
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(trusted_coverage_score)
+    label: trusted_coverage_score
+  - expressionType: SQL
+    sqlExpression: AVG(enterprise_risk_index)
+    label: enterprise_risk_index
+  - expressionType: SQL
+    sqlExpression: AVG(governance_drift_rate_pct)
+    label: governance_drift_rate_pct
+  adhoc_filters: []
+  row_limit: 20
+  order_desc: true
+  server_page_length: 10
+  include_search: false
+  show_cell_bars: true
+  color_pn: true
+query_context: '{}'
+uuid: 22222222-2222-4222-8222-222222220001
+version: 1.0.0
+dataset_uuid: 11111111-1111-4111-8111-111111111111

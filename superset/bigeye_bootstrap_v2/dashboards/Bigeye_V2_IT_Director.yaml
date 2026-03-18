@@ -1,0 +1,14 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: it_director
+title: Bigeye V2 | IT Director | Trusted Coverage and Enterprise Risk
+status: blueprint_only
+required_views:
+  - analytics.bigeye_v2_it_trusted_coverage_score
+  - analytics.bigeye_v2_it_enterprise_risk_index
+  - analytics.bigeye_v2_it_governance_drift_rate_30d
+sections:
+  - leadership_summary
+  - portfolio_trend
+  - enterprise_risk_breakdown
+  - governance_and_trust_exceptions

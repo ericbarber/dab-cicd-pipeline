@@ -1,0 +1,45 @@
+table_name: bigeye_v2_es_monitor_change_churn_30d
+main_dttm_col: null
+description: Monitor churn KPI showing changed-metric rate and revision concentration.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111132
+metrics:
+- metric_name: churn_rate_pct_avg
+  metric_type: avg
+  expression: AVG(churn_rate_pct)
+columns:
+- column_name: active_metric_count
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: changed_metrics_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: revision_events_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: churn_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: avg_revisions_per_changed_metric
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: churn_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

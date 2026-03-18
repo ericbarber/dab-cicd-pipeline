@@ -1,0 +1,35 @@
+table_name: bigeye_v2_se_linked_column_coverage_pct
+main_dttm_col: null
+description: Linkage coverage KPI showing how many monitors are explicitly linked to columns.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111152
+metrics:
+- metric_name: linked_column_coverage_pct_avg
+  metric_type: avg
+  expression: AVG(linked_column_coverage_pct)
+columns:
+- column_name: total_metrics
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: linked_metrics
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: linked_column_coverage_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: linkage_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

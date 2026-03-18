@@ -1,0 +1,50 @@
+version: 1
+document_id: bigeye_persona_v2_project_manager
+persona_id: project_manager
+display_name: Project Manager
+status: draft_for_redesign
+package_goal: Delivery management for data-quality work intake, response, and closure.
+legacy_assets:
+  dashboard: superset/bigeye_bootstrap/dashboards/06_Bigeye_Pack_Persona_Project_Manager.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Project_Manager.yaml
+appendix_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Project_Manager_Appendix.yaml
+scorecard_view: analytics.bigeye_v2_project_manager_scorecard
+narrative_view: analytics.bigeye_v2_project_manager_narrative
+review_cadence: twice_weekly_delivery_review
+primary_decisions:
+  - whether backlog pressure is growing or shrinking
+  - whether response and closure SLAs are being met
+  - which issues materially threaten delivery
+key_questions:
+  - Are new data-quality issues arriving faster than they close?
+  - Where are acknowledgement and closure breaches clustering?
+  - Which issues deserve immediate project escalation?
+dashboard_story:
+  - section_id: delivery_summary
+    purpose: Current issue pressure and SLA posture.
+    chart_families: [kpi_scorecard, sla_breach_table]
+    metrics: [pm_backlog_flow_30d, pm_issue_ack_breach_pct_7d, pm_issue_close_breach_pct_30d]
+  - section_id: backlog_flow
+    purpose: Trend and composition of created versus closed work.
+    chart_families: [backlog_flow_trend, stacked_status_trend]
+    metrics: [pm_backlog_flow_30d]
+  - section_id: breach_and_impact_matrix
+    purpose: Combine SLA misses with business impact.
+    chart_families: [impact_heatmap, ranked_breach_bar]
+    metrics: [pm_issue_ack_breach_pct_7d, pm_issue_close_breach_pct_30d, pm_incident_impact_backlog]
+  - section_id: action_queue
+    purpose: Highest-impact unresolved work ready for assignment.
+    chart_families: [action_queue_table]
+    metrics: [pm_incident_impact_backlog]
+action_framework:
+  green: Maintain current staffing and close oldest open work.
+  amber: Shift sprint capacity toward acknowledgment and closure compliance.
+  red: Escalate delivery risk and rebalance team workload.
+excluded_legacy_metrics:
+  - eng_pass_rate_pct_30d
+  - mgmt_monitoring_health_score
+metric_contracts:
+  - pm_backlog_flow_30d
+  - pm_issue_ack_breach_pct_7d
+  - pm_issue_close_breach_pct_30d
+  - pm_incident_impact_backlog

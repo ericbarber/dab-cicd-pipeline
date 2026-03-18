@@ -1,0 +1,51 @@
+table_name: bigeye_value_driver_breakdown_current
+main_dttm_col: value_month
+description: Current value driver breakdown for coverage, response discipline, and run quality.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 44444444-4444-4444-8444-444444440003
+metrics:
+- metric_name: driver_value_pct_max
+  metric_type: max
+  expression: MAX(driver_value_pct)
+columns:
+- column_name: value_month
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+- column_name: driver_name
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+- column_name: driver_label
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+- column_name: driver_weight
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: driver_value_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: weighted_contribution
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: driver_status
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

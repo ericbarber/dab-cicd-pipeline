@@ -1,0 +1,16 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: system_engineer
+title: Bigeye V2 | System Engineer | Configuration Quality and Opportunity Gaps
+status: blueprint_only
+required_views:
+  - analytics.bigeye_v2_se_linked_column_coverage_pct
+  - analytics.bigeye_v2_se_monitor_repeat_failure_count_30d
+  - analytics.bigeye_v2_se_template_usage_by_metric_type
+  - analytics.bigeye_v2_se_threshold_configuration_mix
+  - analytics.bigeye_v2_se_profiled_unmonitored_field_count
+sections:
+  - configuration_summary
+  - design_pattern_breakdown
+  - repeat_failure_queue
+  - opportunity_backlog

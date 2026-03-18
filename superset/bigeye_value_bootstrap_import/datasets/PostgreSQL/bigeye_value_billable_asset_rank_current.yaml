@@ -1,0 +1,65 @@
+table_name: bigeye_value_billable_asset_rank_current
+main_dttm_col: null
+description: Ranked billable assets showing where monitoring pressure is concentrated.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 44444444-4444-4444-8444-444444440004
+metrics:
+- metric_name: billable_attention_score_avg
+  metric_type: avg
+  expression: AVG(billable_attention_score)
+columns:
+- column_name: dataset
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+- column_name: metric_runs
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: rows_scanned
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+- column_name: rows_matched
+  is_active: true
+  type: BIGINT
+  groupby: true
+  filterable: true
+- column_name: open_issue_count
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: incident_count
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: avg_priority_score
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: failure_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: billable_attention_score
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: attention_status
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

@@ -1,0 +1,6 @@
+database_name: PostgreSQL
+sqlalchemy_uri: postgresql+psycopg2://pipeline:pipeline@postgres:5432/pipeline
+version: 0.1.0
+status: blueprint_only
+notes:
+  - target semantic views must be created under analytics.bigeye_v2_*

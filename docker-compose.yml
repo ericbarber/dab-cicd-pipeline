@@ -50,9 +50,9 @@ services:
       timeout: 5s
       retries: 5
 
-  bi-seed:
+  analytics-init:
     image: postgres:16
-    container_name: bi-seed
+    container_name: analytics-init
     depends_on:
       postgres:
         condition: service_healthy
@@ -60,7 +60,7 @@ services:
       - ./tools:/tools:ro
     command: >
       bash -lc "
-      psql postgresql://pipeline:pipeline@postgres:5432/pipeline -f /tools/seed_bi.sql
+      psql postgresql://pipeline:pipeline@postgres:5432/pipeline -f /tools/analytics_init.sql
       "
 
   keycloak:
@@ -203,8 +203,9 @@ services:
     volumes:
       - superset_home:/app/superset_home
       - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
-      - ./superset/bootstrap:/app/superset_bootstrap:ro
       - ./superset/bigeye_bootstrap:/app/superset_bigeye:ro
+      - ./superset/bigeye_bootstrap_v2_import:/app/superset_bigeye_v2:ro
+      - ./superset/bigeye_value_bootstrap_import:/app/superset_bigeye_value:ro
     command: >
       /bin/sh -c "
       superset db upgrade &&
@@ -215,7 +216,6 @@ services:
       --email $$SUPERSET_ADMIN_EMAIL
       --password $$SUPERSET_ADMIN_PASSWORD || true &&
       superset init &&
-      superset import-directory -o -f /app/superset_bootstrap &&
       superset set-database-uri
       -d PostgreSQL
       -u postgresql+psycopg2://pipeline:pipeline@postgres:5432/pipeline &&

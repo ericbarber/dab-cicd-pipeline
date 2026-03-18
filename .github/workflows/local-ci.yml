@@ -82,15 +82,34 @@ jobs:
         if: always()
         run: docker compose down -v
 
-  bi-superset-smoke:
+  superset-bigeye-smoke:
     runs-on: ubuntu-latest
     needs: validate-config
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Start BI services
-        run: docker compose up -d postgres bi-seed superset
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install smoke dependencies
+        run: pip install pyyaml
+
+      - name: Render placeholder analytics views
+        run: |
+          python tools/render_superset_smoke_views.py \
+            superset/bigeye_bootstrap/datasets/PostgreSQL \
+            superset/bigeye_bootstrap_v2_import/datasets/PostgreSQL \
+            superset/bigeye_value_bootstrap_import/datasets/PostgreSQL \
+            > tools/superset_smoke_views.sql
+
+      - name: Start Superset runtime
+        run: docker compose up -d postgres analytics-init superset
+
+      - name: Load placeholder analytics views
+        run: docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/superset_smoke_views.sql
 
       - name: Wait for Superset health
         run: |
@@ -104,37 +123,30 @@ jobs:
           echo "superset failed to become healthy" >&2
           exit 1
 
-      - name: Verify dashboard, charts, and native filters
+      - name: Import Bigeye dashboard bundles
+        run: |
+          docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye
+          docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_v2
+          docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_value
+
+      - name: Verify imported dashboard families
         run: |
           TOKEN=$(curl -fsS -X POST http://127.0.0.1:8090/api/v1/security/login \
             -H 'Content-Type: application/json' \
             -d '{"username":"admin","password":"admin","provider":"db","refresh":true}' | jq -r .access_token)
 
-          DASH_JSON=$(curl -fsS http://127.0.0.1:8090/api/v1/dashboard/ \
+          DASH_JSON=$(curl -fsS 'http://127.0.0.1:8090/api/v1/dashboard/?q=(page:0,page_size:200)' \
             -H "Authorization: Bearer $TOKEN")
 
-          TITLE=$(echo "$DASH_JSON" | jq -r '.result[0].dashboard_title')
-          if [ "$TITLE" != "Executive Pipeline Pulse" ]; then
-            echo "Unexpected dashboard title: $TITLE" >&2
-            exit 1
-          fi
+          BIGEYE_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | startswith("Bigeye Pack"))] | length')
+          BIGEYE_V2_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | startswith("Bigeye V2 |"))] | length')
+          VALUE_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | startswith("Bigeye Value |") or startswith("Bigeye Stability |"))] | length')
 
-          FILTER_COUNT=$(echo "$DASH_JSON" | jq -r '.result[0].json_metadata | fromjson | .native_filter_configuration | length')
-          if [ "$FILTER_COUNT" -lt 3 ]; then
-            echo "Expected at least 3 native filters, found $FILTER_COUNT" >&2
-            exit 1
-          fi
+          test "$BIGEYE_COUNT" -ge 9 || { echo "Expected at least 9 Bigeye Pack dashboards, found $BIGEYE_COUNT" >&2; exit 1; }
+          test "$BIGEYE_V2_COUNT" -ge 8 || { echo "Expected at least 8 Bigeye V2 dashboards, found $BIGEYE_V2_COUNT" >&2; exit 1; }
+          test "$VALUE_COUNT" -ge 2 || { echo "Expected value/stability dashboards, found $VALUE_COUNT" >&2; exit 1; }
 
-          CHART_COUNT=$(curl -fsS 'http://127.0.0.1:8090/api/v1/chart/?q=(page:0,page_size:100)' \
-            -H "Authorization: Bearer $TOKEN" | jq -r '.count')
-          if [ "$CHART_COUNT" -lt 8 ]; then
-            echo "Expected at least 8 charts, found $CHART_COUNT" >&2
-            exit 1
-          fi
-
-          echo "Dashboard, charts, and native filters verified."
-
-      - name: Tear down BI services
+      - name: Tear down Superset runtime
         if: always()
         run: docker compose down -v
 
@@ -146,7 +158,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Start identity, API, and pipeline services
-        run: docker compose up -d postgres bi-seed keycloak mock-api airflow
+        run: docker compose up -d postgres analytics-init keycloak mock-api airflow
 
       - name: Wait for Mock API health
         run: |

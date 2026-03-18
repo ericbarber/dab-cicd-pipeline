@@ -1,0 +1,55 @@
+table_name: bigeye_v2_pm_incident_impact_backlog
+main_dttm_col: null
+description: Weighted backlog table ranking unresolved issues by impact, age, severity, and incident posture.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111124
+metrics:
+- metric_name: weighted_backlog_score_max
+  metric_type: max
+  expression: MAX(weighted_backlog_score)
+columns:
+- column_name: issue_id
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: issue_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: dataset
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: age_hours
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: priority_score_numeric
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: impacted_objects
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: weighted_backlog_score
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: impact_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

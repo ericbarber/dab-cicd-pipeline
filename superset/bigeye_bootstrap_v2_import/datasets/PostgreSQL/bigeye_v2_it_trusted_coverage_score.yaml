@@ -1,0 +1,56 @@
+table_name: bigeye_v2_it_trusted_coverage_score
+main_dttm_col: null
+description: Trusted coverage KPI view combining billable coverage, freshness activity, ownership coverage, unmuted posture, and risk context.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111112
+metrics:
+- metric_name: trusted_coverage_score_avg
+  verbose_name: AVG(trusted_coverage_score)
+  metric_type: avg
+  expression: AVG(trusted_coverage_score)
+columns:
+- column_name: billable_dataset_coverage_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: billable_run_coverage_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: freshness_active_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: ownership_coverage_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: unmuted_metric_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: enterprise_risk_index
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: trusted_coverage_score
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: trusted_coverage_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

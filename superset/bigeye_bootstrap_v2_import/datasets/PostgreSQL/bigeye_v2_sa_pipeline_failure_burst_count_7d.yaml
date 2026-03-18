@@ -1,0 +1,40 @@
+table_name: bigeye_v2_sa_pipeline_failure_burst_count_7d
+main_dttm_col: null
+description: System Admin burst instability KPI over 7 days.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111143
+metrics:
+- metric_name: failure_burst_count_7d_sum
+  metric_type: sum
+  expression: SUM(failure_burst_count_7d)
+columns:
+- column_name: pipeline_name
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+- column_name: failure_burst_count_7d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: max_failed_runs_in_day
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: total_failed_runs_7d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: burst_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

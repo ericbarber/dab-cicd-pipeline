@@ -1,0 +1,35 @@
+slice_name: 'Bigeye Stability | Monitor Debt'
+description: Current debt mix across stale monitors, repeat failures, and unmonitored fields.
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - debt_status
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(stale_monitor_pct)
+    label: stale_monitor_pct
+  - expressionType: SQL
+    sqlExpression: MAX(repeat_failure_pool)
+    label: repeat_failure_pool
+  - expressionType: SQL
+    sqlExpression: AVG(standardized_monitor_pct)
+    label: standardized_monitor_pct
+  - expressionType: SQL
+    sqlExpression: MAX(total_unmonitored_fields)
+    label: total_unmonitored_fields
+  - expressionType: SQL
+    sqlExpression: AVG(debt_pressure_index)
+    label: debt_pressure_index
+  row_limit: 10
+  order_desc: true
+  server_page_length: 10
+  include_search: false
+  show_cell_bars: true
+  color_pn: true
+query_context: '{}'
+uuid: 55555555-5555-4555-8555-555555550008
+version: 1.0.0
+dataset_uuid: 44444444-4444-4444-8444-444444440008

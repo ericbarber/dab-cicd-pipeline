@@ -1,0 +1,15 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: engineering_senior
+title: Bigeye V2 | Engineering Senior | Monitor Quality and Technical Debt
+status: blueprint_only
+required_views:
+  - analytics.bigeye_v2_es_monitor_change_churn_30d
+  - analytics.bigeye_v2_es_standardized_monitor_pct
+  - analytics.bigeye_v2_es_stale_monitor_pct
+  - analytics.bigeye_v2_es_failure_by_metric_category_30d
+sections:
+  - engineering_summary
+  - failure_pattern_analysis
+  - churn_and_debt
+  - standardization_program

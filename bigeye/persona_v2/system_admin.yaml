@@ -1,0 +1,49 @@
+version: 1
+document_id: bigeye_persona_v2_system_admin
+persona_id: system_admin
+display_name: System Admin
+status: draft_for_redesign
+package_goal: Daily operational control for pipeline health, freshness, and admin exception handling.
+legacy_assets:
+  dashboard: superset/bigeye_bootstrap/dashboards/07_Bigeye_Pack_Persona_System_Admin.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin.yaml
+appendix_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin_Appendix.yaml
+scorecard_view: analytics.bigeye_v2_system_admin_scorecard
+narrative_view: analytics.bigeye_v2_system_admin_narrative
+review_cadence: daily_operations_review
+primary_decisions:
+  - whether ingestion and pipeline posture is reliable enough for the business day
+  - where failure clusters require immediate admin intervention
+  - which exceptions should enter the operational queue first
+key_questions:
+  - Which pipelines are unstable right now?
+  - Are freshness breaches isolated or systemic?
+  - Where is runtime pressure building?
+dashboard_story:
+  - section_id: operational_gate
+    purpose: Decide whether the platform is green, degraded, or incident mode.
+    chart_families: [status_banner, kpi_scorecard]
+    metrics: [sa_pipeline_success_rate_30d, sa_pipeline_failure_burst_count_7d]
+  - section_id: failure_and_burst_trend
+    purpose: Show concentrated instability and its timing.
+    chart_families: [burst_trend, ranked_pipeline_bar]
+    metrics: [sa_pipeline_failure_burst_count_7d, sa_pipeline_success_rate_30d]
+  - section_id: freshness_and_exception_queue
+    purpose: One admin queue across freshness, failures, and hotspot objects.
+    chart_families: [exception_queue_table]
+    metrics: [sa_operational_exception_queue]
+  - section_id: runtime_pressure
+    purpose: Show workload concentration and throughput anomalies.
+    chart_families: [throughput_trend, hotspot_table]
+    metrics: [sa_operational_exception_queue]
+action_framework:
+  green: Monitor routine exceptions only.
+  amber: Trigger focused admin remediation on failing pipelines and stale assets.
+  red: Escalate incident response and restrict trust in downstream reporting.
+excluded_legacy_metrics:
+  - eng_open_issues
+  - eng_issue_age_hours
+metric_contracts:
+  - sa_pipeline_success_rate_30d
+  - sa_pipeline_failure_burst_count_7d
+  - sa_operational_exception_queue

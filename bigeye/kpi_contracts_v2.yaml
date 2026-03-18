@@ -1,0 +1,227 @@
+version: 1
+program_id: bigeye_kpi_contracts_v2
+owner: data-platform
+status: draft_for_redesign
+last_updated_utc: 2026-03-18T00:00:00Z
+purpose: KPI contracts for the Bigeye v2 professional analysis package.
+contract_rules:
+  - every KPI must map to at least one persona decision
+  - every KPI must define an action threshold or exception posture
+  - metrics with no clear operator or management action are excluded
+  - derived scores must be decomposable into auditable underlying metrics
+metric_domains:
+  executive: Leadership, trust, governance, and portfolio coverage outcomes.
+  delivery: Backlog, SLA, and issue-resolution performance.
+  operations: Pipeline health, freshness, and runtime exceptions.
+  engineering: Monitor quality, churn, reliability, and technical debt.
+  configuration: Template use, linkage quality, and threshold design quality.
+metrics:
+  - metric_id: it_trusted_coverage_score
+    personas: [it_director]
+    domain: executive
+    target_view: analytics.bigeye_v2_it_trusted_coverage_score
+    grain: monitoring_estate_month
+    formula_summary: Weighted score combining billable dataset coverage, successful billable runs, freshness pass posture, and governance completeness.
+    thresholds:
+      green: '>= 85'
+      amber: '70-84.99'
+      red: '< 70'
+    action_expectation: Escalate coverage gaps or governance weakness in the weakest monitored asset segments.
+  - metric_id: it_enterprise_risk_index
+    personas: [it_director]
+    domain: executive
+    target_view: analytics.bigeye_v2_it_enterprise_risk_index
+    grain: monitoring_estate_30d
+    formula_summary: Composite risk score from failure rate, issue backlog pressure, mute posture, and stale monitor share.
+    thresholds:
+      green: '< 35'
+      amber: '35-59.99'
+      red: '>= 60'
+    action_expectation: Prioritize executive review on the top risk drivers and business-critical assets.
+  - metric_id: it_governance_drift_rate_30d
+    personas: [it_director]
+    domain: executive
+    target_view: analytics.bigeye_v2_it_governance_drift_rate_30d
+    grain: monitoring_estate_30d
+    formula_summary: Rate of governance posture decay from ownership loss, muted metrics, and unmanaged monitor changes.
+    thresholds:
+      green: '< 5%'
+      amber: '5-10%'
+      red: '> 10%'
+    action_expectation: Trigger governance remediation plan where drift accelerates.
+  - metric_id: pm_backlog_flow_30d
+    personas: [project_manager]
+    domain: delivery
+    target_view: analytics.bigeye_v2_pm_backlog_flow_30d
+    grain: day
+    formula_summary: Created, closed, and net-new issue flow over the last 30 days.
+    thresholds:
+      green: net_new_backlog_leq_zero
+      amber: net_new_backlog_between_1_and_5
+      red: net_new_backlog_gt_5
+    action_expectation: Rebalance staffing when created issues consistently exceed closures.
+  - metric_id: pm_issue_ack_breach_pct_7d
+    personas: [project_manager]
+    domain: delivery
+    target_view: analytics.bigeye_v2_pm_issue_ack_breach_pct_7d
+    grain: team_7d
+    formula_summary: Percentage of new issues not acknowledged within target SLA.
+    thresholds:
+      green: '< 5%'
+      amber: '5-10%'
+      red: '> 10%'
+    action_expectation: Escalate response process breakdown or queue ownership gaps.
+  - metric_id: pm_issue_close_breach_pct_30d
+    personas: [project_manager]
+    domain: delivery
+    target_view: analytics.bigeye_v2_pm_issue_close_breach_pct_30d
+    grain: team_30d
+    formula_summary: Percentage of issues unresolved beyond target close SLA.
+    thresholds:
+      green: '< 8%'
+      amber: '8-15%'
+      red: '> 15%'
+    action_expectation: Replan remediation capacity when closure SLAs degrade.
+  - metric_id: pm_incident_impact_backlog
+    personas: [project_manager]
+    domain: delivery
+    target_view: analytics.bigeye_v2_pm_incident_impact_backlog
+    grain: issue
+    formula_summary: Weighted backlog using impacted assets, severity, and days open.
+    thresholds:
+      green: no_high_impact_items_over_sla
+      amber: high_impact_items_under_3
+      red: high_impact_items_3_or_more
+    action_expectation: Move highest-impact work into current sprint or incident queue.
+  - metric_id: sa_pipeline_success_rate_30d
+    personas: [system_admin]
+    domain: operations
+    target_view: analytics.bigeye_v2_sa_pipeline_success_rate_30d
+    grain: pipeline_30d
+    formula_summary: Successful pipeline runs divided by total runs over 30 days.
+    thresholds:
+      green: '>= 99%'
+      amber: '97-98.99%'
+      red: '< 97%'
+    action_expectation: Investigate unstable pipelines and retry loops.
+  - metric_id: sa_pipeline_failure_burst_count_7d
+    personas: [system_admin]
+    domain: operations
+    target_view: analytics.bigeye_v2_sa_pipeline_failure_burst_count_7d
+    grain: pipeline_7d
+    formula_summary: Count of clustered pipeline failure bursts exceeding defined burst threshold.
+    thresholds:
+      green: '0'
+      amber: '1'
+      red: '>= 2'
+    action_expectation: Open operational incident for clustered instability.
+  - metric_id: sa_operational_exception_queue
+    personas: [system_admin]
+    domain: operations
+    target_view: analytics.bigeye_v2_sa_operational_exception_queue
+    grain: exception
+    formula_summary: Unified queue of freshness breaches, unstable pipelines, and monitoring hot spots.
+    thresholds:
+      green: queue_under_10
+      amber: queue_10_to_24
+      red: queue_25_or_more
+    action_expectation: Work top-ranked exceptions by severity and aging.
+  - metric_id: es_monitor_change_churn_30d
+    personas: [engineering_senior]
+    domain: engineering
+    target_view: analytics.bigeye_v2_es_monitor_change_churn_30d
+    grain: metric_category_30d
+    formula_summary: Rate of monitor definition changes normalized by active monitor count.
+    thresholds:
+      green: '< 10%'
+      amber: '10-20%'
+      red: '> 20%'
+    action_expectation: Reduce unstable monitors and standardize design patterns.
+  - metric_id: es_standardized_monitor_pct
+    personas: [engineering_senior]
+    domain: engineering
+    target_view: analytics.bigeye_v2_es_standardized_monitor_pct
+    grain: monitor_standard_month
+    formula_summary: Share of monitors using approved templates and standard configuration patterns.
+    thresholds:
+      green: '>= 80%'
+      amber: '60-79.99%'
+      red: '< 60%'
+    action_expectation: Prioritize conversion of snowflake monitors into standard templates.
+  - metric_id: es_stale_monitor_pct
+    personas: [engineering_senior]
+    domain: engineering
+    target_view: analytics.bigeye_v2_es_stale_monitor_pct
+    grain: staleness_bucket_30d
+    formula_summary: Percentage of monitors without expected recent activity or result freshness.
+    thresholds:
+      green: '< 5%'
+      amber: '5-12%'
+      red: '> 12%'
+    action_expectation: Decommission or retune stale monitors.
+  - metric_id: es_failure_by_metric_category_30d
+    personas: [engineering_senior]
+    domain: engineering
+    target_view: analytics.bigeye_v2_es_failure_by_metric_category_30d
+    grain: metric_category_30d
+    formula_summary: Failure mix by monitor category to isolate design-pattern hotspots.
+    thresholds:
+      green: no_category_over_8_pct_failure
+      amber: category_8_to_15_pct_failure
+      red: category_over_15_pct_failure
+    action_expectation: Run engineering improvement plan against worst categories.
+  - metric_id: se_linked_column_coverage_pct
+    personas: [system_engineer]
+    domain: configuration
+    target_view: analytics.bigeye_v2_se_linked_column_coverage_pct
+    grain: linkage_estate_month
+    formula_summary: Share of monitors explicitly linked to modeled fields or columns.
+    thresholds:
+      green: '>= 85%'
+      amber: '70-84.99%'
+      red: '< 70%'
+    action_expectation: Improve metadata linkage and monitor traceability.
+  - metric_id: se_monitor_repeat_failure_count_30d
+    personas: [system_engineer]
+    domain: configuration
+    target_view: analytics.bigeye_v2_se_monitor_repeat_failure_count_30d
+    grain: metric_30d
+    formula_summary: Count of monitors failing repeatedly across distinct runs or days.
+    thresholds:
+      green: low_repeat_failure_pool
+      amber: medium_repeat_failure_pool
+      red: high_repeat_failure_pool
+    action_expectation: Retune or redesign recurrently failing monitor configurations.
+  - metric_id: se_template_usage_by_metric_type
+    personas: [system_engineer]
+    domain: configuration
+    target_view: analytics.bigeye_v2_se_template_usage_by_metric_type
+    grain: metric_type_month
+    formula_summary: Template adoption segmented by monitor type.
+    thresholds:
+      green: most_types_over_75_pct
+      amber: mixed_adoption
+      red: widespread_low_template_use
+    action_expectation: Standardize monitor setup for underperforming types.
+  - metric_id: se_threshold_configuration_mix
+    personas: [system_engineer]
+    domain: configuration
+    target_view: analytics.bigeye_v2_se_threshold_configuration_mix
+    grain: threshold_pattern_month
+    formula_summary: Distribution of threshold styles across the monitor estate.
+    thresholds:
+      green: approved_patterns_dominate
+      amber: moderate_unapproved_mix
+      red: unapproved_patterns_material
+    action_expectation: Retire risky threshold patterns and enforce standards.
+  - metric_id: se_profiled_unmonitored_field_count
+    personas: [system_engineer]
+    domain: configuration
+    target_view: analytics.bigeye_v2_se_profiled_unmonitored_field_count
+    grain: object_month
+    formula_summary: Count of profiled fields without aligned monitoring coverage.
+    thresholds:
+      green: low_gap_count
+      amber: moderate_gap_count
+      red: material_gap_count
+    action_expectation: Convert high-value profile gaps into monitoring backlog items.

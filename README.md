@@ -177,75 +177,45 @@ This prints:
 - failed vs successful run counts (last 30 days)
 - duplicate business-key check on `analytics.fact_entity_events`
 
-## Superset BI MVP
+## Superset Runtime
 
-Run this once to start Superset plus automatic BI seed data:
+The previous proof-of-concept bootstrap that seeded synthetic `analytics.gold_daily_kpis`
+and auto-published `Executive Pipeline Pulse` has been removed.
 
-```bash
-docker compose up -d postgres bi-seed superset
-```
-
-Or with `just`:
+Superset now starts clean. Publish only the Bigeye assets you actually want:
 
 ```bash
-just bi-up
+just superset-up
+just bigeye-superset-publish
+just bigeye-v2-superset-publish
+just bigeye-value-stability-superset-publish
 ```
 
 Access Superset at `http://localhost:8090` with:
 - username: `admin`
 - password: `admin`
 
-Default dashboard URL after bootstrap: `http://localhost:8090/superset/dashboard/1/`
-
-What is now auto-provisioned on startup:
-- database connection: `PostgreSQL`
-- dataset: `analytics.gold_daily_kpis`
-- charts:
-  - `Executive: Revenue Trend`
-  - `Executive: Orders vs Customers`
-  - `Executive: Conversion Rate`
-  - `Executive: Refunds by Channel`
-  - `Executive: Pipeline Failures by Region`
-  - `Executive: SLA Breach Minutes`
-  - `Executive: New vs Returning Customers`
-  - `Executive: Orders by Region`
-- dashboard: `Executive Pipeline Pulse`
-- native filters: `Region`, `Channel`, `Date Range` (default `Last 90 days`)
-
-To verify the seed data landed:
+If you previously ran the proof-of-concept dashboard stack, clear old container state before reviewing
+real Bigeye assets:
 
 ```bash
-docker compose logs --tail=50 bi-seed
+just superset-down
+just superset-up
 ```
 
-To verify Superset imported dashboard assets and native filters:
+`just superset-down` preserves volumes.
+If you need a destructive reset of local Superset and Postgres state, use:
 
 ```bash
-TOKEN=$(curl -fsS -X POST http://127.0.0.1:8090/api/v1/security/login \
-  -H 'Content-Type: application/json' \
-  -d '{"username":"admin","password":"admin","provider":"db","refresh":true}' | jq -r .access_token)
-curl -fsS http://127.0.0.1:8090/api/v1/dashboard/ -H "Authorization: Bearer $TOKEN" \
-  | jq -r '.result[0].dashboard_title, (.result[0].json_metadata | fromjson | .native_filter_configuration | length)'
+just superset-reset
+just superset-up
 ```
 
-Or with `just`:
+If you want to surgically remove the legacy demo artifacts from an existing runtime without wiping
+your Bigeye data, run:
 
 ```bash
-just bi-verify
-```
-
-If you changed containers previously, reset and re-bootstrap with:
-
-```bash
-docker compose down -v
-docker compose up -d postgres bi-seed superset
-```
-
-Or with `just`:
-
-```bash
-just bi-reset
-just bi-verify
+just legacy-demo-clean
 ```
 
 ## Development Workflow
@@ -275,7 +245,7 @@ just connector-demo
 ```
 
 What `connector-demo` does:
-1. starts `postgres`, `bi-seed`, `keycloak`, `mock-api`, and `airflow`
+1. starts `postgres`, `analytics-init`, `keycloak`, `mock-api`, and `airflow`
 2. obtains OAuth2 `client_credentials` token from Keycloak
 3. calls protected `mock-api` endpoint with bearer token
 4. upserts API payload into `analytics.connector_events`
@@ -477,30 +447,135 @@ Bigeye report generation source of truth:
 - generation rules: `bigeye/soul/report_generation_rules.yaml`
 - metric contracts and lineage: `bigeye/report_metric_catalog.yaml`
 
+## Bigeye Report Redesign v2
+
+The repo now contains a separate redesign workspace so the current dashboards can remain available while the report package is rebuilt professionally.
+
+V2 redesign assets:
+- persona contracts: `bigeye/persona_v2/`
+- KPI contracts: `bigeye/kpi_contracts_v2.yaml`
+- Superset scaffold: `superset/bigeye_bootstrap_v2/`
+- Superset import package: `superset/bigeye_bootstrap_v2_import/`
+- validator: `tools/bigeye_v2_validate.py`
+
+Review the redesign scaffold:
+
+```bash
+just bigeye-v2-review
+just bigeye-v2-validate
+just bigeye-v2-sql-check
+```
+
+Design intent for v2:
+- build dashboards as decision products, not collections of available charts
+- move away from over-reused shared charts
+- add persona-specific KPI contracts before layout work
+- keep legacy dashboards intact until v2 semantic views and assets are approved
+
+Current v2 status:
+- contracts and dashboard blueprints are defined
+- all five persona semantic SQL view families are now defined in `src/jobs/bigeye_share_ingest.py`
+- scorecard and narrative views exist for all five personas
+- the v2 Superset import package is publishable from `superset/bigeye_bootstrap_v2_import/`
+- appendix dashboards are currently packaged for `it_director`, `project_manager`, and `engineering_senior`
+
+Phase 1 v2 report preview:
+
+```bash
+# rebuild reporting views from local Bigeye tables
+just bigeye-dashboard-refresh-local
+
+# inspect the new v2 semantic outputs
+just bigeye-v2-report-pack
+```
+
+Publish the v2 dashboards to Superset side-by-side with legacy:
+
+```bash
+just bigeye-v2-superset-publish
+```
+
+Phase 1 v2 personas implemented in SQL:
+- `it_director`
+- `project_manager`
+- `engineering_senior`
+
+Phase 2 v2 personas implemented in SQL:
+- `system_admin`
+- `system_engineer`
+
+Current importable v2 Superset scope:
+- `it_director`
+- `project_manager`
+- `engineering_senior`
+- `system_admin`
+- `system_engineer`
+- appendix dashboards for:
+  - `it_director`
+  - `project_manager`
+  - `engineering_senior`
+- published from `superset/bigeye_bootstrap_v2_import/`
+
+Planned execution order:
+1. approve persona v2 contracts
+2. run design review with stakeholders on the published v2 dashboards
+3. add native filters, drill-through behavior, and appendix depth for `system_admin` and `system_engineer`
+4. add automated verification for published v2 assets
+5. retire legacy persona dashboards only after approval
+
 Engineering report focus:
 - metric run reliability trend (14 days)
 - top datasets by failure rate (30 days)
 - open issue pressure by status
 - delta check failure hotspots
-- workspace reliability (pass/fail rates, p95 scan volume)
+- monitoring estate reliability (pass/fail rates, p95 scan volume)
 - metric staleness backlog
 - open issue aging profile
 
 Management report focus:
-- monitoring coverage by workspace (latest month)
+- monitoring coverage across the monitored estate (latest month)
 - coverage progress trend (12 months)
 - billable dataset ranking (latest month)
-- workspace monitoring health score
-- monitoring footprint by workspace/source/schema
+- monitoring health score
+- monitoring footprint by source/schema
 
 Governance report focus:
-- metric ownership and mute posture by owner/workspace
+- metric ownership and mute posture by owner
 - collection-to-metric coverage
 
 Data Ops report focus:
 - data freshness by Bigeye object
 - 30-day monitoring volume and workload
 - Bigeye pipeline audit trend
+
+Value and stability package:
+- `analytics.bigeye_value_*` tracks realized monitoring value, current constraints, and billable asset attention
+- `analytics.bigeye_stability_*` tracks daily control, pipeline recovery, and monitor debt over time
+- these assets publish separately from the persona dashboards so they can evolve on their own cadence
+
+Rebuild and review locally:
+
+```bash
+just bigeye-value-stability-refresh-local
+```
+
+Run the checks individually:
+
+```bash
+just bigeye-value-stability-sql-check
+just bigeye-value-stability-report
+just bigeye-value-stability-superset-publish
+```
+
+Published Superset package:
+- `Bigeye Value | ROI Realization and Asset Protection`
+- `Bigeye Stability | Process Control and Recovery`
+
+Current modeling assumptions:
+- `estimated_manual_review_hours_saved = cnt_metric_runs * 0.03`
+- `estimated_response_hours_saved = issues_acked_within_sla * 0.50 + issues_closed_within_sla * 1.50`
+- `estimated_value_usd = total_saved_hours * 95`
+- these are explicit proxy assumptions for internal ROI trending, not finance-grade accounting
 
 Security notes:
 - `bigeye/.env` is gitignored; keep credentials only there.
@@ -567,7 +642,7 @@ just persona-demo
 Create a revision with one mutation:
 
 ```bash
-just persona-revise it_director data-platform "Refine executive request wording" 'analytic_requests[0].request="Show trusted coverage on billable datasets by workspace."'
+just persona-revise it_director data-platform "Refine executive request wording" 'analytic_requests[0].request="Show trusted coverage on billable datasets and top risk drivers."'
 ```
 
 Approval workflow:

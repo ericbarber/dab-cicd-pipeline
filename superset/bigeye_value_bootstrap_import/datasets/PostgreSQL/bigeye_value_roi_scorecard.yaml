@@ -1,0 +1,76 @@
+table_name: bigeye_value_roi_scorecard
+main_dttm_col: value_month
+description: Executive ROI scorecard for monitoring coverage, value realization, and billable asset pressure.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 44444444-4444-4444-8444-444444440001
+metrics:
+- metric_name: value_realization_index_avg
+  metric_type: avg
+  expression: AVG(value_realization_index)
+columns:
+- column_name: value_month
+  is_dttm: true
+  is_active: true
+  type: DATE
+  groupby: true
+  filterable: true
+- column_name: value_realization_index
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: estimated_value_usd
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: estimated_total_hours_saved
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: billable_dataset_coverage_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: billable_run_coverage_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: ack_within_sla_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: close_within_sla_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: run_success_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: high_attention_assets
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: amber_attention_assets
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: primary_constraint
+  is_active: true
+  type: STRING
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

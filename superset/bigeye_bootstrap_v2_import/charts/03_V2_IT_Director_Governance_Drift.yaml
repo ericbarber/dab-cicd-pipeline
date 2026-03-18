@@ -1,0 +1,32 @@
+slice_name: 'V2 IT Director | Governance Drift'
+description: Governance drift summary across ownership gaps, mute posture, and revision churn.
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - drift_status
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(governance_drift_rate_pct)
+    label: governance_drift_rate_pct
+  - expressionType: SQL
+    sqlExpression: AVG(unassigned_metric_pct)
+    label: unassigned_metric_pct
+  - expressionType: SQL
+    sqlExpression: AVG(muted_metric_pct)
+    label: muted_metric_pct
+  - expressionType: SQL
+    sqlExpression: AVG(revision_event_rate_pct)
+    label: revision_event_rate_pct
+  row_limit: 20
+  order_desc: true
+  server_page_length: 10
+  include_search: false
+  show_cell_bars: true
+  color_pn: true
+query_context: '{}'
+uuid: 22222222-2222-4222-8222-222222220003
+version: 1.0.0
+dataset_uuid: 11111111-1111-4111-8111-111111111113

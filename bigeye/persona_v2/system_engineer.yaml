@@ -1,0 +1,52 @@
+version: 1
+document_id: bigeye_persona_v2_system_engineer
+persona_id: system_engineer
+display_name: System Engineer
+status: draft_for_redesign
+package_goal: Configuration-quality analysis for monitor linkage, thresholding, and implementation consistency.
+legacy_assets:
+  dashboard: superset/bigeye_bootstrap/dashboards/09_Bigeye_Pack_Persona_System_Engineer.yaml
+primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Engineer.yaml
+appendix_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Engineer_Appendix.yaml
+scorecard_view: analytics.bigeye_v2_system_engineer_scorecard
+narrative_view: analytics.bigeye_v2_system_engineer_narrative
+review_cadence: weekly_configuration_review
+primary_decisions:
+  - where monitor configuration quality is weakest
+  - how much of the estate follows standard patterns
+  - which unmonitored fields represent the best next opportunities
+key_questions:
+  - How complete is field-to-monitor linkage?
+  - Which monitors fail repeatedly because of configuration quality?
+  - Where does threshold or template sprawl create maintenance risk?
+dashboard_story:
+  - section_id: configuration_summary
+    purpose: Linkage, repeat failure, and template usage posture.
+    chart_families: [kpi_scorecard, threshold_status_table]
+    metrics: [se_linked_column_coverage_pct, se_monitor_repeat_failure_count_30d, se_template_usage_by_metric_type]
+  - section_id: design_pattern_breakdown
+    purpose: Show threshold and template variation by type.
+    chart_families: [configuration_mix_bar, facet_table]
+    metrics: [se_template_usage_by_metric_type, se_threshold_configuration_mix]
+  - section_id: repeat_failure_queue
+    purpose: Identify monitor implementations needing retuning.
+    chart_families: [ranked_hotspot_table]
+    metrics: [se_monitor_repeat_failure_count_30d]
+  - section_id: opportunity_backlog
+    purpose: Highlight profiled but unmonitored fields with highest value.
+    chart_families: [opportunity_rank_table]
+    metrics: [se_profiled_unmonitored_field_count]
+action_framework:
+  green: Continue standards adoption and backlog grooming.
+  amber: Focus design cleanup on high-repeat-failure metrics.
+  red: Treat configuration quality as an engineering debt program.
+excluded_legacy_metrics:
+  - eng_daily_runs
+  - eng_metric_runs_per_minute_24h
+  - dops_hours_since_load
+metric_contracts:
+  - se_linked_column_coverage_pct
+  - se_monitor_repeat_failure_count_30d
+  - se_template_usage_by_metric_type
+  - se_threshold_configuration_mix
+  - se_profiled_unmonitored_field_count

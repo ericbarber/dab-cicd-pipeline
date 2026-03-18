@@ -1,0 +1,40 @@
+table_name: bigeye_v2_system_admin_scorecard
+main_dttm_col: null
+description: System Admin scorecard for pipeline success, burst instability, and exception queue pressure.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111141
+metrics:
+- metric_name: avg_pipeline_success_rate_pct_avg
+  metric_type: avg
+  expression: AVG(avg_pipeline_success_rate_pct)
+columns:
+- column_name: avg_pipeline_success_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: total_non_successful_runs_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: failure_burst_count_7d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: exception_queue_size
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: top_exception_severity
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

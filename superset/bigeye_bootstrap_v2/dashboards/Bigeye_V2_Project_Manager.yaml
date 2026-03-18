@@ -1,0 +1,15 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: project_manager
+title: Bigeye V2 | Project Manager | Delivery Risk and Backlog Control
+status: blueprint_only
+required_views:
+  - analytics.bigeye_v2_pm_backlog_flow_30d
+  - analytics.bigeye_v2_pm_issue_ack_breach_pct_7d
+  - analytics.bigeye_v2_pm_issue_close_breach_pct_30d
+  - analytics.bigeye_v2_pm_incident_impact_backlog
+sections:
+  - delivery_summary
+  - backlog_flow
+  - breach_and_impact_matrix
+  - action_queue

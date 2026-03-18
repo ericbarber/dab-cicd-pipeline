@@ -1,0 +1,34 @@
+version: 1
+status: blueprint_only
+purpose: Approved chart families for the v2 professional analysis package.
+chart_families:
+  - family_id: kpi_scorecard
+    use_for: top-line status with threshold context and comparison to target
+    avoid_when: a ranked or time trend analysis is required
+  - family_id: threshold_status_table
+    use_for: concise executive or operational status rollups with color posture
+    avoid_when: detailed drill-through is needed
+  - family_id: target_band_trend
+    use_for: trend against green-amber-red ranges or target envelopes
+    avoid_when: there is no threshold context
+  - family_id: ranked_risk_bar
+    use_for: compare workspace or domain risk concentration
+    avoid_when: ranking dimension count is too high for readability
+  - family_id: heatmap
+    use_for: show risk or breach posture across workspace and domain intersections
+    avoid_when: exact numeric reading matters more than pattern
+  - family_id: backlog_flow_trend
+    use_for: created versus closed issue flow
+    avoid_when: queue composition is static
+  - family_id: sla_breach_table
+    use_for: time-bound operational accountability with explicit breach flags
+    avoid_when: strategic summary is the goal
+  - family_id: exception_queue_table
+    use_for: action-oriented list of items to remediate next
+    avoid_when: summary only view is sufficient
+  - family_id: category_mix_trend
+    use_for: compare failure or change composition over time
+    avoid_when: only one category is relevant
+  - family_id: opportunity_rank_table
+    use_for: prioritize backlog candidates by value and gap severity
+    avoid_when: opportunity scoring has not been defined

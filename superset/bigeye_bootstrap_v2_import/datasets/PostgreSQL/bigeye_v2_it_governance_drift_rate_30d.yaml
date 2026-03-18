@@ -1,0 +1,46 @@
+table_name: bigeye_v2_it_governance_drift_rate_30d
+main_dttm_col: null
+description: Governance drift KPI showing ownership gaps, mute posture, and revision churn across the monitoring estate.
+schema: analytics
+filter_select_enabled: true
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 11111111-1111-4111-8111-111111111113
+metrics:
+- metric_name: governance_drift_rate_pct_avg
+  verbose_name: AVG(governance_drift_rate_pct)
+  metric_type: avg
+  expression: AVG(governance_drift_rate_pct)
+columns:
+- column_name: unassigned_metric_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: muted_metric_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: revision_event_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: revision_events_30d
+  is_active: true
+  type: INTEGER
+  groupby: true
+  filterable: true
+- column_name: governance_drift_rate_pct
+  is_active: true
+  type: NUMERIC
+  groupby: true
+  filterable: true
+- column_name: drift_status
+  is_active: true
+  type: TEXT
+  groupby: true
+  filterable: true
+version: 1.0.0
+database_uuid: c0335208-d5f8-45ff-a984-92d591794b51

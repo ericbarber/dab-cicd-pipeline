@@ -1,0 +1,61 @@
+version: 1
+status: blueprint_only
+purpose: Semantic view targets required before v2 dashboards can be built.
+views:
+  - view_name: analytics.bigeye_v2_it_trusted_coverage_score
+    personas: [it_director]
+    primary_grain: workspace_month
+  - view_name: analytics.bigeye_v2_it_enterprise_risk_index
+    personas: [it_director]
+    primary_grain: monitoring_estate_30d
+  - view_name: analytics.bigeye_v2_it_governance_drift_rate_30d
+    personas: [it_director]
+    primary_grain: workspace_30d
+  - view_name: analytics.bigeye_v2_pm_backlog_flow_30d
+    personas: [project_manager]
+    primary_grain: day
+  - view_name: analytics.bigeye_v2_pm_issue_ack_breach_pct_7d
+    personas: [project_manager]
+    primary_grain: team_7d
+  - view_name: analytics.bigeye_v2_pm_issue_close_breach_pct_30d
+    personas: [project_manager]
+    primary_grain: team_30d
+  - view_name: analytics.bigeye_v2_pm_incident_impact_backlog
+    personas: [project_manager]
+    primary_grain: issue
+  - view_name: analytics.bigeye_v2_sa_pipeline_success_rate_30d
+    personas: [system_admin]
+    primary_grain: pipeline_30d
+  - view_name: analytics.bigeye_v2_sa_pipeline_failure_burst_count_7d
+    personas: [system_admin]
+    primary_grain: pipeline_7d
+  - view_name: analytics.bigeye_v2_sa_operational_exception_queue
+    personas: [system_admin]
+    primary_grain: exception
+  - view_name: analytics.bigeye_v2_es_monitor_change_churn_30d
+    personas: [engineering_senior]
+    primary_grain: workspace_30d
+  - view_name: analytics.bigeye_v2_es_standardized_monitor_pct
+    personas: [engineering_senior]
+    primary_grain: workspace_month
+  - view_name: analytics.bigeye_v2_es_stale_monitor_pct
+    personas: [engineering_senior]
+    primary_grain: workspace_30d
+  - view_name: analytics.bigeye_v2_es_failure_by_metric_category_30d
+    personas: [engineering_senior]
+    primary_grain: metric_category_30d
+  - view_name: analytics.bigeye_v2_se_linked_column_coverage_pct
+    personas: [system_engineer]
+    primary_grain: workspace_month
+  - view_name: analytics.bigeye_v2_se_monitor_repeat_failure_count_30d
+    personas: [system_engineer]
+    primary_grain: metric_30d
+  - view_name: analytics.bigeye_v2_se_template_usage_by_metric_type
+    personas: [system_engineer]
+    primary_grain: metric_type_month
+  - view_name: analytics.bigeye_v2_se_threshold_configuration_mix
+    personas: [system_engineer]
+    primary_grain: threshold_pattern_month
+  - view_name: analytics.bigeye_v2_se_profiled_unmonitored_field_count
+    personas: [system_engineer]
+    primary_grain: object_month

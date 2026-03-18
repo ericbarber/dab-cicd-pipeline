@@ -1,0 +1,32 @@
+slice_name: 'V2 Project Manager | Impact Backlog'
+description: High-impact unresolved backlog ranked by weighted score.
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  query_mode: aggregate
+  groupby:
+  - issue_id
+  - issue_status
+  - dataset
+  - impact_status
+  metrics:
+  - expressionType: SQL
+    sqlExpression: MAX(weighted_backlog_score)
+    label: weighted_backlog_score
+  - expressionType: SQL
+    sqlExpression: MAX(age_hours)
+    label: age_hours
+  - expressionType: SQL
+    sqlExpression: MAX(impacted_objects)
+    label: impacted_objects
+  row_limit: 100
+  order_desc: true
+  server_page_length: 20
+  include_search: true
+  show_cell_bars: true
+  color_pn: true
+query_context: '{}'
+uuid: 22222222-2222-4222-8222-222222220008
+version: 1.0.0
+dataset_uuid: 11111111-1111-4111-8111-111111111124

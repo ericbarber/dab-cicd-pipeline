@@ -1,0 +1,6 @@
+version: 0.1.0
+asset_class: dashboard_blueprint
+persona_id: system_engineer
+title: Bigeye V2 | System Engineer Appendix | Configuration and Field Detail
+status: blueprint_only
+purpose: Detailed threshold, template, and field-level opportunity analysis.

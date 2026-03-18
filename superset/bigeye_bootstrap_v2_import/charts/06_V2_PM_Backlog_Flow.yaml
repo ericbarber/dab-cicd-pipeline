@@ -1,0 +1,33 @@
+slice_name: 'V2 Project Manager | Backlog Flow'
+description: Issues created, closed, and net backlog delta over time.
+viz_type: echarts_timeseries_line
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+  x_axis: issue_day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: SUM(issues_created)
+    label: issues_created
+  - expressionType: SQL
+    sqlExpression: SUM(issues_closed)
+    label: issues_closed
+  - expressionType: SQL
+    sqlExpression: SUM(net_backlog_delta)
+    label: net_backlog_delta
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: issue_day
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  row_limit: 10000
+  show_legend: true
+  rich_tooltip: true
+  color_scheme: supersetColors
+query_context: '{}'
+uuid: 22222222-2222-4222-8222-222222220006
+version: 1.0.0
+dataset_uuid: 11111111-1111-4111-8111-111111111122
