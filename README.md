@@ -186,9 +186,7 @@ Superset now starts clean. Publish only the Bigeye assets you actually want:
 
 ```bash
 just superset-up
-just bigeye-superset-publish
-just bigeye-v2-superset-publish
-just bigeye-value-stability-superset-publish
+just bigeye-persona-superset-publish
 ```
 
 Access Superset at `http://localhost:8090` with:
@@ -216,6 +214,12 @@ your Bigeye data, run:
 
 ```bash
 just legacy-demo-clean
+```
+
+If you want the current runtime reduced to the five primary persona dashboards only, run:
+
+```bash
+just bigeye-persona-prune
 ```
 
 ## Development Workflow
@@ -364,19 +368,10 @@ just bigeye-ingest
 just bigeye-describe
 ```
 
-7. Run report packs:
+7. Run the persona report pack:
 
 ```bash
-just bigeye-report-engineering
-just bigeye-report-management
-just bigeye-report-governance
-just bigeye-report-dataops
-```
-
-Or run both:
-
-```bash
-just bigeye-report-pack
+just bigeye-persona-report-pack
 ```
 
 KPI quality gates:
@@ -409,37 +404,31 @@ just bigeye-soul-validate
 
 The Bigeye report and publish flows now run soul-contract validation automatically before SQL report generation and before Superset import, so request-to-report drift is caught before reporting assets are rebuilt or published.
 
-8. Publish Bigeye dashboards to Superset:
+8. Publish the condensed persona dashboard package to Superset:
 
 ```bash
-just bigeye-superset-publish
+just bigeye-persona-superset-publish
 ```
 
 Operator refresh workflows:
 
 ```bash
-# Full Snowflake ingest, reporting rebuild, validation, and publish
-just bigeye-dashboard-refresh
-
-# Local reporting rebuild from already ingested data, validation, and publish
-just bigeye-dashboard-refresh-local
+# Local reporting rebuild from already ingested data, validation, prune, and publish
+just bigeye-persona-refresh-local
 ```
 
 The refresh workflows include:
-- soul-contract validation
-- SQL report pack rebuild
+- persona SQL contract validation
+- persona report pack rebuild
+- Superset prune of retired dashboard families
 - Superset publish
 
 Published dashboard titles:
-- `Bigeye Pack 01 | Shared | Management Coverage and Health`
-- `Bigeye Pack 02 | Shared | Engineering Quality and Reliability`
-- `Bigeye Pack 03 | Shared | Governance and Control Coverage`
-- `Bigeye Pack 04 | Shared | DataOps Freshness and Pipeline Stability`
-- `Bigeye Pack 05 | Persona | IT Director`
-- `Bigeye Pack 06 | Persona | Project Manager`
-- `Bigeye Pack 07 | Persona | System Admin`
-- `Bigeye Pack 08 | Persona | Engineering Senior`
-- `Bigeye Pack 09 | Persona | System Engineer`
+- `Bigeye V2 | IT Director | Trusted Coverage and Enterprise Risk`
+- `Bigeye V2 | Project Manager | Delivery Risk and Backlog Control`
+- `Bigeye V2 | System Admin | Pipeline Health and Exception Control`
+- `Bigeye V2 | Engineering Senior | Monitor Quality and Technical Debt`
+- `Bigeye V2 | System Engineer | Configuration Quality and Opportunity Gaps`
 
 Bigeye report generation source of truth:
 - stakeholder request contracts: `bigeye/soul/index.yaml`
@@ -447,7 +436,7 @@ Bigeye report generation source of truth:
 - generation rules: `bigeye/soul/report_generation_rules.yaml`
 - metric contracts and lineage: `bigeye/report_metric_catalog.yaml`
 
-## Bigeye Report Redesign v2
+## Bigeye Persona Package
 
 The repo now contains a separate redesign workspace so the current dashboards can remain available while the report package is rebuilt professionally.
 
@@ -461,38 +450,37 @@ V2 redesign assets:
 Review the redesign scaffold:
 
 ```bash
-just bigeye-v2-review
-just bigeye-v2-validate
-just bigeye-v2-sql-check
+just bigeye-persona-review
+just bigeye-persona-validate
+just bigeye-persona-sql-check
 ```
 
 Design intent for v2:
 - build dashboards as decision products, not collections of available charts
 - move away from over-reused shared charts
 - add persona-specific KPI contracts before layout work
-- keep legacy dashboards intact until v2 semantic views and assets are approved
+- keep one primary dashboard per persona
 
-Current v2 status:
+Current persona status:
 - contracts and dashboard blueprints are defined
 - all five persona semantic SQL view families are now defined in `src/jobs/bigeye_share_ingest.py`
 - scorecard and narrative views exist for all five personas
-- the v2 Superset import package is publishable from `superset/bigeye_bootstrap_v2_import/`
-- appendix dashboards are currently packaged for `it_director`, `project_manager`, and `engineering_senior`
+- the condensed Superset import package publishes five primary dashboards only
 
 Phase 1 v2 report preview:
 
 ```bash
 # rebuild reporting views from local Bigeye tables
-just bigeye-dashboard-refresh-local
+just bigeye-persona-refresh-local
 
 # inspect the new v2 semantic outputs
-just bigeye-v2-report-pack
+just bigeye-persona-report-pack
 ```
 
-Publish the v2 dashboards to Superset side-by-side with legacy:
+Publish the persona dashboards to Superset:
 
 ```bash
-just bigeye-v2-superset-publish
+just bigeye-persona-superset-publish
 ```
 
 Phase 1 v2 personas implemented in SQL:
@@ -504,72 +492,20 @@ Phase 2 v2 personas implemented in SQL:
 - `system_admin`
 - `system_engineer`
 
-Current importable v2 Superset scope:
+Current importable Superset scope:
 - `it_director`
 - `project_manager`
 - `engineering_senior`
 - `system_admin`
 - `system_engineer`
-- appendix dashboards for:
-  - `it_director`
-  - `project_manager`
-  - `engineering_senior`
 - published from `superset/bigeye_bootstrap_v2_import/`
 
 Planned execution order:
 1. approve persona v2 contracts
 2. run design review with stakeholders on the published v2 dashboards
-3. add native filters, drill-through behavior, and appendix depth for `system_admin` and `system_engineer`
+3. add native filters and drill-through behavior where a primary dashboard still needs more depth
 4. add automated verification for published v2 assets
-5. retire legacy persona dashboards only after approval
-
-Engineering report focus:
-- metric run reliability trend (14 days)
-- top datasets by failure rate (30 days)
-- open issue pressure by status
-- delta check failure hotspots
-- monitoring estate reliability (pass/fail rates, p95 scan volume)
-- metric staleness backlog
-- open issue aging profile
-
-Management report focus:
-- monitoring coverage across the monitored estate (latest month)
-- coverage progress trend (12 months)
-- billable dataset ranking (latest month)
-- monitoring health score
-- monitoring footprint by source/schema
-
-Governance report focus:
-- metric ownership and mute posture by owner
-- collection-to-metric coverage
-
-Data Ops report focus:
-- data freshness by Bigeye object
-- 30-day monitoring volume and workload
-- Bigeye pipeline audit trend
-
-Value and stability package:
-- `analytics.bigeye_value_*` tracks realized monitoring value, current constraints, and billable asset attention
-- `analytics.bigeye_stability_*` tracks daily control, pipeline recovery, and monitor debt over time
-- these assets publish separately from the persona dashboards so they can evolve on their own cadence
-
-Rebuild and review locally:
-
-```bash
-just bigeye-value-stability-refresh-local
-```
-
-Run the checks individually:
-
-```bash
-just bigeye-value-stability-sql-check
-just bigeye-value-stability-report
-just bigeye-value-stability-superset-publish
-```
-
-Published Superset package:
-- `Bigeye Value | ROI Realization and Asset Protection`
-- `Bigeye Stability | Process Control and Recovery`
+5. keep non-persona analytics as semantic support until they are justified as persona decisions
 
 Current modeling assumptions:
 - `estimated_manual_review_hours_saved = cnt_metric_runs * 0.03`

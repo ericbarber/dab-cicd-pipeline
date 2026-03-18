@@ -59,7 +59,7 @@ def main() -> int:
         for metric_id in contract.get('metric_contracts', []):
             if metric_id not in metrics:
                 errors.append(f'{persona_id}: unknown metric contract {metric_id}')
-        for asset_key in ['primary_dashboard_asset', 'appendix_dashboard_asset']:
+        for asset_key in ['primary_dashboard_asset']:
             asset_path = ROOT / contract[asset_key]
             if not asset_path.exists():
                 errors.append(f'{persona_id}: missing asset {asset_path.relative_to(ROOT)}')

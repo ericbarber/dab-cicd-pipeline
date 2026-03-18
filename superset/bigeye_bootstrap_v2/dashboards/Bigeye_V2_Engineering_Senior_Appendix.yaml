@@ -1,6 +1,0 @@
-version: 0.1.0
-asset_class: dashboard_blueprint
-persona_id: engineering_senior
-title: Bigeye V2 | Engineering Senior Appendix | Hotspots and Category Detail
-status: blueprint_only
-purpose: Detailed workspace, category, and monitor drill-through assets.

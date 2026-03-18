@@ -100,9 +100,7 @@ jobs:
       - name: Render placeholder analytics views
         run: |
           python tools/render_superset_smoke_views.py \
-            superset/bigeye_bootstrap/datasets/PostgreSQL \
             superset/bigeye_bootstrap_v2_import/datasets/PostgreSQL \
-            superset/bigeye_value_bootstrap_import/datasets/PostgreSQL \
             > tools/superset_smoke_views.sql
 
       - name: Start Superset runtime
@@ -123,13 +121,11 @@ jobs:
           echo "superset failed to become healthy" >&2
           exit 1
 
-      - name: Import Bigeye dashboard bundles
+      - name: Import persona dashboard bundle
         run: |
-          docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye
           docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_v2
-          docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_value
 
-      - name: Verify imported dashboard families
+      - name: Verify imported persona dashboards
         run: |
           TOKEN=$(curl -fsS -X POST http://127.0.0.1:8090/api/v1/security/login \
             -H 'Content-Type: application/json' \
@@ -138,13 +134,11 @@ jobs:
           DASH_JSON=$(curl -fsS 'http://127.0.0.1:8090/api/v1/dashboard/?q=(page:0,page_size:200)' \
             -H "Authorization: Bearer $TOKEN")
 
-          BIGEYE_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | startswith("Bigeye Pack"))] | length')
           BIGEYE_V2_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | startswith("Bigeye V2 |"))] | length')
-          VALUE_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | startswith("Bigeye Value |") or startswith("Bigeye Stability |"))] | length')
+          APPENDIX_COUNT=$(echo "$DASH_JSON" | jq '[.result[] | select(.dashboard_title | contains("Appendix"))] | length')
 
-          test "$BIGEYE_COUNT" -ge 9 || { echo "Expected at least 9 Bigeye Pack dashboards, found $BIGEYE_COUNT" >&2; exit 1; }
-          test "$BIGEYE_V2_COUNT" -ge 8 || { echo "Expected at least 8 Bigeye V2 dashboards, found $BIGEYE_V2_COUNT" >&2; exit 1; }
-          test "$VALUE_COUNT" -ge 2 || { echo "Expected value/stability dashboards, found $VALUE_COUNT" >&2; exit 1; }
+          test "$BIGEYE_V2_COUNT" -eq 5 || { echo "Expected exactly 5 primary Bigeye V2 dashboards, found $BIGEYE_V2_COUNT" >&2; exit 1; }
+          test "$APPENDIX_COUNT" -eq 0 || { echo "Expected no appendix dashboards, found $APPENDIX_COUNT" >&2; exit 1; }
 
       - name: Tear down Superset runtime
         if: always()

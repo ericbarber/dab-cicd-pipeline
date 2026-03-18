@@ -1,6 +1,0 @@
-version: 0.1.0
-asset_class: dashboard_blueprint
-persona_id: project_manager
-title: Bigeye V2 | Project Manager Appendix | Queue and SLA Detail
-status: blueprint_only
-purpose: Detailed issue tables and team-level SLA breakouts.

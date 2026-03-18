@@ -203,9 +203,7 @@ services:
     volumes:
       - superset_home:/app/superset_home
       - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
-      - ./superset/bigeye_bootstrap:/app/superset_bigeye:ro
       - ./superset/bigeye_bootstrap_v2_import:/app/superset_bigeye_v2:ro
-      - ./superset/bigeye_value_bootstrap_import:/app/superset_bigeye_value:ro
     command: >
       /bin/sh -c "
       superset db upgrade &&

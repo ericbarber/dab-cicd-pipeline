@@ -63,58 +63,17 @@ bigeye-soul-validate: bigeye-install
 bigeye-describe:
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_descriptions.sql
 
-bigeye-report-engineering: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_engineering_report.sql
-
-bigeye-report-management: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_management_report.sql
-
-bigeye-report-governance: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_governance_report.sql
-
-bigeye-report-dataops: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_dataops_report.sql
-
-bigeye-report-persona-phase1: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_persona_phase1_report.sql
-
 bigeye-kpi-validate: bigeye-postgres-up
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_kpi_validation.sql
-
-bigeye-report-pack: bigeye-soul-validate bigeye-report-engineering bigeye-report-management bigeye-report-governance bigeye-report-dataops bigeye-report-persona-phase1
-
-bigeye-superset-publish: bigeye-soul-validate
-  docker compose up -d superset
-  docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye
-
-bigeye-dashboard-refresh:
-  just bigeye-ingest
-  just bigeye-describe
-  just bigeye-kpi-validate
-  just bigeye-report-pack
-  just bigeye-superset-publish
-
-bigeye-persona-refresh: bigeye-dashboard-refresh
-  @echo "Published core and persona Bigeye dashboards to Superset."
 
 bigeye-reporting-refresh-local:
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; set -a; [ -f bigeye/.env ] && source bigeye/.env; set +a; $PY src/jobs/bigeye_share_ingest.py --reporting-only --pipeline-name bigeye_reporting_refresh
 
-bigeye-dashboard-refresh-local:
-  just bigeye-reporting-refresh-local
-  just bigeye-describe
-  just bigeye-kpi-validate
-  just bigeye-report-pack
-  just bigeye-superset-publish
-
-bigeye-persona-refresh-local: bigeye-dashboard-refresh-local
-  @echo "Rebuilt local Bigeye reporting views and published core and persona dashboards."
-
 bigeye-demo:
   just bigeye-conn-test
   just bigeye-ingest
-  just bigeye-report-pack
-  just bigeye-superset-publish
+  just bigeye-persona-report-pack
+  just bigeye-persona-superset-publish
 
 persona-install:
   if [ -x .venv/bin/python ]; then .venv/bin/python -m pip install -r persona_tool/requirements.txt; else python3 -m pip install -r persona_tool/requirements.txt; fi
@@ -155,43 +114,32 @@ persona-api-local: persona-install
 persona-seed-store: persona-install
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_seed_store.py
 
-bigeye-v2-validate:
+bigeye-persona-validate:
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_v2_validate.py
 
-bigeye-v2-sql-check:
+bigeye-persona-sql-check:
   if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_v2_sql_contract_check.py
 
-bigeye-v2-report-phase1: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_v2_phase1_report.sql
-
-bigeye-v2-report-pack: bigeye-postgres-up
+bigeye-persona-report-pack: bigeye-postgres-up
   docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_v2_report_pack.sql
 
-bigeye-v2-superset-publish:
+bigeye-persona-prune: bigeye-postgres-up
+  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/remove_retired_bigeye_assets.sql
+
+bigeye-persona-superset-publish:
   docker compose up -d superset
+  just bigeye-persona-prune
   docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_v2
 
-bigeye-value-stability-sql-check: bigeye-postgres-up
-  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/bigeye_value_stability_sql_check.py
-
-bigeye-value-stability-report: bigeye-postgres-up
-  docker compose exec -T postgres psql -U pipeline -d pipeline -f /tools/bigeye_value_stability_report.sql
-
-bigeye-value-stability-superset-publish:
-  docker compose up -d superset
-  docker compose exec -T superset superset import-directory -o -f /app/superset_bigeye_value
-
-bigeye-value-stability-refresh-local:
+bigeye-persona-refresh-local:
   just bigeye-reporting-refresh-local
-  just bigeye-value-stability-sql-check
-  just bigeye-value-stability-report
-  just bigeye-value-stability-superset-publish
+  just bigeye-persona-sql-check
+  just bigeye-persona-report-pack
+  just bigeye-persona-superset-publish
 
-bigeye-v2-review:
+bigeye-persona-review:
   @echo "V2 persona contracts: bigeye/persona_v2/"
-  @echo "V2 KPI contracts: bigeye/kpi_contracts_v2.yaml"
-  @echo "V2 Superset scaffold: superset/bigeye_bootstrap_v2/"
-  @echo "V2 Superset import package: superset/bigeye_bootstrap_v2_import/"
-  @echo "V2 primary dashboards: all five personas"
-  @echo "V2 appendix dashboards: it_director, project_manager, engineering_senior"
-  @echo "Run: just bigeye-v2-validate"
+  @echo "Persona KPI contracts: bigeye/kpi_contracts_v2.yaml"
+  @echo "Primary persona dashboards only: 5"
+  @echo "Superset import package: superset/bigeye_bootstrap_v2_import/"
+  @echo "Run: just bigeye-persona-validate"

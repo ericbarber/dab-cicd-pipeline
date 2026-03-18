@@ -7,7 +7,6 @@ package_goal: Daily operational control for pipeline health, freshness, and admi
 legacy_assets:
   dashboard: superset/bigeye_bootstrap/dashboards/07_Bigeye_Pack_Persona_System_Admin.yaml
 primary_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin.yaml
-appendix_dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin_Appendix.yaml
 scorecard_view: analytics.bigeye_v2_system_admin_scorecard
 narrative_view: analytics.bigeye_v2_system_admin_narrative
 review_cadence: daily_operations_review

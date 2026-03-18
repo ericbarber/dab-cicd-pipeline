@@ -10,7 +10,7 @@ Purpose:
 Design rules:
 - every dashboard section must answer an explicit persona decision
 - every metric must have a contract, threshold posture, and action expectation
-- every persona package includes a primary dashboard, an appendix dashboard, a scorecard view, and a narrative summary
+- every persona package includes one primary dashboard, a scorecard view, and a narrative summary
 - shared assets are allowed only when they support multiple personas without diluting the decision context
 - no filler charts, duplicated trend lines, or generic KPI counts without action value
 

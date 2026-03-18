@@ -14,28 +14,23 @@ persona_packages:
   - persona_id: it_director
     file: bigeye/persona_v2/it_director.yaml
     dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_IT_Director.yaml
-    appendix_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_IT_Director_Appendix.yaml
   - persona_id: project_manager
     file: bigeye/persona_v2/project_manager.yaml
     dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Project_Manager.yaml
-    appendix_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Project_Manager_Appendix.yaml
   - persona_id: system_admin
     file: bigeye/persona_v2/system_admin.yaml
     dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin.yaml
-    appendix_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Admin_Appendix.yaml
   - persona_id: engineering_senior
     file: bigeye/persona_v2/engineering_senior.yaml
     dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Engineering_Senior.yaml
-    appendix_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_Engineering_Senior_Appendix.yaml
   - persona_id: system_engineer
     file: bigeye/persona_v2/system_engineer.yaml
     dashboard_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Engineer.yaml
-    appendix_asset: superset/bigeye_bootstrap_v2/dashboards/Bigeye_V2_System_Engineer_Appendix.yaml
 release_principles:
   - keep_legacy_assets_operational_until_v2_is_reviewed
   - publish_v2_assets_only_after_kpi_contracts_and_views_exist
   - design_primary_dashboards_as_decision_products_not_chart_collections
-  - include_action_tables_and_threshold_posture_in_every_package
+  - keep_one_primary_dashboard_per_persona
 phase_1_personas:
   - it_director
   - project_manager
