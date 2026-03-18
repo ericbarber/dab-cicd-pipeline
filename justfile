@@ -117,3 +117,42 @@ bigeye-demo:
   just bigeye-ingest
   just bigeye-report-pack
   just bigeye-superset-publish
+
+persona-install:
+  if [ -x .venv/bin/python ]; then .venv/bin/python -m pip install -r persona_tool/requirements.txt; else python3 -m pip install -r persona_tool/requirements.txt; fi
+
+persona-list:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py list
+
+persona-show persona_id:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py show --persona-id "{{persona_id}}"
+
+persona-history persona_id:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py history --persona-id "{{persona_id}}"
+
+persona-pending:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py pending
+
+persona-promotable:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py promotable
+
+persona-revise persona_id author summary mutation:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py revise --persona-id "{{persona_id}}" --author "{{author}}" --summary "{{summary}}" --set '{{mutation}}'
+
+persona-approve persona_id revision_id reviewer:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py approve --persona-id "{{persona_id}}" --revision-id "{{revision_id}}" --reviewer "{{reviewer}}"
+
+persona-reject persona_id revision_id reviewer:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py reject --persona-id "{{persona_id}}" --revision-id "{{revision_id}}" --reviewer "{{reviewer}}"
+
+persona-promote persona_id revision_id promoter:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_revision_cli.py promote --persona-id "{{persona_id}}" --revision-id "{{revision_id}}" --promoter "{{promoter}}"
+
+persona-demo:
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_demo.py
+
+persona-api-local: persona-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; PYTHONPATH=. $PY -m uvicorn src.persona_tool_api:app --host 0.0.0.0 --port 8081 --reload
+
+persona-seed-store: persona-install
+  if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi; $PY tools/persona_seed_store.py

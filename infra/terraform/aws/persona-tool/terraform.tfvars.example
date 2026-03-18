@@ -1,0 +1,19 @@
+aws_region         = "us-east-1"
+name_prefix        = "dab-persona-tool"
+vpc_id             = "vpc-xxxxxxxx"
+public_subnet_ids  = ["subnet-public-a", "subnet-public-b"]
+private_subnet_ids = ["subnet-private-a", "subnet-private-b"]
+
+# Build and push persona_tool/Dockerfile to ECR, then set the full image URI here.
+image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/dab-persona-tool:latest"
+
+create_persona_bucket = true
+persona_s3_prefix     = "bigeye-personas"
+
+# Optional: protect the API with a bearer token stored in Secrets Manager.
+persona_api_token_secret_arn = ""
+
+tags = {
+  Environment = "dev"
+  Owner       = "data-platform"
+}

@@ -506,6 +506,168 @@ Security notes:
 - `bigeye/.env` is gitignored; keep credentials only there.
 - Rotate credentials immediately if they were ever shared in plaintext channels.
 
+## Persona Revision Tool and AWS Packaging
+
+The Bigeye persona contracts under `bigeye/soul/*.yaml` can now be operated as a revisionable tool instead of only static files in git.
+
+Core components:
+- shared model and revision helpers: `src/persona_tool_lib.py`
+- local CLI: `tools/persona_revision_cli.py`
+- HTTP API: `src/persona_tool_api.py`
+- seed utility for S3-backed runtime storage: `tools/persona_seed_store.py`
+- container image: `persona_tool/Dockerfile`
+- AWS Terraform package: `infra/terraform/aws/persona-tool/`
+
+### Local operator workflow
+
+Install persona tool dependencies:
+
+```bash
+just persona-install
+```
+
+Use `persona-install` when you want to run the local API or build the container locally. The CLI commands below can run without it if your current Python already has `PyYAML` available.
+
+List personas:
+
+```bash
+just persona-list
+```
+
+Show one persona:
+
+```bash
+just persona-show it_director
+```
+
+Show revision history:
+
+```bash
+just persona-history it_director
+```
+
+Show pending approvals:
+
+```bash
+just persona-pending
+```
+
+Show approved revisions that still need promotion back to git or another governed target:
+
+```bash
+just persona-promotable
+```
+
+Run the full workflow in an isolated demo workspace:
+
+```bash
+just persona-demo
+```
+
+Create a revision with one mutation:
+
+```bash
+just persona-revise it_director data-platform "Refine executive request wording" 'analytic_requests[0].request="Show trusted coverage on billable datasets by workspace."'
+```
+
+Approval workflow:
+
+1. Submit a revision. This creates a revision snapshot only; it does not update the live persona yet.
+2. Review pending revisions.
+3. Approve or reject.
+4. Mark approved revisions as promoted after they have been exported to git, a PR, or another release control.
+
+`just persona-demo` runs this same sequence in a temporary copy of the persona files, prints each transition, and leaves the temp directory on disk so you can inspect the generated revision files without changing the repo.
+
+Approve a pending revision:
+
+```bash
+just persona-approve it_director <revision_id> reviewer_name
+```
+
+Reject a pending revision:
+
+```bash
+just persona-reject it_director <revision_id> reviewer_name
+```
+
+Mark an approved revision as promoted:
+
+```bash
+just persona-promote it_director <revision_id> release_manager
+```
+
+For multi-field edits, call the CLI directly with repeated `--set` arguments:
+
+```bash
+.venv/bin/python tools/persona_revision_cli.py revise \
+  --persona-id it_director \
+  --author data-platform \
+  --summary "Expand IT Director monitoring scope" \
+  --set 'review_cadence="daily_and_weekly_summary"' \
+  --set 'canonical_metrics[0].visual="kpi_heatmap"'
+```
+
+Run the API locally:
+
+```bash
+just persona-api-local
+```
+
+Default local API URL:
+- `http://localhost:8081`
+- OpenAPI docs: `http://localhost:8081/docs`
+
+Optional API protection:
+- set `PERSONA_TOOL_API_TOKEN`
+- send `Authorization: Bearer <token>`
+
+Approval API endpoints:
+- `GET /revisions/pending`
+- `GET /revisions/promotable`
+- `POST /personas/{persona_id}/revisions`
+- `POST /personas/{persona_id}/revisions/{revision_id}/approve`
+- `POST /personas/{persona_id}/revisions/{revision_id}/reject`
+- `POST /personas/{persona_id}/revisions/{revision_id}/promote`
+
+### AWS deployment model
+
+The Terraform package deploys the persona tool to AWS Fargate behind an ALB and stores live persona state plus revision snapshots in S3.
+
+Why this model works:
+- git remains the authored baseline
+- the running tool can accept safe edits without shelling into containers
+- S3 versioning and app-level revision files preserve change history
+- approval separates proposed edits from live persona changes
+- promoted revisions can be synced back into git with traceable references
+
+Deployment files:
+- Terraform: `infra/terraform/aws/persona-tool/`
+- image build: `persona_tool/Dockerfile`
+
+High-level deployment flow:
+
+1. Build and push the image to ECR.
+2. Seed the initial persona contracts into the target S3 prefix.
+3. Apply Terraform in `infra/terraform/aws/persona-tool`.
+4. Call the ALB endpoint to list personas and submit revisions.
+
+Example seed flow for S3-backed runtime storage:
+
+```bash
+export PERSONA_STORAGE_BACKEND=s3
+export PERSONA_S3_BUCKET=<bucket>
+export PERSONA_S3_PREFIX=bigeye-personas
+.venv/bin/python tools/persona_seed_store.py
+```
+
+The Terraform package expects:
+- an existing VPC
+- public subnets for the ALB
+- private subnets for ECS tasks
+- an image URI for the persona tool container
+- optional Secrets Manager secret for `PERSONA_TOOL_API_TOKEN`
+
 ## Defined Data Asset Layers
 
 - `Source`: inbound feeds, APIs, files, CDC streams
